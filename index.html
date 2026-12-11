@@ -825,7 +825,9 @@ function wordsV(){
   if (W.i >= set.length) return `${head}<div class="card end"><div class="kicker">Набор ${W.set + 1} из 3 готов</div><div class="big">${set.join(', ')}</div><p class="sub">Ты уже ответил с этими словами в чатах и сказал их сам. Теперь они в повторении: разминка будет их возвращать, пока не запомнятся.</p></div><div class="row"><button class="btn" data-wl="${W.set < 2 ? 'nextset' : 'finish'}">${W.set < 2 ? `Набор ${W.set + 2}` : 'Готово, к пути недели'}</button>${W.set < 2 ? '<button class="btn ghost" data-tab="home">Потом</button>' : ''}</div>`;
   const w = set[W.i], x = wInfo(w), X = WX[w], ph = WPH[W.ph];
   const bar = `<p class="sub" style="margin-top:0">${WSETN[W.set]} · слово ${W.i + 1} из 5: <b>${esc(w)}</b></p><div class="wph">${WPHN.map((n, k) => `<span class="${k < W.ph ? 'y' : k === W.ph ? 'c' : ''}">${n}</span>`).join('')}</div>`;
-  const imhint = W.set === 0 && W.i < 2 ? `<p class="hintbox">I'm = «я» + связка. Пока запоминай целиком: <b>I'm busy</b> — «я занят». В уроке разберём, откуда она берётся.</p>` : '';
+  // I'm comes before the lesson explains to be: the first two words name it, each with its own phrase
+  const IMH = {busy:["I'm busy", 'я занят'], available:["I'm available", 'я свободен']}[w];
+  const imhint = W.set === 0 && IMH ? `<p class="hintbox">${W.i === 0 ? `I'm = «я» + связка. Пока запоминай целиком: <b>${IMH[0]}</b> — «${IMH[1]}». В уроке разберём, откуда она берётся.` : `Как и с busy: <b>${IMH[0]}</b> — «${IMH[1]}».`}</p>` : '';
   let body;
   if (ph === 'card') body = `<div class="card wcard"><img src="images/${encodeURI(WIMG[w] || w)}.webp" alt="" onerror="this.remove()"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
   else if (ph === 'sit') { const [who, msg, ru, opts] = X.sit, pp = WPPL[who], ord = W.ord || [0, 1, 2];
