@@ -345,7 +345,7 @@ button.pcard:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 </header>
 <main class="wrap" id="view"></main>
 <div id="pop" role="dialog" aria-label="Слово"></div>
-<script src="kb.js?v=22"></script>
+<script src="kb.js?v=23"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -607,7 +607,7 @@ const SUM = `<details class="sum"><summary>Вся тема на одном эк�
 </dl><p style="margin:0 0 12px">Подробнее в справочнике: <a class="kl" data-note="to be — связка">связка</a> <a class="kl" data-note="to be — am, is, are">am, is, are</a> <a class="kl" data-note="a — кто или какой">a</a> <a class="kl" data-note="not — отрицание">not</a> <a class="kl" data-note="to be — вопрос">вопрос</a></p></details>`;
 function itemHTML(it){
   const nxt = `<div class="row"><button class="btn blue" id="next" data-ui="next" ${it.t==='ex'?'':'hidden'}>${uiw('next')} →</button></div>`;
-  if (it.t==='ex') return `<div class="card ex">${it.img ? `<img class="eximg" src="images/${encodeURI(it.img)}.webp" alt="" onerror="this.remove()">` : ''}<h2>${it.h}</h2>${it.html}<div class="row">${sayBtn(it.say,true)}</div>${SAMPLE ? `<div class="claude"><div class="ask"><input id="cq" placeholder="Не понятно? Спроси своими словами"><button class="btn ghost" id="cgo">Спросить</button></div><div class="out" id="cout"></div></div>` : ''}</div>${nxt}`;
+  if (it.t==='ex') return `<div class="card ex"><h2>${it.h}</h2>${it.html}<div class="row">${sayBtn(it.say,true)}</div>${SAMPLE ? `<div class="claude"><div class="ask"><input id="cq" placeholder="Не понятно? Спроси своими словами"><button class="btn ghost" id="cgo">Спросить</button></div><div class="out" id="cout"></div></div>` : ''}</div>${nxt}`;
   if (it.t==='mc' || it.t==='fill' || it.t==='vmc') {
     const q = it.t==='fill' ? esc(it.q).replace('___','<span class="gap">?</span>') : it.q;
     const sp = it.say ? sayBtn(it.say, it.mode==='listen') : '';
@@ -832,7 +832,7 @@ function wordsV(){
     urgent:`It's = it is: it — «это», is — связка. <b>It's urgent</b> — «это срочно».`}[w];
   const imhint = WHINT ? `<p class="hintbox">${WHINT}</p>` : '';
   let body;
-  if (ph === 'card') body = `<div class="card wcard"><img src="images/${encodeURI(WIMG[w] || w)}.webp" alt="" onerror="this.remove()"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
+  if (ph === 'card') body = `<div class="card wcard"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
   else if (ph === 'sit') { const [who, msg, ru, opts] = X.sit, pp = WPPL[who], ord = W.ord || [0, 1, 2];
     body = `<div class="card wsit"><div class="wchat"><div class="wch"><span class="av" style="background:${pp[2]}">${pp[0][0]}</span><b>${pp[0]}</b><small>${pp[1]}</small></div><div class="wmsg"><div class="bub">${wrapW(msg)}</div><div class="wru">${esc(ru)}</div></div>${W.ok ? `<div class="wmsg me"><div class="bub">${esc(opts[0])}</div></div>` : ''}</div>
      ${W.ok ? `<div class="fb good"><b>Отправлено.</b> ${esc(opts[0])} ${sayBtn(opts[0])}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<p class="sub">Что ответишь? Выбери сообщение.</p><div class="opts">${ord.map(k => `<button class="opt ${W.bad && W.bad[k] ? 'wrong' : ''}" data-wl="sit" data-v="${k}" ${W.bad && W.bad[k] ? 'disabled' : ''}>${esc(opts[k])}</button>`).join('')}</div>${W.bad ? `<p class="sub">Не подходит по смыслу. Подсказка: <b>${esc(w)}</b> — ${esc(x.ru)}.</p>` : ''}`}</div>`; }
@@ -988,7 +988,7 @@ function coachV(){
   <div class="card asks" style="margin-top:16px"><h2>Его вопросы «как сказать»</h2>${open.length ? open.map(([a,i]) => `<div class="a"><div>${esc(a.q)}</div><div class="ask"><input id="ca${i}" placeholder="Ответ на английском"><button class="btn" data-answer="${i}">Ответить</button></div></div>`).join('') : '<p class="sub">Новых вопросов нет.</p>'}<p class="sub">Твой ответ появится у него в «Как сказать?» и попадёт в повторение.</p></div>
   <div class="card" style="margin-top:16px"><h2>Его демо</h2>${st.demos.length ? st.demos.slice().reverse().map(d => `<div class="hist"><small>${esc(d.date)} · ${d.checks}/4 критериев</small><div>${esc(d.text)}</div>${sayBtn(d.text)}</div>`).join('') : '<p class="sub">Пока не сдавал.</p>'}</div>
   <div class="card map" style="margin-top:16px"><h2>Карта A1</h2><p class="sub">Порядок тем задан заранее: сначала то, без чего не работает следующее, потом самое частое и нужное на работе.</p>${MAP.map(([lv,ts]) => `<h3 style="margin-top:12px">${lv}</h3><ol>${ts.map(([n,why],j) => `<li class="${lv==='A1.1' && j===0 ? 'cur' : ''}">${esc(n)} <small>· ${esc(why)}</small></li>`).join('')}</ol>`).join('')}<p class="sub">Дальше A2, B1 и B2 с такой же разбивкой.</p></div>
-  <div class="card" style="margin-top:16px"><h2>Справочник</h2><p class="sub">Вся база: правила, слова, ловушки, ситуации, банк заданий, промты для картинок. Всё связано ссылками.</p><div class="row"><button class="btn blue" data-coachref>Открыть справочник</button><button class="btn ghost" data-coachgal>Картинки: зачем каждая</button></div></div>
+  <div class="card" style="margin-top:16px"><h2>Справочник</h2><p class="sub">Вся база: правила, слова, ловушки, ситуации, банк заданий, промты для картинок. Всё связано ссылками.</p><div class="row"><button class="btn blue" data-coachref>Открыть справочник</button></div></div>
   ${window.WORK ? WORK.html('voices') : ''}
   ${(st.disputed||[]).length ? `<div class="card" style="margin-top:16px"><h2>Спорные ответы</h2><p class="sub">Он отправил свой вариант, хотя тот не совпал с образцами. Проверь: если верно, можно похвалить.</p>${st.disputed.slice().reverse().map(d => `<div class="hist"><small>${esc(d.q)}</small><div><b>${esc(d.ans)}</b></div><small>Образец: ${esc(d.a)}</small></div>`).join('')}</div>` : ''}
   ${window.CLOUD ? CLOUD.card('coach') : ''}<div class="row"><button class="btn ghost" id="reset">${window.MOBILE_APP ? 'Начать заново' : 'Сбросить демо-данные'}</button></div><p class="note"${window.MOBILE_APP ? ' hidden' : ''}>Стартовые данные в демо (прошедшие дни, слова, ошибки, вопрос) — пример. В демо всё хранится в одном браузере; в настоящей версии его и твой телефоны будут синхронизироваться.</p>`;
@@ -1033,7 +1033,7 @@ function showPop(el){
   v.taps = (v.taps||0) + 1; let note = '';
   if (v.s===0 && v.taps>=2) { v.s = 1; v.due = today(); note = 'Добавлено в повторение'; el.className = 'w w1'; }
   save();
-  pop.innerHTML = `${window.KB && KB[k] ? `<img class="popimg" src="images/${encodeURI(k)}.webp" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${encodeURI(k)}-4.webp'}else this.remove()">` : ''}<div class="en">${esc(k)} ${sayBtn(k)}</div><div class="ru">${esc(DICT[k] || 'нет в словаре демо')}</div><div class="row" style="margin-top:4px">${window.KB && KB[k] ? `<button class="btn ghost" data-note="${esc(k)}">Заметка</button>` : ''}<button class="btn ghost" data-know="${esc(k)}">Знаю</button>${v.s===0 ? `<button class="btn ghost" data-learn="${esc(k)}">Учить</button>` : ''}</div>${note ? `<div class="note">${note}</div>` : ''}`;
+  pop.innerHTML = `<div class="en">${esc(k)} ${sayBtn(k)}</div><div class="ru">${esc(DICT[k] || 'нет в словаре демо')}</div><div class="row" style="margin-top:4px">${window.KB && KB[k] ? `<button class="btn ghost" data-note="${esc(k)}">Заметка</button>` : ''}<button class="btn ghost" data-know="${esc(k)}">Знаю</button>${v.s===0 ? `<button class="btn ghost" data-learn="${esc(k)}">Учить</button>` : ''}</div>${note ? `<div class="note">${note}</div>` : ''}`;
   const r = el.getBoundingClientRect();
   pop.classList.add('on');
   const pw = pop.offsetWidth, left = Math.max(16, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pw - 16));
@@ -1107,7 +1107,7 @@ function wireDic(){
 })();
 }
 </script>
-<script src="work.js?v=23"></script>
+<script src="work.js?v=24"></script>
 <script>window.APP && window.APP.render();</script>
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

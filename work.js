@@ -415,7 +415,7 @@ function mailHTML(ids){
     : !mUi.reply ? `<div class="row"><button class="btn blue" data-wk="mreply">Reply</button><span class="sub">${esc(sub(open.task.q))}</span></div>`
     : `<div class="mcomp"><div class="mh"><span>To:</span> ${esc(EMAIL(open.from))}</div><div class="mh"><span>Subject:</span> Re: ${esc(open.subj)}</div><div class="task" style="font-size:14px;color:var(--mute);margin:8px 0"><b style="color:var(--ink)">Задача.</b> ${esc(sub(open.task.q))} <span data-ru="${esc(sub(open.task.ru))}">смысл</span> Можно своими словами: подойдёт любой правильный вариант.</div>${mUi.fb ? fbBox(mUi.fb) : ''}<div class="cin long"><textarea id="cmp" placeholder="Hi ${esc(P[open.from].n)}!…"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="msend" aria-label="Отправить">${IC.send}</button></div><div class="partial" id="partial"></div><button class="wbt" data-wk="bank">${W().bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${W().bank ? `<div class="fhint">Тап — перевод, двойной тап — слово целиком и вставить.</div>${bankHTML()}` : ''}</div>`;
   return `<div class="chat mail open">${lst}<div class="conv"><div class="chead"><button class="back" data-wk="mclose" aria-label="Назад">←</button>${av(open.from)}<div><b>${esc(open.subj)}</b><span>${esc(P[open.from].n)} &lt;${esc(EMAIL(open.from))}&gt; · ${esc(open.time)}</span></div></div>
-   <div class="msgs mbody">${open.img ? `<img class="kimg" src="images/${open.img}.webp" alt="" onerror="this.remove()">` : ''}${body}<div class="nw" style="margin-left:0">Новые слова в письме: ${open.nw.concat(open.task.new || []).map(n => `<b>${esc(n[0])}</b> — ${esc(n[1])}`).join(' · ')}</div>${reply}</div></div></div>`;
+   <div class="msgs mbody">${body}<div class="nw" style="margin-left:0">Новые слова в письме: ${open.nw.concat(open.task.new || []).map(n => `<b>${esc(n[0])}</b> — ${esc(n[1])}`).join(' · ')}</div>${reply}</div></div></div>`;
 }
 function mailClick(act, b){
   const m = M();
@@ -464,8 +464,8 @@ function inl(s){
 }
 function md(src, coach){
   const L = src.split('\n'); let h = '', i = 0;
-  const img = f => `<img class="kimg" src="images/${encodeURI(f.replace(/\.png$/, '.webp'))}" alt="" loading="lazy" onerror="this.remove()">` + (coach ? `<div class="kf">images/${esc(f)}</div>` : '');
-  const prm = x => coach ? `<details class="kp"><summary>Промт для картинки</summary><code>${esc(x.trim().replace(/^Промт: `|`$/g, ''))}</code></details>` : '';
+  const img = () => '';   // no pictures in the app
+  const prm = () => '';
   const extra = x => { const f = x.match(/Файл: `images\/(.+?)`/); if (f) return img(f[1]); if (/^\s*Промт: `/.test(x)) return prm(x); return null; };
   while (i < L.length) {
     const l = L[i];
