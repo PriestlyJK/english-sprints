@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Английский спринтами</title>
+<script>window.MOBILE_APP = 1</script>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Английский">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="icon" href="brand/icon-192.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_750x1334.png">
+<script src="audio/index.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and adult: calm, light, like a tidy work app; no loud colour, no guilt
+   IDEA a work notebook with a clear "what next" path, like a task list you tick off
+   PICTURE the week strip and the next-step card; everything else is quiet
+   COLOUR light only: soft grey ground, white panels, ink #1f2430, one calm blue #3a63d8, highlighter yellow only for words, green only for done
+   TYPE Onest for everything, weight carries the hierarchy
+   LAYOUT one app column up to 920px; labelled tabs with icons on top; the phone is the main target */
+:root{color-scheme:light;--bg:#ffffff;--page:#f4f5f7;--ink:#1f2430;--mute:#667085;--line:#e4e7ec;--card:#ffffff;--soft:#f6f7f9;--blue:#3a63d8;--blue2:#edf1fc;--onblue:#ffffff;--mark:#ffe68f;--mark2:#fff6cf;--ok:#1d8a55;--okbg:#e7f5ee;--bad:#c93b3b;--badbg:#fdeeee}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Onest,system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(24px,4vw,30px)}
+h2{font-size:20px}
+h3{font-size:17px}
+p{margin:.4em 0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.nextl{font-size:13px;font-weight:600;color:var(--blue);margin:2px 0 -2px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{font-family:Onest,sans-serif;font-weight:700;font-size:16px}
+.brand span{color:var(--mute);font-family:Onest,sans-serif;font-weight:500}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:600;min-height:40px}
+.seg button{color:var(--mute)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(16 24 40/.12)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+.tabs button{flex:none;border:0;background:none;padding:10px 14px 12px;font-weight:600;color:var(--mute);min-height:48px;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;border-radius:0}
+.tabs button svg{width:18px;height:18px;flex:none}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+main{padding-block:24px 64px}
+.sub{color:var(--mute);margin-top:6px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0 8px}
+.day{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 8px;min-height:104px;display:flex;flex-direction:column;gap:2px}
+.day b{font-size:22px;font-weight:600;line-height:1.1}
+.day small{font-size:13px;color:var(--mute)}
+.day.done{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok)}
+.day.done small{color:var(--ok)}
+.day.today{border:2px solid var(--blue)}
+.day .ev{margin-top:auto;font-size:13px;font-weight:600}
+.legend{font-size:13px;color:var(--mute)}
+.day .sh{display:none}
+@media(max-width:520px){.day .lg{display:none}.day .sh{display:inline}.tabs button{padding:10px 11px}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:20px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.day{min-height:84px;padding:8px 5px}.day b{font-size:18px}.day .ev{font-size:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:16px;background:var(--bg);margin-top:10px;min-height:64px;border:1px solid var(--line)}
+.go:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.go .st{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.go .st.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.go.main .st{border-color:#ffffffb3;color:#fff}
+.go.main .nextl{color:#fff;opacity:.85}
+.go>div{flex:1}
+.go{justify-content:flex-start}
+.go strong{display:block;font-size:17px}
+.go span{color:var(--mute);font-size:14px}
+.go.main{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+.go.main span{color:var(--onblue);opacity:.85}
+.arrow{font-size:22px;flex:none}
+.lvl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.lvl div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.lvl div i{display:block;height:100%;background:var(--blue)}
+.lvlnames{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mute);margin-top:4px}
+.can{list-style:none;padding:0;margin:8px 0 0}
+.can li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.can li:first-child{border-top:0}
+.can em{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.say{border:0;background:var(--blue2);color:var(--blue);width:40px;height:40px;border-radius:50%;flex:none;display:inline-grid;place-items:center;vertical-align:middle}
+.say.slow{width:auto;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;height:32px}
+.say svg,.mic svg{width:18px;height:18px}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask input,.field input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;width:100%}
+.btn{border:0;background:var(--blue);color:var(--onblue);border-radius:12px;padding:12px 18px;font-weight:600;min-height:48px;flex:none}
+.btn.blue{background:var(--blue);color:var(--onblue)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.mic{border:1px solid var(--line);background:var(--bg);width:48px;height:48px;border-radius:12px;flex:none;display:inline-grid;place-items:center}
+body.listening .mic{background:var(--bad);color:#fff;border-color:var(--bad)}
+.partial{color:var(--mute);font-size:14px;min-height:1.2em;margin-top:4px}
+.res{margin-top:12px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.res b{font-size:18px}
+.dots{display:flex;gap:4px;margin:4px 0 18px;flex-wrap:wrap}
+.dots button{width:22px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0}
+.dots button.d{background:var(--blue);opacity:.45}
+.dots button.c{background:var(--blue);opacity:1}
+.dots button:disabled{cursor:default}
+.step{max-width:640px}
+.kicker{color:var(--mute);font-size:14px;margin-bottom:6px}
+.ex p.big{font-size:24px;margin:14px 0}
+.ex table{border-collapse:collapse;margin:10px 0;font-size:17px}
+.ex td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}
+.q{font-size:22px;font-weight:600;margin:6px 0 14px}
+.q .gap{display:inline-block;min-width:56px;border-bottom:3px solid var(--blue);text-align:center}
+.hint{color:var(--mute);font-size:14px;margin:-8px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;text-align:left;font-size:17px;min-height:52px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-radius:12px}
+.chips.line{border:2px dashed var(--line);margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:17px;min-height:44px}
+.chips.line .chip{background:var(--blue2);border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.fb{margin-top:16px;border-radius:14px;padding:16px}
+.fb.good{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb h4{margin:0 0 6px;font-size:17px}
+.diff{font-size:19px;margin:6px 0 10px;line-height:1.8}
+.diff s{color:var(--bad)}
+.diff ins{text-decoration:none;background:var(--okbg);color:var(--ok);border-radius:4px;padding:0 4px;font-weight:600}
+.errs{margin:8px 0 0;padding-left:20px}
+.errs li{margin:4px 0}
+.why{margin-top:8px;color:var(--ink)}
+.claude{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.claude .out{white-space:pre-wrap;margin-top:8px}
+[data-ru]{text-decoration:underline dotted color-mix(in srgb,var(--ink) 40%,transparent);text-underline-offset:3px;position:relative;cursor:help}
+[data-ru]:hover::after,[data-ru].show::after{content:attr(data-ru);position:absolute;left:0;bottom:calc(100% + 6px);background:var(--ink);color:var(--bg);font:500 14px/1.3 Onest,sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap;z-index:9;pointer-events:none}
+.txt{font-size:21px;line-height:1.9;max-width:660px}
+.sent{margin:0 0 14px}
+.sent .tr{display:block;font-size:15px;color:var(--mute);line-height:1.4}
+.sent .tools{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
+.w{cursor:pointer;border-radius:4px;padding:0 2px;margin:0 -2px}
+.w0{text-decoration:underline dotted var(--mute);text-underline-offset:5px}
+.w1{background:var(--mark)}
+.w2{background:var(--mark2)}
+.tiny{border:0;background:none;color:var(--blue);font-size:14px;font-weight:600;padding:4px 6px;min-height:32px}
+#pop{position:absolute;z-index:20;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0/.14);border-radius:14px;padding:14px;width:min(290px,calc(100vw - 32px));display:none}
+#pop.on{display:block}
+#pop .en{font-size:20px;font-weight:700}
+#pop .ru{color:var(--mute);margin:2px 0 8px}
+#pop .note{font-size:13px;color:var(--ok);margin-top:6px}
+.crit{list-style:none;padding:0;margin:12px 0}
+.crit li{padding:6px 0 6px 30px;position:relative}
+.crit li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.crit li.y::before{background:var(--ok);border-color:var(--ok)}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink);resize:vertical}
+.hist{border-top:1px solid var(--line);padding:12px 0}
+.hist small{color:var(--mute)}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:10px;align-items:center;font-size:15px}
+.bars span.t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bars span.t i{display:block;height:100%;background:var(--bad)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.words span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+.words span i{font-style:normal;color:var(--mute);font-size:13px;margin-left:6px}
+.map ol{margin:6px 0 14px;padding-left:22px}
+.map li{margin:4px 0}
+.map li.cur{font-weight:700;color:var(--blue)}
+.map li small{color:var(--mute);font-weight:400}
+.asks .a{border-top:1px solid var(--line);padding:12px 0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:minmax(0,1fr) 80px 24px}}
+.sum{background:var(--blue2);border-radius:14px;padding:4px 16px;margin-bottom:18px}
+.sum summary{cursor:pointer;font-weight:700;color:var(--blue);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.sum dl{margin:4px 0 12px}
+.sum dt{font-weight:700;margin-top:10px}
+.sum dd{margin:2px 0 0}
+.rule{margin:10px 0 4px;background:var(--soft);border-radius:12px;padding:12px 16px}
+.rule p.big{font-size:20px;margin:8px 0}
+.rule table{border-collapse:collapse}
+.rule td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line)}
+.drill{margin-top:8px}
+.dbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.dbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.dn{font-size:13px;color:var(--mute)}
+.dq{font-size:26px;font-weight:700;margin:14px 0 16px}
+.dopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.dfb{min-height:56px;margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dfb.good{color:var(--ok);font-weight:700}
+.dsum{font-size:20px;font-weight:700;margin:12px 0}
+.end{text-align:left}
+.end .big{font-family:Onest,sans-serif;font-size:28px;font-weight:600;margin:4px 0 12px}
+@media(prefers-reduced-motion:no-preference){.day.done{transition:background .4s}.fb{animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.eyebrow{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.homeg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;margin-top:20px;align-items:start}
+.homeg aside{display:grid;gap:16px}
+@media(max-width:760px){.homeg{grid-template-columns:minmax(0,1fr)}}
+.path{list-style:none;margin:16px 0 0;padding:0}
+.path li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;position:relative;padding-bottom:12px}
+.path li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:-2px;width:2px;background:var(--line)}
+.path li.y:not(:last-child)::before{background:var(--ok)}
+.pdot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:700;color:var(--mute);margin-top:8px;position:relative;z-index:1}
+.pdot svg{width:18px;height:18px}
+.path li.y .pdot{background:var(--ok);border-color:var(--ok);color:#fff}
+.path li.now .pdot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--blue2)}
+.pcard{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;color:var(--ink)}
+button.pcard:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.pcard small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.pcard strong{display:block;font-size:17px;margin:2px 0}
+.pcard span{display:block;color:var(--mute);font-size:14px}
+.path li.now .pcard{border:2px solid var(--blue);background:var(--blue2)}
+.path li.now .pcard small{color:var(--blue)}
+.path li.lock .pcard{background:var(--soft);border-style:dashed}
+.path li.lock .pdot{background:var(--soft)}
+.pbar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.pbar b{display:block;height:100%;background:var(--blue)}
+.pgo{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--onblue);background:var(--blue);border-radius:10px;padding:8px 14px}
+.card.pr{display:block;width:100%;text-align:left;color:var(--ink)}
+.card.pr small{display:block;font-size:13px;color:var(--blue);font-weight:600}
+.card.pr strong{display:block;font-size:19px;margin:2px 0 4px}
+.card.pr span{display:block;color:var(--mute);font-size:14px}
+.card.pr.ok small{color:var(--ok)}
+.card.pr.ok .pgo{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font-size:28px;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+.how{margin:14px 0 20px}
+.back2{display:inline-block;margin-bottom:6px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
+.rside{position:sticky;top:120px}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.rside{position:static;order:-1}}
+.wiki{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wbar{font-size:13px;color:var(--mute);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.wbar b{color:var(--ink);font-weight:600}
+.wbody{padding:18px 22px 22px}
+.wicon{font-size:34px;line-height:1}
+.wtitle{font-size:26px;margin-top:8px}
+.wmeta{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.wsec{border-radius:10px;padding:10px 12px;margin:0 -12px;transition:background .4s}
+.wsec h3{font-size:17px;margin:6px 0 4px}
+.wsec p{font-size:17px;line-height:1.7;margin:0}
+.wsec.flash{background:var(--mark2);box-shadow:inset 3px 0 0 #e0b400}
+.wtools{display:flex;gap:6px;align-items:center;margin-top:4px}
+.wru{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:4px}
+.wtab{border-collapse:collapse;width:100%;font-size:15px}
+.wtab th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.wtab td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.wtab tr.me td{background:var(--blue2)}
+.wtab small{color:var(--mute);font-weight:400}
+.rq small{display:block;font-size:13px;font-weight:600;color:var(--blue)}
+.rq.ok small{color:var(--ok)}
+.rqq{font-size:22px;margin:12px 0 2px}
+.rq .opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+@media(max-width:600px){.wtab{font-size:14px}.wbody{padding:14px 16px 16px}}
+.ex .eximg{display:block;width:100%;max-width:320px;margin:0 0 14px;border-radius:12px}
+.easyw{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.easyw div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.easyw img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0;border-radius:0}
+.easyw p{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:8px 8px 8px 10px}
+.easyw b{display:block}
+.easyw em{display:block;font-style:normal;color:var(--mute);font-size:14px}
+.wsets{display:grid;gap:6px;margin-top:12px}
+.wsets span{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.wsets span.y{background:var(--okbg);border-color:transparent;color:var(--ok)}
+.wcard{max-width:560px}
+.wcard img,.wqimg{display:block;width:100%;max-width:340px;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff8ec;margin-bottom:12px}
+.wbig{font-size:34px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.1}
+.wru2{font-size:20px;margin:4px 0 6px}
+.whk{margin:10px 0 0;font-size:15px}
+.wex{margin:12px 0 0;font-size:18px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.wq{max-width:560px}
+.wq .opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.wqimg{max-width:260px}
+.rsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rsteps span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px;color:var(--mute);font-weight:600}
+.rsteps span::first-letter{font-weight:700}
+.rsteps i{font-style:normal}
+.rsteps span.y{background:var(--okbg);color:var(--ok);border-color:transparent}
+.rsteps span.c{border-color:var(--blue);color:var(--blue);background:var(--blue2)}
+.wlink{border:0;background:none;padding:2px 4px;color:var(--mute);font:inherit;border-radius:6px}
+.wlink.on{color:var(--ink);font-weight:600;background:var(--bg)}
+.wlink:disabled{opacity:.45;cursor:default}
+.callout{background:#fff4e5}
+.stt{display:inline-block;border-radius:6px;padding:1px 8px;background:var(--mark2);font-size:14px}
+.stt.ok{background:var(--okbg);color:var(--ok)}
+.stt.bad{background:var(--badbg);color:var(--bad)}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rmsg{display:flex;gap:8px;margin:14px 0 6px}
+.rmsg .bub{background:var(--soft);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:16px}
+.rmsg .meta{font-size:12px;color:var(--mute);margin-bottom:2px}
+.rppl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rppl .opt b{display:block}
+.rppl .opt small{color:var(--mute);font-size:13px}
+.errline{line-height:2}
+.ew{border:0;border-bottom:2px dashed var(--line);background:none;font:inherit;color:inherit;padding:0 2px;margin:0 1px;border-radius:4px}
+.ew:hover{background:var(--blue2)}
+.ew.no{background:var(--soft);color:var(--mute);border-bottom-color:transparent}
+.ew.yes{background:var(--badbg);color:var(--bad);text-decoration:line-through;border-bottom-color:transparent}
+.wph{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.wph span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--mute)}
+.wph span.y{background:var(--okbg);color:var(--ok);border-color:transparent}
+.wph span.c{background:var(--blue2);color:var(--blue);border-color:var(--blue)}
+.wcard{display:flex;flex-wrap:wrap;gap:20px;align-items:center;max-width:760px}
+.wcard img{margin:0;flex:0 1 300px}
+.wcard>div{flex:1 1 260px}
+.wsit{max-width:620px}
+.wchat{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:12px}
+.wch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.wch small{color:var(--mute)}
+.wch .av{width:30px;height:30px;font-size:13px}
+.wmsg{max-width:85%}
+.wmsg .bub{background:var(--bg);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:17px;display:inline-block}
+.wmsg.me{margin:8px 0 0 auto;text-align:right}
+.wmsg.me .bub{background:var(--blue);color:#fff;border-radius:14px 4px 14px 14px}
+.hintbox{background:var(--mark2);border-radius:10px;padding:10px 12px;font-size:15px;max-width:620px}
+@media(max-width:600px){.bar{flex-wrap:nowrap;padding-block:8px}.brand{font-size:15px}.brand span{display:none}.seg button{padding:6px 12px;min-height:36px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);margin:0;padding:4px 4px max(4px,env(safe-area-inset-bottom));gap:0;box-shadow:0 -2px 10px rgb(16 24 40/.05)}.tabs button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;min-height:54px;border-bottom:0;justify-content:center;text-align:center;line-height:1.15}.tabs button svg{width:22px;height:22px}.tabs button.on{background:none}main{padding-bottom:96px}.toast{bottom:84px}}
+</style>
+<link rel="stylesheet" href="work.css?v=21">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">Английский спринтами</div>
+      <div class="seg" id="roles"><button data-role="he">Он</button><button data-role="coach">Коуч</button></div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<div id="pop" role="dialog" aria-label="Слово"></div>
+<script src="kb.js?v=21"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'sprint-en-demo-v5';
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / 864e5); };
+const dkey = n => new Date(n*864e5).toISOString().slice(0,10);
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const INT = [0,1,2,4,8,16];
+
+/* ---------- content ---------- */
+const DICT = {i:'я',you:'ты, вы',he:'он',she:'она',we:'мы',they:'они',it:'оно, это',am:'связка to be (для I)',is:'связка to be (he, she, it)',are:'связка to be (you, we, they)',a:'«один из», не переводится',the:'«тот самый», не переводится',my:'мой',your:'твой, ваш',name:'имя',manager:'менеджер',project:'проект',team:'команда',developer:'разработчик',developers:'разработчики',designer:'дизайнер',new:'новый',small:'маленький',big:'большой',busy:'занят',ready:'готов',today:'сегодня',and:'и',not:'не',no:'нет',yes:'да',task:'задача',meeting:'встреча, созвон',good:'хороший',this:'это, этот',day:'день',hi:'привет',five:'пять',ten:'десять',have:'иметь; we have — у нас есть',at:'в (о времени)',but:'но',next:'далее',here:'здесь',check:'проверить',done:'готово',of:'из',us:'нас'};
+const NAMES = ['alex','anna','max','ivan'];
+const UIW = {next:'Далее',check:'Проверить',done:'Готово',today:'Сегодня'};
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const w = (en, ru) => `<b data-ru="${esc(ru)}">${en}</b>`;
+
+const D = {
+ be:{t:'drill', h:'Связка или нет?', sub:'Выбери правильный вариант. Без связки это ошибка.', shuf:true, err:'be', items:[
+  {p:'Я занят.', o:['I busy.','I am busy.'], a:'I am busy.', h:'Нужна связка am.'},
+  {p:'Я опаздываю.', o:['I am late.','I late.'], a:'I am late.', h:'late — «опоздавший». Дословно «я есть опоздавший», нужна связка am.'},
+  {p:'Я болею.', o:['I sick.','I am sick.'], a:'I am sick.', h:'sick — «больной». Дословно «я есть больной», нужна связка am.'},
+  {p:'Я свободен для созвона.', o:['I am available.','I available.'], a:'I am available.', h:'Нужна связка am.'},
+  {p:'Я вернулся.', o:['I back.','I am back.'], a:'I am back.', h:'back — «снова на месте». Нужна связка am.'}]},
+ forms:{t:'drill', h:'am, is или are?', sub:'Смотри только на того, кто. Остальное пока неважно.', o:['am','is','are'], err:'beform', items:[
+  {p:'I ___ late.', a:'am', h:'I → am'},{p:'She ___ sick.', a:'is', h:'she → is'},{p:'We ___ behind.', a:'are', h:'we → are'},{p:'He ___ busy.', a:'is', h:'he → is'},{p:'They ___ available.', a:'are', h:'they → are'},{p:'You ___ late.', a:'are', h:'you → are'},{p:'It ___ urgent.', a:'is', h:'it → is'},
+  {p:'Kate ___ out of office.', a:'is', h:'Kate = she → is'},{p:'My team ___ on track.', a:'is', h:'Команда — одно слово, как «команда идёт по плану» по-русски. Одна штука → it → is.'},{p:'Max and Ivan ___ back.', a:'are', h:'Max and Ivan = they → are'}]},
+ sort:{t:'drill', h:'С a или без?', sub:'Как сказать по-английски? Выбери один из двух вариантов. Подсказка: «кто? что?» → нужно a. «Какой? в каком состоянии?» → без a.', shuf:true, err:'article', items:[
+  {p:'Я менеджер.', o:['I am a manager.','I am manager.'], a:'I am a manager.', h:'Кто ты? Менеджер → нужно a.'},
+  {p:'Я занят.', o:['I am busy.','I am a busy.'], a:'I am busy.', h:'В каком ты состоянии? Занят → без a.'},
+  {p:'Кейт тестировщик.', o:['Kate is a tester.','Kate is tester.'], a:'Kate is a tester.', h:'Кто она? Тестировщик → нужно a.'},
+  {p:'Кейт болеет.', o:['Kate is sick.','Kate is a sick.'], a:'Kate is sick.', h:'В каком она состоянии? Болеет → без a.'},
+  {p:'Это новая задача.', o:['It is a new task.','It is new task.'], a:'It is a new task.', h:'Что это? Задача, одна → нужно a.'},
+  {p:'Задача срочная.', o:['The task is urgent.','The task is a urgent.'], a:'The task is urgent.', h:'Какая задача? Срочная → без a.'},
+  {p:'Макс разработчик.', o:['Max is a developer.','Max is developer.'], a:'Max is a developer.', h:'Кто он? Разработчик → нужно a.'},
+  {p:'Макс опаздывает.', o:['Max is late.','Max is a late.'], a:'Max is late.', h:'В каком он состоянии? Опаздывает → без a.'}]},
+ art:{t:'drill', h:'С a или без: ещё два случая', sub:'Перед множественным числом и перед my / your a тоже не ставят.', shuf:true, err:'article', items:[
+  {p:'Он разработчик.', o:['He is a developer.','He is developer.'], a:'He is a developer.', h:'Кто? Разработчик, один → a.'},
+  {p:'Они разработчики.', o:['They are developers.','They are a developers.'], a:'They are developers.', h:'developers — их много, a не ставят.'},
+  {p:'Это моя команда.', o:['This is my team.','This is a my team.'], a:'This is my team.', h:'Перед my a не ставят.'},
+  {p:'Мы отстаём.', o:['We are behind.','We are a behind.'], a:'We are behind.', h:'В каком состоянии? Отстаём → без a.'},
+  {p:'Анна свободна.', o:['Anna is available.','Anna is a available.'], a:'Anna is available.', h:'В каком она состоянии? Свободна → без a.'},
+  {p:'Мы команда.', o:['We are a team.','We are team.'], a:'We are a team.', h:'Что мы? Команда, одна → a.'}]},
+ neg:{t:'drill', h:'Куда ставить not?', sub:'not всегда сразу после am / is / are.', shuf:true, err:'neg', items:[
+  {p:'I am busy. → «не»', o:['I not am busy.','I am not busy.','I am busy not.'], a:'I am not busy.', h:'not сразу после am.'},
+  {p:'She is sick. → «не»', o:['She is not sick.','She not is sick.','Not she is sick.'], a:'She is not sick.', h:'not сразу после is.'},
+  {p:'We are behind. → «не»', o:['We are behind not.','We not are behind.','We are not behind.'], a:'We are not behind.', h:'not сразу после are.'},
+  {p:'He is not late. → коротко', o:["He isn't late.","He not's late.","He aren't late."], a:"He isn't late.", h:'is not → isn\'t.'},
+  {p:'They are not available. → коротко', o:["They isn't available.","They aren't available.","They not available."], a:"They aren't available.", h:'are not → aren\'t.'}]},
+ q:{t:'drill', h:'Сделай вопрос', sub:'am / is / are переезжает в начало.', shuf:true, err:'order', items:[
+  {p:'You are available. → ?', o:['Are you available?','You available are?','Available you are?'], a:'Are you available?', h:'are в начало.'},
+  {p:'She is sick. → ?', o:['She sick is?','Is she sick?','Are she sick?'], a:'Is she sick?', h:'is в начало, форма не меняется.'},
+  {p:'The task is urgent. → ?', o:['Is the task urgent?','The task urgent is?','Are the task urgent?'], a:'Is the task urgent?', h:'is в начало.'},
+  {p:'We are on track. → ?', o:['We on track are?','Is we on track?','Are we on track?'], a:'Are we on track?', h:'we → are, и в начало.'},
+  {p:'Are you busy? — Да', o:['Yes, I am.','Yes, I is.',"Yes, I'm."], a:'Yes, I am.', h:"В коротком ответе не сокращают: Yes, I am."}]}
+};
+const LESSON = [
+ {t:'ex', img:'to be — связка', h:'В английском нельзя без связки', html:`<p>По-русски говорим «Я занят», и всё понятно. В английском между «я» и «занят» обязательно стоит связка:</p><p class="big">${w('I','я')} <span class="w1">${w('am','связка')}</span> ${w('busy','занят')}.</p><p>Слово <b>am</b> не переводится. Это форма глагола <b>to be</b>, «быть»: дословно «я есть занят». Без связки фраза звучит как «Я… занят?»</p><p>Это касается почти всех слов недели. По-русски «я опаздываю», «я болею» — глаголы, а по-английски это состояния, и перед ними нужна связка: ${w('I am late','я опаздываю')}, ${w('I am sick','я болею')}, ${w('I am back','я вернулся')}.</p>`, say:'I am busy. I am late. I am sick.'},
+ D.be,
+ {t:'mc', q:'Что значит <b>I am late</b>?', opts:['Я опаздываю.','Я занят.','Ты опаздываешь?','Я не опаздываю.'], a:'Я опаздываю.', why:'I — я, am — связка, late — опоздавший.', say:'I am late.'},
+ {t:'ex', img:'to be — am, is, are', h:'Три формы: am, is, are', html:`<p>Форма связки зависит от того, кто:</p><table><tr><td>I</td><td><b>am</b></td><td>I'm</td></tr><tr><td>he / she / it</td><td><b>is</b></td><td>he's, she's</td></tr><tr><td>you / we / they</td><td><b>are</b></td><td>you're, we're, they're</td></tr></table><p><b>Считаем слово, а не людей.</b> ${w('My team','моя команда')} — это одна команда, хоть в ней и пять человек. По-русски так же: «команда <b>идёт</b> по плану», а не «идут». Одна штука → it → <b>is</b>: ${w('My team is on track','моя команда идёт по плану')}. А ${w('Max and Ivan','Макс и Иван')} — двое → they → <b>are</b>: ${w('Max and Ivan are busy','Макс и Иван заняты')}.</p><p>В речи почти всегда говорят коротко: ${w("I'm late",'я опаздываю')}. ${w("She's sick",'она болеет')}. ${w("We're behind",'мы отстаём')}.</p>`, say:"I'm late. She's sick. We're behind."},
+ D.forms,
+ {t:'fill', q:'Kate ___ sick today.', opts:['am','is','are'], a:'is', why:'Kate = she → is. Кейт сегодня болеет.'},
+ {t:'fill', q:'We ___ on track.', opts:['am','is','are'], a:'are', why:'we → are. Мы идём по плану.'},
+ {t:'ex', img:'a — кто или какой', h:'Кто ты? Тогда нужно ещё a', html:`<p>Когда говоришь, <b>кто</b> ты (профессия, роль) или <b>что</b> это (предмет), перед этим словом ставится маленькое <b>a</b>. Оно значит «один из»: ${w('I am a manager','я менеджер')} — дословно «я один из менеджеров».</p><p>В русском такого нет, поэтому проще всего проверять вопросом:</p><table><tr><td><b>Кто? Что?</b></td><td>нужно a</td><td>I am <b>a</b> manager. It is <b>a</b> task.</td></tr><tr><td><b>Какой? В каком состоянии?</b></td><td>a не нужно</td><td>I am busy. The task is urgent.</td></tr></table><p>Все новые слова недели — busy, available, sick, late, urgent, behind, on track — отвечают на «в каком состоянии?». Перед ними a не бывает.</p><p>И ещё: a не ставится перед множественным числом (${w('developers','разработчики')}) и перед my / your (${w('my team','моя команда')}).</p>`, say:'I am a manager. I am busy. The task is urgent.'},
+ D.sort,
+ D.art,
+ {t:'mc', q:'Как сказать «Я менеджер»?', opts:['I am manager.','I am a manager.','I a manager.','I manager.'], a:'I am a manager.', why:'Кто? Менеджер. Значит, нужны и am, и a.'},
+ {t:'build', ru:'Моя команда отстаёт.', words:['team','behind','My','is','a'], a:['My team is behind']},
+ {t:'tr', ru:'Я менеджер проекта.', hint:'менеджер проекта — project manager', a:['I am a project manager']},
+ {t:'ex', img:'not — отрицание', h:'«Не»: просто добавь not', html:`<p>Отрицание: <b>not</b> сразу после am / is / are.</p><p class="big">${w("I'm",'я')} <span class="w1">${w('not','не')}</span> ${w('available','свободен')}.</p><p>Коротко: is not → <b>isn't</b>, are not → <b>aren't</b>, I am not → <b>I'm not</b>. ${w("The task isn't urgent",'задача не срочная')}. ${w("We aren't behind",'мы не отстаём')}.</p><p>Помнишь <b>not yet</b> — «ещё нет»? Это тот же not.</p>`, say:"I'm not available. The task isn't urgent. We aren't behind."},
+ D.neg,
+ {t:'tr', ru:'Задача не срочная.', hint:'задача — the task', a:['The task is not urgent','It is not urgent']},
+ {t:'ex', img:'to be — вопрос', h:'Вопрос: меняем местами', html:`<p>В вопросе am / is / are переезжает в начало:</p><p class="big">${w('You are available','ты свободен')}. → <span class="w1">${w('Are','')}</span> ${w('you available?','ты свободен?')}</p><p>Отвечают коротко: ${w('Yes, I am','да')}. / ${w("No, I'm not",'нет')}.</p><p>В ответе «да» не сокращают: <b>Yes, I am</b>, а не Yes, I'm.</p><p>Так звучат главные вопросы PM: ${w('Is the task blocked?','задача заблокирована?')} ${w('Are we on track?','мы идём по плану?')}</p>`, say:"Are you available? Yes, I am. No, I'm not. Are we on track?"},
+ D.q,
+ {t:'build', ru:'Ты свободен?', words:['you','Are','available','is'], a:['Are you available']},
+ {t:'tr', ru:'Задача заблокирована?', hint:'задача — the task', a:['Is the task blocked']},
+ {t:'end'}
+];
+const POOL = [
+ {...D.forms, id:'d1', n:5, need:5},
+ {id:'p1', t:'fill', q:'I ___ late.', opts:['am','is','are'], a:'am', why:'I → am.', need:5},
+ {id:'p2', t:'fill', q:'They ___ busy.', opts:['am','is','are'], a:'are', why:'they → are.', need:5},
+ {id:'p3', t:'fill', q:'My team ___ behind.', opts:['am','is','are'], a:'is', why:'my team = it → is.', need:5},
+ {id:'p12', t:'tr', ru:'Кейт сегодня болеет.', a:['Kate is sick today','Today Kate is sick'], need:5},
+ {id:'p11', t:'tr', ru:'Меня зовут Алекс.', hint:'имя — name', a:['My name is Alex'], need:5},
+ {...D.sort, id:'d2', n:4, need:9},
+ {id:'p4', t:'tr', ru:'Она тестировщик.', a:['She is a tester'], need:10},
+ {id:'p5', t:'tr', ru:'Мы команда.', a:['We are a team'], need:10},
+ {id:'p13', t:'tr', ru:'Проект идёт по плану.', a:['The project is on track'], need:10},
+ {id:'p6', t:'build', ru:'Это новый проект.', words:['is','This','project','new','a','are'], a:['This is a new project'], need:10},
+ {id:'p7', t:'tr', ru:'Я не свободен.', a:['I am not available','I am not free'], need:15},
+ {id:'p8', t:'build', ru:'Мы не отстаём.', words:['not','We','behind','are','is'], a:['We are not behind'], need:15},
+ {id:'p9', t:'tr', ru:'Ты разработчик?', a:['Are you a developer'], need:18},
+ {id:'p14', t:'tr', ru:'Мы идём по плану?', a:['Are we on track'], need:18},
+ {id:'p10', t:'fill', q:'___ the task urgent?', opts:['Am','Is','Are'], a:'Is', why:'the task = it → is, и в вопросе он идёт первым.', need:18}
+];
+const CAN = [
+ {need:2, en:"I'm busy.", ru:'Я занят.'},
+ {need:2, en:"Sorry, I'm late.", ru:'Извините, я опаздываю.'},
+ {need:11, en:'I am a project manager.', ru:'Я менеджер проекта.'},
+ {need:11, en:'Kate is a tester. She is sick today.', ru:'Кейт тестировщик. Она сегодня болеет.'},
+ {need:12, en:'My team is on track.', ru:'Моя команда идёт по плану.'},
+ {need:15, en:"I'm not available today.", ru:'Я сегодня не на связи.'},
+ {need:18, en:'Are you available?', ru:'Ты свободен?'},
+ {need:20, en:'Is the task blocked?', ru:'Задача заблокирована?'}
+];
+const TEXT = [
+ {en:'Hi! My name is Alex.', ru:'Привет! Меня зовут Алекс.'},
+ {en:'I am a project manager.', ru:'Я менеджер проекта.'},
+ {en:'My team is small. We are a team of five.', ru:'Моя команда маленькая. Нас в команде пятеро.'},
+ {en:'Anna is a designer. Max and Ivan are developers.', ru:'Анна дизайнер. Макс и Иван разработчики.'},
+ {en:'Today is a busy day. The meeting is at ten.', ru:'Сегодня загруженный день. Созвон в десять.'},
+ {en:'Is the new task ready? No, it is not ready.', ru:'Новая задача готова? Нет, она не готова.'},
+ {en:'But my team is good.', ru:'Но моя команда хорошая.'}
+];
+const PHRASES = [
+ ['Я менеджер проекта',"I'm a project manager."],['Я занят',"I'm busy."],['Я готов',"I'm ready."],['Задача готова','The task is ready.'],['Задача не готова',"The task isn't ready yet."],['Я на созвоне',"I'm on a call."],['Созвон в десять','The meeting is at ten.'],['Какой статус',"What's the status?"],['Есть блокеры','Any blockers?'],['Давай созвонимся',"Let's have a call."],['Я опаздываю на пять минут',"I'm five minutes late."],['Можешь повторить','Can you repeat that, please?'],['Говори медленнее пожалуйста','Could you speak more slowly, please?'],['Я не понял',"Sorry, I didn't get that."],['Я не знаю',"I don't know."],['Спасибо за обновление','Thanks for the update.'],['Отправлю сегодня',"I'll send it today."],['Посмотрю и вернусь',"I'll check and get back to you."],['Хорошего дня','Have a good day.'],['Какой дедлайн',"What's the deadline?"],['Кто за это отвечает','Who is responsible for this?'],['Нужна помощь','Do you need any help?'],['Я согласен','I agree.'],['Давай обсудим завтра',"Let's discuss it tomorrow."],['Всё идёт по плану','Everything is on track.'],['Есть вопросы','Any questions?']
+];
+const HOOKS = [
+ 'Утром, когда он собирается: «Are you late?» Ответ: «Yes, I am» или «No, I\'m not».',
+ 'Про день: «Are you busy today?» или «Are you available at seven?» Ответ тем же способом.',
+ 'Про работу: «Is your project on track?», «Is the task blocked?» Ответ: «Yes, it is» / «No, it isn\'t».',
+ 'Если он рассказывает про работу по-русски, переспроси одной фразой на английском: «Is it urgent?»'
+];
+const MAP = [
+ ['A1.1',[['to be: кто я и чем занимаюсь','представиться, сказать о роли'],['Местоимения и my / your / his / her','говорить о команде'],['Числа, время, даты','созвоны и дедлайны'],['There is / there are','что есть в проекте']]],
+ ['A1.2',[['Present Simple: I work, he works','описать свою работу'],['Вопросы и отрицания с do / does','спрашивать коллег'],['Как часто: usually, every day','рабочий ритм'],['at, in, on: время и место','договориться о встрече']]],
+ ['A1.3',[['can / can\'t','что могу сделать'],['Present Continuous: что делаю сейчас','статус задач'],['Просьбы: Send me…, Please check…','просить и поручать'],['some / any, much / many','объёмы и ресурсы']]],
+ ['A1.4',[['was / were','что было вчера'],['Past Simple: правильные глаголы','отчитаться о сделанном'],['Топ-20 неправильных глаголов','самые частые действия'],['going to: планы','планирование']]]
+];
+const ERRL = {be:'Пропускает am / is / are', beform:'Путает am / is / are', article:'Артикль a', order:'Порядок слов в вопросе', neg:'Отрицание not', word:'Слова', typo:'Опечатки'};
+
+/* ---------- state ---------- */
+function seed(){
+  const t = today(), V = {};
+  // phone app: a real learner starts from zero, no sample progress
+  if (window.MOBILE_APP) return {V, S:{}, days:{}, lesson:0, lessonMax:0, errors:{}, asks:[], demos:[], custom:[], ui:{}, role:'he', tab:'home', showTr:{}};
+  const s = {i:4,you:3,am:3,is:2,are:2,a:2,manager:4,project:4,team:3,my:3,he:3,she:2,we:2,they:1,designer:2,developer:2,busy:1,ready:1,name:3,new:1,small:1};
+  for (const k in s) V[k] = {s:s[k], due:t-(s[k]%2), taps:0};
+  return {V, S:{}, days:{[dkey(t-1)]:6,[dkey(t-2)]:5,[dkey(t-4)]:7}, lesson:0, lessonMax:6, errors:{be:3,article:2,beform:1}, asks:[{q:'Как сказать «перезвоню через пять минут»?', a:'', ts:Date.now()-864e5}], demos:[], custom:[], ui:{}, role:'he', tab:'home', showTr:{}};
+}
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch(e) { st = seed(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const addMin = m => { const k = dkey(today()); st.days[k] = Math.round(((st.days[k]||0) + m)*10)/10; };
+const ws = en => (st.V[en] ? st.V[en].s : 0);
+
+/* ---------- capabilities ---------- */
+let TTS = null, DIC = null, SAMPLE = null, micTarget = null;
+const canSpeak = () => !!(TTS || window.speechSynthesis || window.AUDIO);
+/* phone app: phrases recorded in advance with live voices (audio/index.js); key = who|text */
+const akey = (who, t) => who + '|' + String(t).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
+/* one audio element, unlocked by the first touch (iPhone plays sound only after a tap);
+   recordings are played from memory, so offline cache and Safari's range requests don't clash */
+const player = window.AUDIO ? new Audio() : null, blobs = {};
+if (player) addEventListener('pointerdown', () => { if (!player.dataset.ok) { player.dataset.ok = 1; player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; player.play().catch(() => {}); } }, {capture:true});
+let playTok = 0;
+function playRec(who, text, rate){
+  const f = window.AUDIO && window.AUDIO[akey(who, text)]; if (!f || !player) return null;
+  try { speechSynthesis.cancel(); } catch(e) {}
+  const tok = ++playTok; player.pause();
+  return (async () => {
+    try { blobs[f] = blobs[f] || URL.createObjectURL(await (await fetch('audio/' + f)).blob()); } catch(e) { return; }
+    if (tok !== playTok) return;
+    player.src = blobs[f]; player.playbackRate = rate || 1; player.preservesPitch = true; player.webkitPreservesPitch = true;
+    await new Promise(res => { player.onended = player.onerror = () => res(); player.onpause = () => { if (tok !== playTok) res(); }; player.play().catch(() => res()); });
+  })();
+}
+function speak(text, slow){
+  if (TTS) { TTS.speak(text, {language:'en', rate: slow ? 0.75 : 1}).catch(() => {}); return; }
+  if (playRec('n', text, slow ? 0.75 : 1)) return;
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = slow ? 0.7 : 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e) {}
+}
+const IC = {say:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>', mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+const sayBtn = (t, slowToo) => canSpeak() ? `<button class="say" data-say="${esc(t)}" aria-label="Послушать">${IC.say}</button>${slowToo ? `<button class="say slow" data-say="${esc(t)}" data-slow="1">медленно</button>` : ''}` : '';
+const micBtn = id => DIC ? `<button class="mic" data-mic="${id}" aria-label="Сказать голосом">${IC.mic}</button>` : '';
+const uiw = k => (st.ui[k]||0) >= 4 ? `<span data-ru="${esc(UIW[k])}">${cap(k)}</span>` : UIW[k];
+
+/* ---------- answer checking: every mistake, explained ---------- */
+const CONTR = [[/\bi'm\b/g,'i am'],[/\byou're\b/g,'you are'],[/\bwe're\b/g,'we are'],[/\bthey're\b/g,'they are'],[/\b(he|she|it|that|what)'s\b/g,'$1 is'],[/\bisn't\b/g,'is not'],[/\baren't\b/g,'are not']];
+function toks(s){ s = String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:"«»]/g,' '); for (const [r,v] of CONTR) s = s.replace(r,v); return s.split(/\s+/).filter(Boolean); }
+function lev(a,b){ const d = Array.from({length:a.length+1}, (_,i) => [i]); for (let j=1;j<=b.length;j++) d[0][j]=j; for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d; }
+function align(u,t){
+  const d = lev(u,t), ops = []; let i = u.length, j = t.length;
+  while (i>0 || j>0) {
+    if (i>0 && j>0 && d[i][j] === d[i-1][j-1] + (u[i-1]===t[j-1]?0:1)) { ops.unshift({k: u[i-1]===t[j-1]?'eq':'sub', u:u[i-1], t:t[j-1]}); i--; j--; }
+    else if (j>0 && d[i][j] === d[i][j-1]+1) { ops.unshift({k:'del', t:t[j-1]}); j--; }
+    else { ops.unshift({k:'ins', u:u[i-1]}); i--; }
+  }
+  return {ops, dist: d[u.length][t.length]};
+}
+const BE = ['am','is','are'];
+const ruOf = x => DICT[x] ? ` (${DICT[x]})` : '';
+function explain(o){
+  if (o.k==='del' && BE.includes(o.t)) return ['be', `Пропущено «${o.t}». В русском связки нет, а в английском она нужна всегда: «я менеджер» → I am a manager.`];
+  if (o.k==='sub' && BE.includes(o.t) && BE.includes(o.u)) return ['beform', `«${o.u}» → «${o.t}». Форма зависит от того, кто: I am · he / she / it is · you / we / they are.`];
+  if (o.k==='del' && o.t==='a') return ['article', 'Пропущено a. Отвечает на «кто? что?», и он один → нужно a: a manager, a new project.'];
+  if (o.k==='ins' && o.u==='a') return ['article', 'Лишнее a. Оно нужно только перед «кто? что?» в единственном числе. Перед «какой?» (small, busy), множественным числом и my / your его нет.'];
+  if (o.k==='del' && o.t==='not') return ['neg', 'Пропущено not. Отрицание: am / is / are + not.'];
+  if (o.k==='sub' && lev(o.u.split(''), o.t.split(''))[o.u.length][o.t.length] <= 1 && o.t.length > 3) return ['typo', `Опечатка: «${o.u}» → «${o.t}».`];
+  if (o.k==='del') return ['word', `Пропущено слово «${o.t}»${ruOf(o.t)}.`];
+  if (o.k==='ins') return ['word', `Лишнее слово «${o.u}».`];
+  return ['word', `«${o.u}» → «${o.t}»${ruOf(o.t)}.`];
+}
+function check(answer, accepted){
+  const u = toks(answer);
+  let best = null;
+  for (const a of accepted) { const t = toks(a); const r = align(u,t); if (!best || r.dist < best.dist) best = {...r, t, a}; }
+  if (best.dist === 0) return {ok:true, a:best.a};
+  const errs = [];
+  if (best.dist >= Math.max(3, Math.ceil(best.t.length*.75))) { st.errors.word = (st.errors.word||0) + 1; return {ok:false, a:best.a, errs:[['word','Получилась другая фраза. Посмотри на правильный вариант и послушай его: эта фраза ещё вернётся в повторении.']], diff:u.map(x => `<s>${esc(x)}</s>`).join(' ')}; }
+  if ([...u].sort().join(' ') === [...best.t].sort().join(' ')) errs.push(['order', BE.includes(best.t[0]) ? 'Слова верные, порядок другой. В вопросе am / is / are идёт первым: Are you ready?' : 'Слова верные, порядок другой: кто → am / is / are → остальное.']);
+  else {
+    const ops = best.ops.filter(o => o.k !== 'eq'), moved = new Set();
+    for (const o of ops) if (o.k==='del' && BE.includes(o.t) && !moved.has(o)) { const j = ops.find(p => p.k==='ins' && p.u===o.t && !moved.has(p)); if (j) { moved.add(o); moved.add(j); errs.push(['order', `«${o.t}» стоит не на своём месте. ${ops.indexOf(o) < ops.indexOf(j) ? `В вопросе ${o.t} выходит вперёд, перед тем, о ком спрашиваешь: ${cap(o.t)} the task ready?` : `В обычной фразе ${o.t} стоит после того, о ком говоришь: The task ${o.t} ready.`}`]); } }
+    for (const o of ops) if (!moved.has(o)) errs.push(explain(o));
+  }
+  const diff = [...u].sort().join(' ') === [...best.t].sort().join(' ') ? u.map(x => `<s>${esc(x)}</s>`).join(' ') : best.ops.map(o => o.k==='eq' ? esc(o.u) : o.k==='del' ? `<ins>${esc(o.t)}</ins>` : o.k==='ins' ? `<s>${esc(o.u)}</s>` : `<s>${esc(o.u)}</s> <ins>${esc(o.t)}</ins>`).join(' ');
+  for (const [k] of errs) st.errors[k] = (st.errors[k]||0) + 1;
+  return {ok:false, a:best.a, errs, diff};
+}
+
+/* ---------- spaced repetition ---------- */
+function gradeWord(en, ok){ const v = st.V[en] || (st.V[en] = {s:0, due:0, taps:0}); v.s = ok ? Math.min(5, v.s+1) : Math.max(1, v.s-1); v.due = today() + INT[v.s]; }
+function gradeCard(id, ok){ const c = st.S[id] || (st.S[id] = {s:0, due:0}); c.s = ok ? Math.min(5, c.s+1) : Math.max(0, c.s-1); c.due = today() + INT[c.s]; }
+function buildDaily(){
+  const t = today(), keys = Object.keys(DICT).filter(k => !UIW[k]);
+  let words = Object.entries(st.V).filter(([k,v]) => DICT[k] && !UIW[k] && v.s>0 && v.s<5 && v.due<=t).sort((a,b) => a[1].s-b[1].s).map(([k]) => k);
+  if (words.length < 4) words = words.concat(Object.entries(st.V).filter(([k,v]) => DICT[k] && !UIW[k] && v.s>0 && !words.includes(k)).sort((a,b) => a[1].s-b[1].s).map(([k]) => k));
+  words = words.slice(0,5);
+  const items = words.map((en, n) => {
+    const others = shuffle(keys.filter(k => k!==en)).slice(0,3);
+    const mode = n%3===2 && canSpeak() ? 'listen' : n%2 ? 'ruen' : 'enru';
+    if (mode==='ruen') return {t:'vmc', w:en, q:`Как будет «${DICT[en]}»?`, opts:shuffle([en,...others]), a:en};
+    return {t:'vmc', w:en, mode, q: mode==='listen' ? 'Что ты услышал?' : `Что значит <b>${esc(en)}</b>?`, say:en, opts:shuffle([DICT[en], ...others.map(k => DICT[k])]), a:DICT[en]};
+  });
+  const sents = POOL.filter(p => st.lessonMax >= p.need && (st.S[p.id]?.due ?? 0) <= t).sort((a,b) => (st.S[a.id]?.s||0)-(st.S[b.id]?.s||0)).slice(0,4);
+  const mine = st.custom.filter(c => (st.S[c.id]?.due ?? 0) <= t).slice(0,1);
+  return shuffle([...items, ...sents, ...mine]).concat([{t:'end'}]);
+}
+
+/* ---------- exercise runner ---------- */
+let run = null;
+function startRun(kind){ if (kind==='lesson' && st.lesson < st.lessonMax && st.lessonMax < LESSON.length-1) st.lesson = st.lessonMax; if (kind==='lesson' && st.lesson >= LESSON.length-1) st.lesson = 0; run = kind==='lesson' ? {kind, items:LESSON, i:st.lesson, ans:false} : {kind, items:buildDaily(), i:0, ans:false, got:[]}; render(); }
+function ruleFor(it){
+  const lim = run.kind==='lesson' ? run.i : (it.need || 0);
+  if (it.t==='vmc' || it.t==='ex' || it.t==='end' || !lim) return '';
+  let ex = null; for (let j = 0; j < lim && j < LESSON.length; j++) if (LESSON[j].t==='ex') ex = LESSON[j];
+  return ex ? `<button class="tiny" data-rule>Напомнить правило</button><div class="rule" hidden><h3>${ex.h}</h3>${ex.html}</div>` : '';
+}
+const SUM = `<details class="sum"><summary>Вся тема на одном экране</summary><dl>
+<dt>Связка обязательна</dt><dd>«Я занят» → <b>I am busy.</b> «Я опаздываю» → <b>I am late.</b> Без am / is / are фраза не работает.</dd>
+<dt>Какую форму брать</dt><dd>I <b>am</b> (I'm) · he / she / it <b>is</b> (he's, she's) · you / we / they <b>are</b> (you're, we're, they're)</dd>
+<dt>Маленькое a</dt><dd>Проверяй вопросом. <b>Кто? Что?</b> → нужно a: I am <b>a</b> manager, this is <b>a</b> new project. <b>Какой? В каком состоянии?</b> → без a: I am busy, the task is urgent, we are behind. Не ставится перед множественным числом (developers) и перед my / your (my team).</dd>
+<dt>Отрицание</dt><dd>+ <b>not</b>: I'm not available · the task isn't urgent · we aren't behind</dd>
+<dt>Вопрос</dt><dd>am / is / are в начало: <b>Are you available?</b> <b>Is the task blocked?</b> Ответ: Yes, I am. / No, I'm not.</dd>
+</dl><p style="margin:0 0 12px">Подробнее в справочнике: <a class="kl" data-note="to be — связка">связка</a> <a class="kl" data-note="to be — am, is, are">am, is, are</a> <a class="kl" data-note="a — кто или какой">a</a> <a class="kl" data-note="not — отрицание">not</a> <a class="kl" data-note="to be — вопрос">вопрос</a></p></details>`;
+function itemHTML(it){
+  const nxt = `<div class="row"><button class="btn blue" id="next" data-ui="next" ${it.t==='ex'?'':'hidden'}>${uiw('next')} →</button></div>`;
+  if (it.t==='ex') return `<div class="card ex">${it.img ? `<img class="eximg" src="images/${encodeURI(it.img)}.webp" alt="" onerror="this.remove()">` : ''}<h2>${it.h}</h2>${it.html}<div class="row">${sayBtn(it.say,true)}</div>${SAMPLE ? `<div class="claude"><div class="ask"><input id="cq" placeholder="Не понятно? Спроси своими словами"><button class="btn ghost" id="cgo">Спросить</button></div><div class="out" id="cout"></div></div>` : ''}</div>${nxt}`;
+  if (it.t==='mc' || it.t==='fill' || it.t==='vmc') {
+    const q = it.t==='fill' ? esc(it.q).replace('___','<span class="gap">?</span>') : it.q;
+    const sp = it.say ? sayBtn(it.say, it.mode==='listen') : '';
+    const qq = it.mode==='listen' ? `<div class="q">${q}</div><div class="row" style="margin:-6px 0 14px">${sp}</div>` : `<div class="q">${q} ${sp}</div>`;
+    return `${qq}<div class="opts">${it.opts.map((o,n) => `<button class="opt" data-o="${n}">${esc(o)}</button>`).join('')}</div>${ruleFor(it)}<div id="fb"></div>${nxt}`;
+  }
+  if (it.t==='drill') return `<div class="kicker">Отработка правила</div><h2>${esc(it.h)}</h2><p class="sub">${esc(it.sub)}</p><div class="drill" id="drill"></div>${ruleFor(it)}<div id="fb"></div>${nxt}`;
+  if (it.t==='build') return `<div class="kicker">Собери фразу</div><div class="q">${esc(it.ru)}</div><div class="chips line" id="line"></div><div class="chips" id="pool">${shuffle(it.words).map(x => `<button class="chip" data-c="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="row"><button class="btn" id="chk" data-ui="check">${uiw('check')}</button></div>${ruleFor(it)}<div id="fb"></div>${nxt}`;
+  if (it.t==='tr') return `<div class="kicker">Скажи по-английски</div><div class="q">${esc(it.ru)}</div>${it.hint ? `<div class="hint">${esc(it.hint)}</div>` : ''}<div class="ask"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши или продиктуй">${micBtn('ans')}</div><div class="partial" id="partial"></div><div class="row"><button class="btn" id="chk" data-ui="check">${uiw('check')}</button></div>${ruleFor(it)}<div id="fb"></div>${nxt}`;
+  if (it.t==='end') {
+    if (run.kind==='lesson') return `<div class="end card"><div class="kicker">Тема пройдена</div><div class="big">Теперь ты можешь сказать</div><ul class="can">${CAN.map(c => `<li><div>${esc(c.en)}<em>${esc(c.ru)}</em></div>${sayBtn(c.en)}</li>`).join('')}</ul></div><div class="row"><button class="btn blue" data-tab="home">${uiw('done')}</button></div>`;
+    const got = [...new Set(run.got)];
+    return `<div class="end card"><div class="kicker">Разминка готова</div><div class="big">${uiw('done')}. Увидимся завтра</div>${got.length ? `<p>Стали крепче: ${got.map(x => `<b>${esc(x)}</b>`).join(', ')}.</p>` : ''}<p class="sub">Повторения на завтра система уже разложила сама.</p></div><div class="row"><button class="btn blue" data-tab="daily">К практике</button></div>`;
+  }
+  return '';
+}
+function fbHTML(r, it){
+  if (r.drill) return `<div class="fb ${r.ok ? 'good' : 'bad'}"><h4>${r.ok ? 'Правило отработано' : 'Пара ошибок — это нормально'}</h4><div>${r.ok ? 'Дальше фразы из речи.' : 'Эти случаи ещё вернутся в дейли.'}</div></div>`;
+  const why = it.why ? `<div class="why">${esc(it.why)}</div>` : '';
+  if (r.ok) return `<div class="fb good"><h4>Верно</h4>${r.a ? `<div>${esc(r.a)} ${sayBtn(r.a)}</div>` : ''}${why}</div>`;
+  if (r.errs) return `<div class="fb bad"><h4>Ошибок: ${r.errs.length}</h4><div class="diff">${r.diff}</div><div>Правильно: <b>${esc(r.a)}</b> ${sayBtn(r.a)}</div><ol class="errs">${r.errs.map(e => `<li>${esc(e[1])}</li>`).join('')}</ol>${SAMPLE ? `<div class="claude"><button class="tiny" id="cwhy">Объясни подробнее</button><div class="out" id="cout"></div></div>` : ''}</div>`;
+  return `<div class="fb bad"><h4>Правильно: ${esc(r.a)}</h4>${why}</div>`;
+}
+function answered(it, ok, r){
+  run.ans = true; addMin(.5);
+  if (it.w) { gradeWord(it.w, ok); if (ok) run.got.push(it.w); }
+  if (it.id) gradeCard(it.id, ok);
+  if (!ok && run.kind==='daily' && !it.again && it.t!=='vmc') run.items.splice(run.items.length-1, 0, {...it, again:true});
+  $('#fb').innerHTML = fbHTML(r, it);
+  $('#next').hidden = false; $('#next').focus();
+  if (run.kind==='lesson') st.lessonMax = Math.max(st.lessonMax, run.i+1);
+  save();
+  const cw = $('#cwhy');
+  if (cw) cw.onclick = () => askClaude(`Ученик ответил: «${r.user}». Правильно: «${r.a}». Объясни, в чём ошибки.`, $('#cout'));
+}
+function bindItem(it){
+  if (it.t==='ex' && SAMPLE) { const go = () => { const q = $('#cq').value.trim(); if (q) askClaude(q, $('#cout')); }; $('#cgo').onclick = go; $('#cq').onkeydown = e => { if (e.key==='Enter') go(); }; }
+  if (it.t==='drill') runDrill(it);
+  if (it.opts) document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (run.ans) return;
+    const o = it.opts[+b.dataset.o], ok = o===it.a;
+    document.querySelectorAll('.opt').forEach(x => { if (it.opts[+x.dataset.o]===it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); if (it.t==='fill') st.errors.beform = (st.errors.beform||0)+1; }
+    answered(it, ok, {ok, a: ok ? (it.mode==='listen' ? it.say : '') : (it.mode==='listen' ? `${it.say} — ${it.a}` : it.a)});
+  });
+  if (it.t==='build') {
+    const line = $('#line'), pool = $('#pool');
+    [line, pool].forEach(el => el.onclick = e => { const c = e.target.closest('.chip'); if (!c || run.ans) return; (c.parentNode===pool ? line : pool).appendChild(c); });
+  }
+  const chk = $('#chk');
+  if (chk) {
+    const go = () => {
+      if (run.ans) { next(); return; }
+      const user = it.t==='build' ? [...$('#line').children].map(c => c.dataset.c).join(' ') : $('#ans').value.trim();
+      if (!user) return;
+      const r = check(user, it.a); r.user = user;
+      chk.hidden = true; answered(it, r.ok, r);
+    };
+    chk.onclick = go;
+    const inp = $('#ans'); if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key==='Enter') go(); }; }
+  }
+  const n = $('#next'); if (n) n.onclick = next;
+}
+function runDrill(it){
+  const items = it.n ? shuffle(it.items).slice(0, it.n) : shuffle(it.items);
+  const q = items.map((_,k) => k), missed = new Set(); let res = 0, busy = false;
+  const box = $('#drill');
+  const show = () => {
+    if (!q.length) { box.innerHTML = `<div class="dbar"><i style="width:100%"></i></div><div class="dsum">${items.length - missed.size} из ${items.length} с первого раза</div>`; answered(it, missed.size <= 1, {ok: missed.size <= 1, drill:true}); return; }
+    const d = items[q[0]], opts = d.o || it.o;
+    box.innerHTML = `<div class="dbar"><i style="width:${Math.round(res/items.length*100)}%"></i></div><div class="dn">${res + 1} из ${items.length}</div><div class="dq">${esc(d.p)}</div><div class="dopts">${(it.shuf ? shuffle(opts) : opts).map(o => `<button class="opt" data-d="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="dfb" id="dfb"></div>`;
+    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+      if (busy) return; busy = true;
+      const ok = b.dataset.d === d.a, fb = $('#dfb');
+      box.querySelectorAll('[data-d]').forEach(x => { if (x.dataset.d === d.a) x.classList.add('right'); });
+      if (ok) { res++; q.shift(); fb.classList.add('good'); fb.textContent = 'Верно'; setTimeout(() => { busy = false; show(); }, 600); }
+      else {
+        b.classList.add('wrong');
+        if (!missed.has(q[0])) { missed.add(q[0]); if (it.err) st.errors[it.err] = (st.errors[it.err]||0) + 1; }
+        q.push(q.shift());
+        fb.innerHTML = `<span>Правильно: <b>${esc(d.a)}</b>${d.h ? `<br>${esc(d.h)}` : ''}<br><small class="dn">Этот вопрос повторится в конце серии.</small></span><button class="btn ghost" id="dgo">Дальше</button>`;
+        const g = $('#dgo'); g.focus(); g.onclick = () => { busy = false; show(); };
+      }
+    });
+  };
+  show();
+}
+function next(){
+  if (!run) return;
+  run.i++; run.ans = false;
+  if (run.kind==='lesson') { st.lesson = Math.min(run.i, LESSON.length-1); st.lessonMax = Math.max(st.lessonMax, run.i); }
+  save(); render();
+}
+async function askClaude(q, out){
+  if (!SAMPLE || !out) return;
+  const topic = 'глагол to be (am / is / are), артикль a, отрицание с not, вопросы';
+  out.textContent = 'Думаю…';
+  try {
+    const r = await SAMPLE(`Ты объясняешь английский человеку, который начал учить его с полного нуля и говорит по-русски. Тема недели: ${topic}. Его вопрос или ситуация: ${q}\nОтветь по-русски, 3–6 коротких предложений, без грамматических терминов, с двумя короткими примерами на английском из работы менеджера проекта. Без приветствий.`, {modelTier:'quick', onText: ({text}) => { out.textContent = text; }});
+    out.textContent = r.text;
+  } catch(e) { out.textContent = e && e.code==='not_granted' ? 'Доступ к Claude выключен.' : 'Не получилось ответить, попробуй чуть позже.'; }
+}
+
+/* ---------- views ---------- */
+function weekHTML(){
+  const t = today(), dow = (new Date().getDay()+6)%7, mon = t-dow, names = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  return `<div class="week">${names.map((n,i) => { const d = mon+i, m = st.days[dkey(d)], dt = new Date(d*864e5).getUTCDate(); const ev = i===4 ? 'Финал' : ''; return `<div class="day ${m ? 'done' : ''} ${d===t ? 'today' : ''}"><small>${n}</small><b>${dt}</b>${m ? `<small><span class="lg">${Math.max(1,Math.round(m))} мин</span><span class="sh">${Math.max(1,Math.round(m))}′</span></small>` : d===t ? `<small class="lg">${uiw('today')}</small>` : ''}<span class="ev">${ev}</span></div>`; }).join('')}</div>`;
+}
+function pathSteps(){
+  const wp = window.WORK ? WORK.progress() : {done:0, all:1}, L = st.lessonMax >= LESSON.length-1, R = !!st.readDone, Wd = wp.done === wp.all;
+  const WD = (st.wlDone || 0) >= 3;
+  return [
+    {k:'words', kind:'Слова', a:'data-tab="words"', t:'Слова для работы', d: WD ? 'Выучены, повторяются в разминке' : st.wlDone ? `Наборов пройдено: ${st.wlDone} из 3` : '15 рабочих слов: available, blocked, not yet… Каждое сразу в чате · 15 минут', y:WD, part:(st.wlDone || 0) / 3},
+    {k:'lesson', kind:'Учим', a:'data-start="lesson"', t:'Урок: am, is, are', d: L ? 'Пройден. Можно повторить в любой момент' : st.lessonMax > 0 ? `Пройдено ${st.lessonMax} из ${LESSON.length-1} шагов` : 'Объяснение по шагам и короткие упражнения · 15 минут', y:L, part: L ? 1 : st.lessonMax/(LESSON.length-1)},
+    {k:'read', kind:'Читаем', a:'data-tab="read"', t:'Онбординг: вики проекта', d: R ? 'Пройден: ты знаешь, кто есть кто и что в спринте' : st.rd && st.rd.t ? `Задач сделано: ${st.rd.t} из ${RDN}` : '6 задач по двум страницам вики: команда и спринт · 15 минут', y:R, part: R ? 1 : st.rd ? st.rd.t / RDN : 0},
+    {k:'work', kind:'Применяем', a:'data-tab="work"', t:'Рабочий день', d: Wd ? 'Пройден. Можно пройти заново' : wp.done ? `Продолжить: ${wp.done} из ${wp.all} задач` : 'Финал недели: чаты с командой, созвон, клиент, тикеты · 30 минут', y:Wd, part: wp.done/wp.all}];
+}
+function homeV(){
+  const doneToday = !!st.days[dkey(today())], steps = pathSteps(), nx = steps.find(x => !x.y);
+  const can = CAN.filter(c => st.lessonMax >= c.need).concat(st.custom.map(c => ({en:c.a[0], ru:c.ru})));
+  const next = MAP[0][1][1];
+  const dot = (x, n) => x.y ? '✓' : n + 1;
+  return `<div class="hhead"><div><div class="eyebrow">Спринт 1 из 16 · уровень A1.1</div><h1>Кто я и чем занимаюсь</h1><p class="sub">Цель недели: представиться и рассказать про свою работу 4–5 фразами.</p></div></div>
+  ${weekHTML()}
+  <div class="homeg">
+   <section class="card"><h2>Путь недели</h2><p class="sub">Шаги по порядку: слова, потом правило, потом знакомство с командой. В конце применяешь всё в рабочем дне.</p>
+    <ol class="path">${steps.map((x, n) => `<li class="${x.y ? 'y' : x === nx ? 'now' : ''}"><span class="pdot">${dot(x, n)}</span><button class="pcard" ${x.a}><small>${x.kind}</small><strong>${x.t}</strong><span>${x.d}</span>${x.part && !x.y ? `<i class="pbar"><b style="width:${Math.round(x.part*100)}%"></b></i>` : ''}${x === nx ? `<em class="pgo">${x.part ? 'Продолжить' : 'Начать'} →</em>` : ''}</button></li>`).join('')}
+     <li class="lock"><span class="pdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div class="pcard"><small>Следующий спринт · с понедельника</small><strong>${esc(next[0])}</strong><span>${esc(next[1])}</span></div></li></ol>
+   </section>
+   <aside>
+    <button class="card pr ${doneToday ? 'ok' : ''}" data-tab="daily"><small>Практика на сегодня</small><strong>${doneToday ? 'Сделано ✓' : '2 письма и разминка'}</strong><span>${doneToday ? 'Завтра будут новые письма. Можно потренироваться ещё.' : 'Каждый день 10 минут, чтобы выученное не забылось.'}</span><em class="pgo">${doneToday ? 'Открыть' : 'Начать'} →</em></button>
+    <div class="card"><h3>Уже можешь сказать</h3>${can.length ? `<ul class="can">${can.slice(0, 4).map(c => `<li><div>${esc(c.en)}<em>${esc(c.ru)}</em></div>${sayBtn(c.en)}</li>`).join('')}</ul>${can.length > 4 ? `<button class="tiny" data-tab="progress">Все фразы (${can.length}) →</button>` : ''}` : '<p class="sub">Появится после первых шагов урока.</p>'}</div>
+   </aside>
+  </div>`;
+}
+function progressV(){
+  const can = CAN.filter(c => st.lessonMax >= c.need).concat(st.custom.map(c => ({en:c.a[0], ru:c.ru})));
+  const lv = Math.min(1, st.lessonMax/(LESSON.length-1))/4, answered = st.asks.filter(a => a.a);
+  const days = Object.keys(st.days).length, mins = Math.round(Object.values(st.days).reduce((a, b) => a + b, 0));
+  return `<h1>Прогресс</h1><p class="sub">Что уже получается. Пропуски здесь не считаются.</p>
+  <div class="stats"><div><b>${days}</b><span>${days === 1 ? 'день' : days < 5 ? 'дня' : 'дней'} занятий</span></div><div><b>${mins}</b><span>минут всего</span></div><div><b>${can.length}</b><span>фраз умеешь сказать</span></div></div>
+  <div class="card" style="margin-top:16px"><h2>Путь до B2</h2><div class="lvl">${['A1.1','A1.2','A1.3','A1.4','A2','B1','B2'].map((n,i) => `<div><i style="width:${i===0 ? Math.round(lv*400) : 0}%"></i></div>`).join('')}</div><div class="lvlnames">${['A1.1','A1.2','A1.3','A1.4','A2','B1','B2'].map(n => `<span>${n}</span>`).join('')}</div>
+   <div class="map">${MAP.slice(0, 1).map(([lv2, ss]) => `<p class="sub" style="margin-top:14px">Спринты уровня ${lv2}</p><ol>${ss.map((x, i) => `<li class="${i===0 ? 'cur' : ''}">${esc(x[0])} <small>· ${esc(x[1])}</small></li>`).join('')}</ol>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><h2>Уже можешь сказать</h2>${can.length ? `<ul class="can">${can.map(c => `<li><div>${esc(c.en)}<em>${esc(c.ru)}</em></div>${sayBtn(c.en)}</li>`).join('')}</ul>` : '<p class="sub">Появится после первых шагов урока.</p>'}</div>
+  <div class="card" style="margin-top:16px"><h2>Как ты говорил тогда и сейчас</h2>${st.demos.length ? st.demos.slice().reverse().map(d => `<div class="hist"><small>${esc(d.date)}</small><div>${esc(d.text)}</div></div>`).join('') : '<p class="sub">Здесь собираются твои голосовые апдейты из рабочего дня. Через пару месяцев будет видно разницу.</p>'}</div>
+  ${answered.length ? `<div class="card" style="margin-top:16px"><h2>Ответы коуча</h2><ul class="can">${answered.map(a => `<li><div>${esc(a.a)}<em>${esc(a.q)}</em></div>${sayBtn(a.a)}</li>`).join('')}</ul></div>` : ''}`;
+}
+const HOWCARD = () => `<div class="card how"><h2>Как сказать по-английски?</h2><p class="sub">Напиши по-русски, что хочешь сказать на работе.</p><div class="ask"><input id="howq" placeholder="например: какой дедлайн?">${micBtn('howq')}<button class="btn" id="howgo">Найти</button></div><div class="partial" id="partial"></div><div id="howres"></div></div>`;
+const BACKTO = (t, n) => `<button class="back2" data-tab="${t}">← ${n}</button>`;
+const stem = s => s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9 ]/g,' ').split(/\s+/).filter(x => x.length>1).map(x => x.slice(0, x.length>4 ? 4 : x.length));
+function howTo(){
+  const q = $('#howq').value.trim(); if (!q) return;
+  const qs = stem(q); let best = null, sc = 0;
+  for (const p of PHRASES) { const ps = stem(p[0]); const hit = qs.filter(x => ps.includes(x)).length / Math.max(qs.length, ps.length); if (hit > sc) { sc = hit; best = p; } }
+  const box = $('#howres');
+  if (best && sc >= .5) {
+    box.innerHTML = `<div class="res"><b>${esc(best[1])}</b> ${sayBtn(best[1],true)}<div class="sub">${esc(best[0])}</div><div class="row"><button class="btn ghost" id="addp">Добавить в повторение</button></div></div>`;
+    $('#addp').onclick = () => { const id = 'c'+Date.now(); st.custom.push({id, t:'tr', ru:best[0], a:[best[1]]}); save(); $('#addp').outerHTML = '<span class="sub">Добавлено, будет в дейли.</span>'; };
+  } else {
+    st.asks.push({q, a:'', ts:Date.now()}); save();
+    box.innerHTML = `<div class="res">В разговорнике такого пока нет. Вопрос ушёл коучу, ответ появится здесь же.${SAMPLE ? `<div class="claude"><button class="tiny" id="cask">Спросить Claude сейчас</button><div class="out" id="cout"></div></div>` : ''}</div>`;
+    const c = $('#cask'); if (c) c.onclick = () => askClaude(`Как сказать по-английски на работе: «${q}»? Дай 1–2 простых варианта.`, $('#cout'));
+  }
+}
+function runV(){
+  if (!run) return '';
+  const it = run.items[run.i];
+  const dots = run.kind==='lesson' ? `<div class="dots">${LESSON.slice(0,-1).map((_,n) => `<button class="${n===run.i ? 'c' : n<=st.lessonMax ? 'd' : ''}" data-step="${n}" ${n<=st.lessonMax ? '' : 'disabled'} aria-label="Шаг ${n+1}"></button>`).join('')}</div>` : `<div class="dots">${run.items.slice(0,-1).map((_,n) => `<button class="${n===run.i ? 'c' : n<run.i ? 'd' : ''}" disabled aria-label="Задание ${n+1}"></button>`).join('')}</div>`;
+  return `<div class="step">${run.kind==='lesson' ? BACKTO('home','Учёба') : BACKTO('daily','Практика')}<div class="kicker">${run.kind==='lesson' ? 'Урок: am, is, are' : 'Разминка'}</div>${dots}${run.kind==='lesson' ? SUM : ''}${itemHTML(it)}</div>`;
+}
+function lessonV(){ if (!run || run.kind!=='lesson') { run = {kind:'lesson', items:LESSON, i:st.lesson, ans:false}; } return runV(); }
+function dailyV(){
+  if (run && run.kind==='daily') return runV();
+  const done = !!st.days[dkey(today())];
+  return `<h1>Дейли</h1><p class="sub">5 минут. Слова и фразы, которые пора освежить, плюс немного из темы недели. Что именно, система решает сама.</p><div class="row"><button class="btn blue" data-start="daily">${done ? 'Ещё раз' : 'Начать'}</button></div>`;
+}
+/* ---------- words of the week: easy ones as a list, real new ones as cards ---------- */
+const EASYW = ['team','project','manager','designer','developer','tester','client','colleague','company','office','boss','business','deadline','meeting','task','call','team lead','new','free','ready','done','sure','here','remote','in a meeting','on a call','in progress'];
+const WSETS = [['busy','available','out of office','sick','back'], ['almost','behind','blocked','on track','on time'], ['urgent','late','not yet','still','already']];
+const EIMG = {team:'team-1', business:'business-1', company:'company-4', deadline:'deadline-1', developer:'developer-1'};
+const WSETN = ['Где ты и можно ли тебя дёрнуть','Статус задачи и проекта','Срочность и время'];
+const WIMG = {company:'company-4'};
+function wInfo(w){
+  const n = (window.KB || {})[w]; if (!n) { const c = (WX[w] || {}).c; return c ? {w, ru:c[0], pr:c[1], real:c[2], trick:c[3] || '', ex:''} : {w, ru:DICT[w] || ''}; }
+  const b = n.b, g = re => (b.match(re) || [, ''])[1].trim();
+  const ex = (b.split('## Примеры')[1] || '').split('\n').find(l => /^- /.test(l)) || '';
+  return {w, ru:g(/^# [^—\n]*—\s*([^\n]+)/m), pr:g(/\*\*Произношение:\*\*\s*([^\n]+)/), real:g(/\*\*Откуда слово \(правда\):\*\*\s*([^\n]+)/), trick:g(/\*\*Зацепка[^*]*:\*\*\s*([^\n]+)/), ex:ex.replace(/^- /, '').trim()};
+}
+/* each new word: card, then a work situation, building the phrase, saying it yourself */
+const WX = {
+ busy:{sit:['max','Are you free now? 🙂','Ты сейчас свободен?',["Sorry, I'm busy.","Sorry, I'm back.","Sorry, I'm on track."]], b:['Извини, я занят.',['Sorry,',"I'm",'busy.'],'is'], tr:['Я занят.',["I'm busy.",'I am busy.']]},
+ available:{c:['свободен, доступен (для звонка, задачи)','эвэ́йлэбл','avail «пригодиться» + -able «можно»: тот, кем сейчас можно воспользоваться. Вежливее и «рабочее», чем free.'], sit:['max','Are you available for a call at two?','Ты свободен для созвона в два?',["Sure, I'm available.","Sure, I'm blocked.","Sure, I'm sick."]], b:['Анна свободна?',['Is','Anna','available?'],'are'], tr:['Я свободен в час.',["I'm available at one.",'I am available at one.',"I'm free at one."]]},
+ 'out of office':{c:['не на работе: отпуск, выходной','аут ов о́фис','Дословно «вне офиса». Автоответ в почте так и называется: Out of office, коротко OOO.'], sit:['anna','Is Ivan here today?','Иван сегодня здесь? Ты видишь в календаре у Ивана: отпуск.',['No, he is out of office.','No, he is on track.','No, he is in progress.']], b:['Я не на работе в пятницу.',["I'm",'out','of','office','on','Friday.'],'is'], tr:['Она не на работе.',['She is out of office.',"She's out of office.",'She is OOO.']]},
+ sick:{c:['болен','сик','Старое германское слово, родня немецкого siech «хворый». На работе: I’m sick today — «я сегодня болею».'], sit:['kate','Hi team! Sorry, I am sick today 🤒','Привет, команда! Простите, я сегодня болею.',['Oh no! No problem, the tests are not urgent.','Great! The tests are urgent.','Cool, the tests are done.']], b:['Макс сегодня болеет.',['Max','is','sick','today.'],'are'], tr:['Я болею.',["I'm sick.",'I am sick.',"I'm sick today."]]},
+ back:{c:['вернулся, снова на месте','бэк','back — «назад, спина». I’m back — «я снова здесь»: после обеда, отпуска, болезни.'], sit:['ivan','Hi! The call is at ten. Are you here?','Привет! Созвон в десять. Ты здесь? (Ты отходил на обед.)',["Yes, I'm back!","Yes, I'm sick!","Yes, I'm out of office!"]], b:['Анна вернулась.',['Anna','is','back.'],'are'], tr:['Я вернулся.',["I'm back.",'I am back.']]},
+ behind:{c:['отстаёт, позади графика','биха́йнд','be- + hind «зад»: позади. We are behind — «мы отстаём от графика». Пара к on track.'], sit:['client','Is the project on time?','Проект идёт по графику? Ты видишь: две задачи опаздывают.',['No, sorry, we are behind.','Yes, we are behind.','Yes, we are sick.']], b:['Мы отстаём.',['We','are','behind.'],'is'], tr:['Проект отстаёт.',['The project is behind.',"The project's behind."]]},
+ almost:{sit:['ivan','Is the code done?','Код готов? Ты видишь в тикете: готов на 95%.',["Almost! It's almost done.","Yes, it's done.","It's blocked."]], b:['Дизайн почти готов.',['The','design','is','almost','ready.'],'are'], tr:['Почти готово.',['Almost done.',"It's almost done.","It's almost ready.",'Almost ready.','It is almost done.']]},
+ blocked:{c:['заблокирован: не может двигаться дальше','блокт','block — «блок, преграда»: задача упёрлась в преграду и стоит. Тоже статус в Jira.'], sit:['max','The design is not ready, so the code is not ready too 😕','Дизайн не готов, поэтому и код не готов.',['So the task is blocked.','So the task is on track.','So the task is done.']], b:['Я заблокирован, нет дизайна.',["I'm",'blocked.','No','design.'],'is'], tr:['Задача заблокирована.',['The task is blocked.',"The task's blocked.",'Task is blocked.']]},
+ 'on track':{c:['идёт по плану','он трэк','track — «колея, путь»: проект едет по своей колее. Любимая фраза статусов для клиента.'], sit:['client','Is the project OK? The deadline is Friday.','Проект в порядке? Дедлайн в пятницу.',['Yes, we are on track.','Yes, we are blocked.','Yes, we are sick.']], b:['Проект идёт по плану.',['The','project','is','on','track.'],'in'], tr:['Мы идём по плану.',['We are on track.',"We're on track."]]},
+ 'on time':{c:['вовремя','он тайм','Дословно «на времени»: ровно к сроку.'], sit:['client','The demo is on Friday. Is it OK?','Демо в пятницу. Всё в порядке? Ты видишь: всё по плану.',["Yes, it's on time.","Yes, it's back.","Yes, it's sick."]], b:['Демо вовремя.',['The','demo','is','on','time.'],'in'], tr:['Всё вовремя.',["It's on time.",'It is on time.','Everything is on time.']]},
+ urgent:{sit:['client','The demo is today, and the login is broken! 😱','Демо сегодня, а вход сломан!',["It's urgent!","It's on track!","It's back!"]], b:['Это срочно?',['Is','it','urgent?'],'are'], tr:['Это срочно.',["It's urgent.",'It is urgent.','This is urgent.']]},
+ late:{sit:['anna','The meeting is at ten. Where is Max? 🤔','Встреча в десять. Где Макс?',["He's late.","He's on track.","He's available."]], b:['Извини, я опаздываю.',['Sorry,',"I'm",'late.'],'is'], tr:['Клиент опаздывает.',['The client is late.',"The client's late."]]},
+ 'not yet':{c:['ещё нет, пока нет','нот ет','yet — «ещё» в вопросах и отрицаниях. Not yet — короткий честный ответ на «уже готово?».'], sit:['ivan','Is the task done?','Задача готова? Ты видишь: статус In progress.',['Not yet.',"Yes, it's done.","It's back."]], b:['Нет, ещё нет.',['No,','not','yet.'],'is'], tr:['Ещё нет.',['Not yet.','No, not yet.']]},
+ still:{c:['всё ещё','стил','Старое значение — «неподвижно»: всё стоит на месте, то есть «всё ещё».'], sit:['client','Is the login page still in progress?','Страница входа всё ещё в работе? Ты видишь: да, в работе.',["Yes, it's still in progress.","Yes, it's still done.","Yes, it's still sick."]], b:['Задача всё ещё срочная.',['The','task','is','still','urgent.'],'are'], tr:['Я всё ещё занят.',["I'm still busy.",'I am still busy.']]},
+ already:{c:['уже','олрэ́ди','all + ready, «всё готово». Так и запоминай: уже — значит всё готово.'], sit:['anna','Is the design ready for the demo?','Дизайн готов к демо? Ты видишь: дизайн сдан вчера.',["Yes, it's already done.","No, it's already late.","Yes, it's already sick."]], b:['Клиент уже здесь.',['The','client','is','already','here.'],'are'], tr:['Уже готово.',["It's already done.",'It is already done.','Already done.',"It's already ready."]]}};
+const WPPL = {anna:['Anna','Designer','#7b5cff'], max:['Max','Developer','#1f9d6b'], ivan:['Ivan','Team lead','#d98a00'], client:['Mark','Client','#4a6fa5'], kate:['Kate','Tester','#c2410c']};
+const WPH = ['card','sit','build','say'], WPHN = ['Слово','Ситуация','Собери фразу','Скажи сам'];
+function wordsV(){
+  const W = st.wl || (st.wl = {set:-1, i:0, ph:0});
+  const head = `${BACKTO('home','Учёба')}<div class="kicker">Слова для работы</div>`;
+  if (W.set === -1) return `${head}<h1>Сначала слова</h1><p class="sub">Из этих слов собираются все фразы недели. Сначала те, что ты и так понимаешь, потом новые.</p>
+   <div class="card" style="margin-top:16px"><h2>Это ты уже знаешь</h2><p class="sub">Звучат почти как по-русски, учить не надо. Просто послушай, как произносят.</p><div class="easyw">${EASYW.map(w => `<div><img loading="lazy" src="images/${encodeURI(EIMG[w] || w)}.webp" alt="" onerror="this.remove()"><p><span><b>${esc(w)}</b><em>${esc(wInfo(w).ru)}</em></span>${sayBtn(w)}</p></div>`).join('')}</div></div>
+   <div class="card" style="margin-top:16px"><h2>А это новые: 15 слов и фраз</h2><p class="sub">То, что пишут в рабочих чатах каждый день, но по-русски так не звучит. Три набора по 5. Каждое слово сразу в деле: картинка, потом рабочая ситуация в чате, потом собираешь фразу и говоришь её сам.</p><div class="wsets">${WSETS.map((x, n) => `<span class="${(st.wlDone || 0) > n ? 'y' : ''}">${(st.wlDone || 0) > n ? '✓ ' : ''}<b>${WSETN[n]}:</b> ${x.join(', ')}</span>`).join('')}</div><div class="row"><button class="btn" data-wl="go">${st.wlDone ? (st.wlDone >= 3 ? 'Повторить с начала' : `Продолжить: набор ${st.wlDone + 1}`) : 'Начать'}</button></div></div>`;
+  const set = WSETS[W.set];
+  if (W.i >= set.length) return `${head}<div class="card end"><div class="kicker">Набор ${W.set + 1} из 3 готов</div><div class="big">${set.join(', ')}</div><p class="sub">Ты уже ответил с этими словами в чатах и сказал их сам. Теперь они в повторении: разминка будет их возвращать, пока не запомнятся.</p></div><div class="row"><button class="btn" data-wl="${W.set < 2 ? 'nextset' : 'finish'}">${W.set < 2 ? `Набор ${W.set + 2}` : 'Готово, к пути недели'}</button>${W.set < 2 ? '<button class="btn ghost" data-tab="home">Потом</button>' : ''}</div>`;
+  const w = set[W.i], x = wInfo(w), X = WX[w], ph = WPH[W.ph];
+  const bar = `<p class="sub" style="margin-top:0">${WSETN[W.set]} · слово ${W.i + 1} из 5: <b>${esc(w)}</b></p><div class="wph">${WPHN.map((n, k) => `<span class="${k < W.ph ? 'y' : k === W.ph ? 'c' : ''}">${n}</span>`).join('')}</div>`;
+  const imhint = W.set === 0 && W.i < 2 ? `<p class="hintbox">I'm = «я» + связка. Пока запоминай целиком: <b>I'm busy</b> — «я занят». В уроке разберём, откуда она берётся.</p>` : '';
+  let body;
+  if (ph === 'card') body = `<div class="card wcard"><img src="images/${encodeURI(WIMG[w] || w)}.webp" alt="" onerror="this.remove()"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
+  else if (ph === 'sit') { const [who, msg, ru, opts] = X.sit, pp = WPPL[who], ord = W.ord || [0, 1, 2];
+    body = `<div class="card wsit"><div class="wchat"><div class="wch"><span class="av" style="background:${pp[2]}">${pp[0][0]}</span><b>${pp[0]}</b><small>${pp[1]}</small></div><div class="wmsg"><div class="bub">${wrapW(msg)}</div><div class="wru">${esc(ru)}</div></div>${W.ok ? `<div class="wmsg me"><div class="bub">${esc(opts[0])}</div></div>` : ''}</div>
+     ${W.ok ? `<div class="fb good"><b>Отправлено.</b> ${esc(opts[0])} ${sayBtn(opts[0])}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<p class="sub">Что ответишь? Выбери сообщение.</p><div class="opts">${ord.map(k => `<button class="opt ${W.bad && W.bad[k] ? 'wrong' : ''}" data-wl="sit" data-v="${k}" ${W.bad && W.bad[k] ? 'disabled' : ''}>${esc(opts[k])}</button>`).join('')}</div>${W.bad ? `<p class="sub">Не подходит по смыслу. Подсказка: <b>${esc(w)}</b> — ${esc(x.ru)}.</p>` : ''}`}</div>`; }
+  else if (ph === 'build') { const [ru, parts, extra] = X.b, pool = W.pool || [], line = W.line || [];
+    body = `<div class="card"><h2>${esc(ru)}</h2><p class="sub" style="margin-top:2px">Собери фразу по-английски. Одно слово лишнее.</p><div class="chips line">${line.map((c, k) => `<button class="chip" data-wl="unb" data-v="${k}">${esc(c)}</button>`).join('')}</div><div class="chips">${pool.map((c, k) => `<button class="chip" data-wl="bld" data-v="${k}">${esc(c)}</button>`).join('')}</div>
+     ${W.res ? (W.res === 'ok' ? `<div class="fb good"><b>Верно:</b> ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<div class="fb bad"><b>Почти.</b> Правильно: ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}<div class="sub">${extra === 'are' || extra === 'is' || extra === 'am' ? 'Смотри на связку: I → am, он/она/оно → is, мы/вы/они → are.' : 'Посмотри на порядок и на лишнее слово.'}</div></div><div class="row"><button class="btn" data-wl="ph">Дальше →</button><button class="btn ghost" data-wl="rebuild">Собрать ещё раз</button></div>`) : `<div class="row"><button class="btn" data-wl="bcheck" ${line.length ? '' : 'disabled'}>Проверить</button></div>`}</div>${imhint}`; }
+  else { const [ru, acc] = X.tr;
+    body = `<div class="card"><h2>${esc(ru)}</h2><p class="sub" style="margin-top:2px">Напиши или продиктуй по-английски.</p><div class="ask"><input id="wtr" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(W.typed || '')}" placeholder="Напиши или продиктуй">${micBtn('wtr')}</div><div class="partial" id="partial"></div>
+     ${W.res ? fbHTML(W.res === 'ok' ? {ok:true, a:acc[0]} : W.r, {}) + `<div class="row"><button class="btn" data-wl="ph">${W.i < 4 ? 'Следующее слово →' : 'Закончить набор'}</button></div>` : `<div class="row"><button class="btn" data-wl="say">Проверить</button></div>`}</div>`; }
+  return `${head}${bar}${body}`;
+}
+function wlAct(a, v){
+  const W = st.wl, set = WSETS[W.set], w = set && set[W.i], X = w && WX[w];
+  const reset = () => { W.ord = null; W.bad = null; W.ok = false; W.pool = null; W.line = null; W.res = null; W.r = null; W.typed = ''; W.first = true; };
+  const enter = () => { reset(); const ph = WPH[W.ph]; if (ph === 'sit') W.ord = shuffle([0, 1, 2]); if (ph === 'build') { W.pool = shuffle([...WX[WSETS[W.set][W.i]].b[1], WX[WSETS[W.set][W.i]].b[2]]); W.line = []; } };
+  if (a === 'go') { W.set = (st.wlDone || 0) % 3; W.i = 0; W.ph = 0; enter(); }
+  else if (a === 'ph') { if (W.ph < 3) W.ph++; else { W.i++; W.ph = 0; if (W.i >= set.length) { st.wlDone = Math.max(st.wlDone || 0, W.set + 1); addMin(4); } } if (W.i < set.length) enter(); }
+  else if (a === 'sit') { if (+v === 0) { W.ok = true; gradeWord(w, !W.bad); } else { W.bad = W.bad || {}; W.bad[v] = 1; } }
+  else if (a === 'bld') { W.line.push(W.pool.splice(+v, 1)[0]); }
+  else if (a === 'unb') { W.pool.push(W.line.splice(+v, 1)[0]); }
+  else if (a === 'rebuild') { enter(); }
+  else if (a === 'bcheck') { W.res = W.line.join(' ') === X.b[1].join(' ') ? 'ok' : 'bad'; }
+  else if (a === 'say') { const t = ($('#wtr').value || '').trim(); if (!t) return; W.typed = t; const r = check(t, X.tr[1]); W.res = r.ok ? 'ok' : 'bad'; W.r = r; gradeWord(w, r.ok); }
+  else if (a === 'nextset') { W.set++; W.i = 0; W.ph = 0; enter(); }
+  else if (a === 'finish') { st.wl = {set:-1, i:0, ph:0}; st.tab = 'home'; }
+  save(); render(); if (a !== 'bld' && a !== 'unb') window.scrollTo(0, 0);
+  const inp = $('#wtr'); if (inp && !W.res) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') wlAct('say'); }; }
+}
+/* ---------- onboarding: the team page in the project wiki ---------- */
+Object.entries({app:'приложение', people:'люди, человек (о количестве)', questions:'вопросы', about:'о, про', everything:'всё', short:'короткий', minutes:'минут', where:'где', monday:'понедельник', friday:'пятница', welcome:'добро пожаловать', our:'наш', name:'имя', role:'роль', tests:'тесты, тестирование', bugs:'баги, ошибки', design:'дизайн', deadlines:'дедлайны', tasks:'задачи', login:'вход в аккаунт', who:'кто', when:'когда', at:'в (о времени)', on:'в (о дне недели)', ten:'десять', one:'час, один', five:'пять', day:'день', daily:'ежедневный', week:'неделя', you:'ты, вы', he:'он', she:'она', in:'в', the:'тот самый (не переводится)', a:'один из (не переводится)'}).forEach(([k, v]) => { if (!DICT[k]) DICT[k] = v; });
+const WIKI = [
+ {id:'intro', en:'Hi, and welcome! Atlas is a new app for our client. Our team is small: five people.', ru:'Привет и добро пожаловать! Atlas — новое приложение для нашего клиента. Команда у нас маленькая: пять человек.'},
+ {id:'team', table:true},
+ {id:'client', h:'Client', en:'Mark is our client. The client meeting is on Monday.', ru:'Марк — наш клиент. Встреча с клиентом в понедельник.'},
+ {id:'week', h:'Our week', en:'The daily meeting is at ten. It is short: 15 minutes. Friday is an office day. The deadline is Friday.', ru:'Ежедневная встреча в десять. Она короткая: 15 минут. Пятница — офисный день. Дедлайн в пятницу.'}];
+const TEAM = [['Ivan','Team lead','Office','deadlines, urgent tasks','тимлид','офис','дедлайны, срочные задачи'],['Anna','Designer','Office','design','дизайнер','офис','дизайн'],['Max','Developer','Office','bugs, login','разработчик','офис','баги, вход в аккаунт'],['Kate','Tester','Remote','tests','тестировщица','удалёнка','тесты'],['ME','Project manager','Office','everything','менеджер проекта','офис','всё']];
+const SPRINT = {intro:{en:'The goal of the sprint: a new login page for the app. The deadline is Friday.', ru:'Цель спринта: новая страница входа в приложение. Дедлайн в пятницу.'},
+ rows:[['Login page: design','Anna','Done','дизайн страницы входа','готово'],['Login page: code','Max','Almost done','код страницы входа','почти готово'],['Tests','Kate','Not ready','тесты','не готово'],['Demo for the client','ME','Friday','демо для клиента','в пятницу']],
+ note:{en:'Kate is busy today. The tests are urgent!', ru:'Кейт сегодня занята. Тесты срочные!'}};
+const RD = [
+ {t:'Кто есть кто', page:'team', how:'Найди ответ на странице команды.', kind:'mc', items:[
+  {q:'Who is the tester?', ru:'Кто тестировщик?', o:['Kate','Anna','Max'], ref:'team'},
+  {q:'Is Kate in the office?', ru:'Кейт в офисе?', o:['No, she is remote.','Yes, she is.'], ref:'team'},
+  {q:'Who is Mark?', ru:'Кто такой Марк?', o:['The client.','A developer.','The team lead.'], ref:'client'},
+  {q:'When is the daily meeting?', ru:'Когда ежедневная встреча?', o:['At ten.','At one.','On Monday.'], ref:'week'}]},
+ {t:'Правда или нет', page:'team', how:'Сверь с вики. Если неправда, выбери, как правильно.', kind:'tf', items:[
+  {q:'Anna is a developer.', ok:false, fix:['Anna is a designer.','Anna is a tester.'], ref:'team'},
+  {q:'Ivan is the team lead.', ok:true, ref:'team'},
+  {q:'The daily meeting is at one.', ok:false, fix:['The daily meeting is at ten.','The daily meeting is on Friday.'], ref:'week'},
+  {q:'Kate is remote.', ok:true, ref:'team'},
+  {q:'Mark is in our team.', ok:false, fix:['Mark is our client.','Mark is a developer.'], ref:'client'}]},
+ {t:'Кому с этим идти', page:'team', how:'В общий чат пишут коллеги. По колонке «Questions about» реши, кто должен ответить.', kind:'route', items:[
+  {q:'The login page is slow 😕', ru:'Страница входа медленная.', a:'Max', ref:'team'},
+  {q:'A new task from the client. It is urgent!', ru:'Новая задача от клиента. Срочная!', a:'Ivan', ref:'team'},
+  {q:'The button on the page is not OK. It is too small.', ru:'Кнопка на странице не очень. Она слишком маленькая.', a:'Anna', ref:'team'},
+  {q:'Are the tests ready?', ru:'Тесты готовы?', a:'Kate', ref:'team'},
+  {q:'Is the deadline Friday or Monday?', ru:'Дедлайн в пятницу или в понедельник?', a:'Ivan', ref:'team'}]},
+ {t:'Страница спринта', page:'sprint', how:'Открылась вторая страница вики: план спринта. Найди в ней ответы.', kind:'mc', items:[
+  {q:'Is the design ready?', ru:'Дизайн готов?', o:['Yes, it is done.','No, it is not ready.'], ref:'srows'},
+  {q:'Is the code ready?', ru:'Код готов?', o:['It is almost done.','Yes, it is done.','It is not ready.'], ref:'srows'},
+  {q:'What is urgent today?', ru:'Что сегодня срочно?', o:['The tests.','The design.','The demo.'], ref:'snote'},
+  {q:'When is the demo for the client?', ru:'Когда демо для клиента?', o:['On Friday.','On Monday.','At ten.'], ref:'srows'},
+  {q:'Who is the demo for the client on?', ru:'Чья задача — демо для клиента?', o:['Yours.','Kate’s.','Ivan’s.'], ref:'srows'}]},
+ {t:'Найди ошибку', page:'sprint', how:'Коллега дописал в вики три фразы, и в каждой одна ошибка. Тапни слово с ошибкой.', kind:'err', items:[
+  {q:'Max are on the code.', bad:1, fix:'is', why:'Max — один человек, как he. Значит is: Max is on the code.'},
+  {q:'The tests is urgent.', bad:2, fix:'are', why:'Tests — много тестов, как they. Значит are: The tests are urgent.'},
+  {q:'Anna am done with the design.', bad:1, fix:'is', why:'am бывает только с I. С Anna — is: Anna is done with the design.'}]},
+ {t:'Твоя строка в вики', page:'team', how:'Ты новенький, и Ivan просит дописать о себе в страницу команды. Напиши 2–3 предложения: кто ты, какая роль, где работаешь.', kind:'write'}];
+const RDN = RD.length;
+const wrapW = t => t.split(/(\s+|[.,!?:;🙂])/).filter(x => x !== '').map(p => { const k = p.toLowerCase(); if (!/[a-z]/i.test(p) || /^[A-Z]/.test(p) && ['Atlas','Mark','Ivan','Anna','Max','Kate'].includes(p)) return esc(p); const v = ws(k); return `<span class="w ${v===0 && !DICT[k] ? '' : v===0 ? 'w0' : v<=2 ? 'w1' : v<=4 ? 'w2' : ''}" data-w="${esc(k)}">${esc(p)}</span>`; }).join('');
+function wCheck(t){
+  const x = t.replace(/\s+/g, ' ');
+  return [[/\b(i'?m|i am)\b/i.test(x) && /\bi'?m [A-Z]|\bi am [A-Z]|my name is/i.test(x), 'Имя: I’m Oleg'], [/\ba (project )?manager\b|\bthe (new )?(pm|project manager)\b|\ba pm\b/i.test(x), 'Роль с a: a project manager'], [/\b(in the office|remote)\b/i.test(x), 'Где: in the office или remote']];
+}
+function readV(){
+  const r = st.rd || (st.rd = {t:0, i:0, wrong:{}, flash:null, step:null}), me = (st.wk && st.wk.name) || 'You', all = r.t >= RDN;
+  const task = RD[Math.min(r.t, RDN - 1)], page = all ? (r.page || 'team') : (r.page || task.page);
+  const tr = id => st.showTr['w-' + id];
+  const trB = id => `<button class="tiny" data-rt="${id}">${tr(id) ? 'скрыть перевод' : 'перевод'}</button>`;
+  const fl = id => r.flash === id ? 'flash' : '';
+  const para = x => `<div class="wsec ${fl(x.id)}" id="wk-${x.id}">${x.h ? `<h3>${x.h}</h3>` : ''}<p>${wrapW(x.en)}</p><div class="wtools">${sayBtn(x.en)}${trB(x.id)}</div>${tr(x.id) ? `<p class="wru">${esc(x.ru)}</p>` : ''}</div>`;
+  const myRow = st.wikiMe ? esc(st.wikiMe) : 'everything';
+  const table = `<div class="wsec ${fl('team')}" id="wk-team"><h3>Team</h3><div class="scroll"><table class="wtab"><thead><tr><th>${wrapW('Name')}</th><th>${wrapW('Role')}</th><th>${wrapW('Where')}</th><th>${wrapW('Questions about')}</th></tr></thead><tbody>${TEAM.map(t => `<tr${t[0]==='ME' ? ' class="me"' : ''}><td><b>${t[0]==='ME' ? esc(me) + ' <small>(you)</small>' : t[0]}</b></td><td>${wrapW(t[1])}${tr('team') ? `<small class="wru">${t[4]}</small>` : ''}</td><td>${wrapW(t[2])}${tr('team') ? `<small class="wru">${t[5]}</small>` : ''}</td><td>${t[0]==='ME' && st.wikiMe ? myRow : wrapW(t[3])}${tr('team') && !(t[0]==='ME' && st.wikiMe) ? `<small class="wru">${t[6]}</small>` : ''}</td></tr>`).join('')}</tbody></table></div><div class="wtools">${trB('team')}</div></div>`;
+  const teamPage = `<h2 class="wtitle">Atlas: the team</h2><div class="wmeta">Ivan · updated today</div>${WIKI.map(x => x.table ? table : para(x)).join('')}`;
+  const S = SPRINT;
+  const sprintPage = `<h2 class="wtitle">Sprint 1: login page</h2><div class="wmeta">Ivan · updated today</div>${para({id:'sintro', ...S.intro})}
+   <div class="wsec ${fl('srows')}" id="wk-srows"><h3>Tasks</h3><div class="scroll"><table class="wtab"><thead><tr><th>${wrapW('Task')}</th><th>${wrapW('Owner')}</th><th>${wrapW('Status')}</th></tr></thead><tbody>${S.rows.map(x => `<tr${x[1]==='ME' ? ' class="me"' : ''}><td>${wrapW(x[0])}${tr('srows') ? `<small class="wru">${x[3]}</small>` : ''}</td><td><b>${x[1]==='ME' ? esc(me) + ' <small>(you)</small>' : x[1]}</b></td><td><span class="stt ${x[2]==='Done' ? 'ok' : x[2]==='Not ready' ? 'bad' : ''}">${wrapW(x[2])}</span>${tr('srows') ? `<small class="wru">${x[4]}</small>` : ''}</td></tr>`).join('')}</tbody></table></div><div class="wtools">${trB('srows')}</div></div>
+   <div class="wsec callout ${fl('snote')}" id="wk-snote"><p>${wrapW(S.note.en)}</p><div class="wtools">${sayBtn(S.note.en)}${trB('snote')}</div>${tr('snote') ? `<p class="wru">${esc(S.note.ru)}</p>` : ''}</div>`;
+  const pg = page === 'sprint' ? sprintPage : teamPage;
+  const steps = `<div class="rsteps">${RD.map((x, n) => `<span class="${n < r.t ? 'y' : n === r.t ? 'c' : ''}">${n < r.t ? '✓' : n + 1}<i>${x.t}</i></span>`).join('')}</div>`;
+  let panel;
+  if (all) panel = `<div class="card rq ok"><small>Онбординг пройден ✓</small><h2>Ты разобрался в проекте</h2><p class="sub">Знаешь, кто за что отвечает, что срочно в спринте и где твоя задача. В рабочем дне всё это пригодится.</p><div class="row"><button class="btn" data-tab="home">К пути недели</button><button class="btn ghost" data-rd="reset">Пройти ещё раз</button></div></div>`;
+  else {
+    const it = task.items ? task.items[r.i] : null, head = `<small>Задача ${r.t + 1} из ${RDN} · ${task.t}</small><p class="sub" style="margin:4px 0 0">${task.how}</p>${task.items ? `<div class="dbar"><i style="width:${Math.round(r.i / task.items.length * 100)}%"></i></div>` : ''}`;
+    const miss = Object.keys(r.wrong).length;
+    if (task.kind === 'mc') panel = `${head}<h2 class="rqq">${wrapW(it.q)}</h2><p class="sub" style="margin-top:0">${esc(it.ru)}</p><div class="opts">${it.o.map((o, n) => `<button style="order:${(n * 7 + r.i * 3 + r.t) % it.o.length}" class="opt ${r.wrong[n] ? 'wrong' : ''}" data-rd="mc" data-v="${n}" ${r.wrong[n] ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${miss ? '<p class="sub">Не то. Нужный блок на странице подсвечен.</p>' : ''}`;
+    else if (task.kind === 'tf') panel = r.step === 'fix'
+      ? `${head}<h2 class="rqq"><s>${esc(it.q)}</s></h2><p class="sub" style="margin-top:0">Верно, это неправда. А как правильно?</p><div class="opts">${it.fix.map((o, n) => `<button style="order:${(n + r.i) % 2}" class="opt ${r.wrong['f' + n] ? 'wrong' : ''}" data-rd="fix" data-v="${n}" ${r.wrong['f' + n] ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`
+      : `${head}<h2 class="rqq">${wrapW(it.q)}</h2><div class="tfb"><button class="opt ${r.wrong.t ? 'wrong' : ''}" data-rd="tf" data-v="1" ${r.wrong.t ? 'disabled' : ''}>Правда</button><button class="opt ${r.wrong.f ? 'wrong' : ''}" data-rd="tf" data-v="0" ${r.wrong.f ? 'disabled' : ''}>Неправда</button></div>${miss ? '<p class="sub">Не так. Посмотри подсвеченный блок.</p>' : ''}`;
+    else if (task.kind === 'route') panel = `${head}<div class="rmsg"><span class="av" style="background:#8a94a6">?</span><div><div class="meta">#atlas-team</div><div class="bub">${wrapW(it.q)}</div><button class="trb" data-rt="r${r.i}">перевод</button>${tr('r' + r.i) ? `<div class="wru">${esc(it.ru)}</div>` : ''}</div></div><p class="sub">Кто ответит?</p><div class="rppl">${['Ivan','Anna','Max','Kate'].map(p => `<button class="opt ${r.wrong[p] ? 'wrong' : ''}" data-rd="route" data-v="${p}" ${r.wrong[p] ? 'disabled' : ''}><b>${p}</b><small>${TEAM.find(t => t[0] === p)[1]}</small></button>`).join('')}</div>${miss ? '<p class="sub">Не тот человек. Посмотри колонку «Questions about».</p>' : ''}`;
+    else if (task.kind === 'err') { const ws2 = it.q.replace(/\.$/, '').split(' ');
+      panel = `${head}<h2 class="rqq errline">${ws2.map((w, n) => `<button class="ew ${r.wrong[n] ? 'no' : ''} ${r.step === 'ok' && n === it.bad ? 'yes' : ''}" data-rd="err" data-v="${n}" ${r.step === 'ok' ? 'disabled' : ''}>${esc(w)}</button>`).join(' ')}.</h2>${r.step === 'ok' ? `<div class="fb good"><b>${esc(ws2[it.bad])} → ${esc(it.fix)}</b><div>${esc(it.why)}</div></div><div class="row"><button class="btn" data-rd="errnext">Дальше</button></div>` : miss ? '<p class="sub">Это слово в порядке. Смотри на am / is / are.</p>' : ''}`; }
+    else { const c = wCheck(st.wikiDraft || '');
+      panel = `${head}<textarea id="wikime" placeholder="I'm …" style="min-height:110px;margin-top:12px">${esc(st.wikiDraft || '')}</textarea><div class="row">${micBtn('wikime')}<span class="partial" id="partial"></span></div><ul class="crit" id="wcrit">${c.map(x => `<li class="${x[0] ? 'y' : ''}">${x[1]}</li>`).join('')}</ul><div class="row"><button class="btn" data-rd="save">Сохранить в вики</button></div>${r.step === 'need' ? '<p class="sub">Пока не хватает пунктов выше. Пример: I’m Oleg. I’m a project manager. I’m in the office.</p>' : ''}`; }
+    panel = `<div class="card rq">${panel}</div>`;
+  }
+  return `${BACKTO('home','Учёба')}<h1>Онбординг: вики проекта</h1><p class="sub">Твой первый день. Новичку дают почитать вики: кто есть кто, что в спринте, к кому с чем идти. Шесть задач по двум страницам. Незнакомое слово — тапни.</p>${steps}
+  <div class="rgrid"><article class="wiki"><div class="wbar"><span>Wiki</span> / <span>Atlas</span> / <button class="wlink ${page === 'team' ? 'on' : ''}" data-rd="page" data-v="team">Team</button> · <button class="wlink ${page === 'sprint' ? 'on' : ''}" data-rd="page" data-v="sprint" ${r.t < 3 && !all ? 'disabled title="Откроется в задаче 4"' : ''}>Sprint 1</button></div><div class="wbody">${pg}</div></article>
+   <div class="rside">${panel}</div></div>`;
+}
+function rdAct(a, v){
+  const r = st.rd, task = RD[r.t], it = task && task.items ? task.items[r.i] : null;
+  const nextItem = () => { r.i++; r.wrong = {}; r.flash = null; r.step = null; if (r.i >= task.items.length) nextTask(); };
+  const nextTask = () => { r.t++; r.i = 0; r.wrong = {}; r.flash = null; r.step = null; r.page = null; addMin(2); if (r.t >= RDN) st.readDone = 1; };
+  const miss = () => { r.flash = it.ref; };
+  if (a === 'reset') { st.rd = {t:0, i:0, wrong:{}, flash:null, step:null}; }
+  else if (a === 'page') { r.page = v; }
+  else if (a === 'mc') { if (+v === 0) nextItem(); else { r.wrong[v] = 1; miss(); } }
+  else if (a === 'tf') { const yes = v === '1'; if (yes === it.ok) { if (it.ok) nextItem(); else { r.step = 'fix'; r.wrong = {}; r.flash = null; } } else { r.wrong[yes ? 't' : 'f'] = 1; miss(); } }
+  else if (a === 'fix') { if (+v === 0) nextItem(); else { r.wrong['f' + v] = 1; miss(); } }
+  else if (a === 'route') { if (v === it.a) nextItem(); else { r.wrong[v] = 1; miss(); } }
+  else if (a === 'err') { if (+v === it.bad) r.step = 'ok'; else r.wrong[v] = 1; }
+  else if (a === 'errnext') nextItem();
+  else if (a === 'save') { const t = ($('#wikime').value || '').trim(); st.wikiDraft = t; const c = wCheck(t); if (c.filter(x => x[0]).length >= 3 || (c.filter(x => x[0]).length >= 2 && t.length > 25)) { st.wikiMe = t; nextTask(); } else r.step = 'need'; }
+  save(); render();
+  const el = r.flash && document.getElementById('wk-' + r.flash); if (el) { const b = el.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+function demoChecks(t){
+  const ss = t.split(/[.!?]+/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 2);
+  const tk = toks(t);
+  return [[ss.length >= 4, 'Не меньше 4 предложений'], [tk.filter(x => BE.includes(x)).length >= 3, 'am / is / are встречаются хотя бы 3 раза'], [/\ba (project )?(manager|developer|designer)\b/i.test(t.replace(/\s+/g,' ')), 'Есть профессия с a: a manager, a designer…'], [tk.includes('my'), 'Есть my: my name, my team…']];
+}
+function demoV(){
+  return `<h1>Демо недели</h1><p class="sub">Расскажи о себе 4–5 предложениями: имя, роль, команда, какой у тебя сегодня день. Можно продиктовать. Сдаёшь, когда сам решишь, что готов.</p>
+  <div style="margin-top:16px"><textarea id="demo" placeholder="Hi! My name is…"></textarea><div class="row">${micBtn('demo')}<span class="partial" id="partial"></span></div></div>
+  <ul class="crit" id="crit">${demoChecks('').map(c => `<li>${esc(c[1])}</li>`).join('')}</ul>
+  <div class="row"><button class="btn blue" id="demogo" disabled>Сдать демо</button></div>
+  ${st.demos.length ? `<h2 style="margin-top:28px">Тогда и сейчас</h2>${st.demos.slice().reverse().map(d => `<div class="hist"><small>${esc(d.date)}</small><div>${esc(d.text)}</div></div>`).join('')}` : `<p class="note">Сданные демо собираются здесь. Через пару месяцев будет видно, как ты говорил в первую неделю.</p>`}`;
+}
+function coachV(){
+  const t = today(), dow = (new Date().getDay()+6)%7;
+  let days = 0, mins = 0; for (let i=0;i<=dow;i++) { const m = st.days[dkey(t-dow+i)]; if (m) { days++; mins += m; } }
+  const learning = Object.entries(st.V).filter(([k,v]) => DICT[k] && !UIW[k] && v.s>0 && v.s<5).sort((a,b) => a[1].s-b[1].s);
+  const errs = Object.entries(st.errors).sort((a,b) => b[1]-a[1]); const mx = Math.max(1, ...errs.map(e => e[1]));
+  const open = st.asks.map((a,i) => [a,i]).filter(([a]) => !a.a);
+  return `<h1>Панель коуча</h1><p class="sub">Это видишь только ты. Ему не показываются ни ошибки, ни пропуски.</p>${weekHTML()}
+  <div class="cgrid">
+   <div class="card"><h2>Эта неделя</h2><p>Занимался <b>${days}</b> ${days===1 ? 'день' : days>1 && days<5 ? 'дня' : 'дней'}, около <b>${Math.round(mins)}</b> мин.</p><p>Тема to be: шаг <b>${Math.min(st.lessonMax, LESSON.length-1)}</b> из ${LESSON.length-1}.</p><p>Слов в работе: <b>${learning.length}</b>. Демо: <b>${st.demos.length ? 'сдано' : 'ещё нет'}</b>.</p></div>
+   <div class="card"><h2>Где спотыкается</h2>${errs.length ? `<div class="bars">${errs.map(([k,n]) => `<div><span>${esc(ERRL[k]||k)}</span><span class="t"><i style="width:${Math.round(n/mx*100)}%"></i></span><b>${n}</b></div>`).join('')}</div><p class="sub">Эти ошибки система сама чаще подкладывает ему в дейли.</p>` : '<p class="sub">Пока чисто.</p>'}</div>
+   <div class="card"><h2>Шпаргалка на неделю</h2><p class="sub">Слова, которые он сейчас учит. Вставляй их в обычные разговоры и переписку, без «а ну переведи».</p><div class="words">${learning.map(([k,v]) => `<span>${esc(k)}<i>${esc(DICT[k])}</i></span>`).join('')}</div></div>
+   <div class="card"><h2>Темы для разговора</h2><ol class="errs">${HOOKS.map(h => `<li>${esc(h)}</li>`).join('')}</ol></div>
+  </div>
+  <div class="card asks" style="margin-top:16px"><h2>Его вопросы «как сказать»</h2>${open.length ? open.map(([a,i]) => `<div class="a"><div>${esc(a.q)}</div><div class="ask"><input id="ca${i}" placeholder="Ответ на английском"><button class="btn" data-answer="${i}">Ответить</button></div></div>`).join('') : '<p class="sub">Новых вопросов нет.</p>'}<p class="sub">Твой ответ появится у него в «Как сказать?» и попадёт в повторение.</p></div>
+  <div class="card" style="margin-top:16px"><h2>Его демо</h2>${st.demos.length ? st.demos.slice().reverse().map(d => `<div class="hist"><small>${esc(d.date)} · ${d.checks}/4 критериев</small><div>${esc(d.text)}</div>${sayBtn(d.text)}</div>`).join('') : '<p class="sub">Пока не сдавал.</p>'}</div>
+  <div class="card map" style="margin-top:16px"><h2>Карта A1</h2><p class="sub">Порядок тем задан заранее: сначала то, без чего не работает следующее, потом самое частое и нужное на работе.</p>${MAP.map(([lv,ts]) => `<h3 style="margin-top:12px">${lv}</h3><ol>${ts.map(([n,why],j) => `<li class="${lv==='A1.1' && j===0 ? 'cur' : ''}">${esc(n)} <small>· ${esc(why)}</small></li>`).join('')}</ol>`).join('')}<p class="sub">Дальше A2, B1 и B2 с такой же разбивкой.</p></div>
+  <div class="card" style="margin-top:16px"><h2>Справочник</h2><p class="sub">Вся база: правила, слова, ловушки, ситуации, банк заданий, промты для картинок. Всё связано ссылками.</p><div class="row"><button class="btn blue" data-coachref>Открыть справочник</button><button class="btn ghost" data-coachgal>Картинки: зачем каждая</button></div></div>
+  ${window.WORK ? WORK.html('voices') : ''}
+  ${(st.disputed||[]).length ? `<div class="card" style="margin-top:16px"><h2>Спорные ответы</h2><p class="sub">Он отправил свой вариант, хотя тот не совпал с образцами. Проверь: если верно, можно похвалить.</p>${st.disputed.slice().reverse().map(d => `<div class="hist"><small>${esc(d.q)}</small><div><b>${esc(d.ans)}</b></div><small>Образец: ${esc(d.a)}</small></div>`).join('')}</div>` : ''}
+  <div class="row"><button class="btn ghost" id="reset">${window.MOBILE_APP ? 'Начать заново' : 'Сбросить демо-данные'}</button></div><p class="note"${window.MOBILE_APP ? ' hidden' : ''}>Стартовые данные в демо (прошедшие дни, слова, ошибки, вопрос) — пример. В демо всё хранится в одном браузере; в настоящей версии его и твой телефоны будут синхронизироваться.</p>`;
+}
+
+const TIC = {progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', lesson:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>', daily:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', ref:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'};
+const HTABS = [['home','Учёба'],['daily','Практика'],['ref','Справочник'],['progress','Прогресс']];
+const PARENT = {words:'home', lesson:'home', read:'home', work:'home', demo:'home'};
+function render(){
+  document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('on', b.dataset.role===st.role));
+  $('#tabs').innerHTML = st.role==='he' ? HTABS.map(([k,n]) => `<button data-tab="${k}" class="${st.tab===k || PARENT[st.tab]===k ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg>${n}</button>`).join('') : '';
+  $('#tabs').style.display = st.role==='he' ? '' : 'none';
+  const v = $('#view'); hidePop();
+  if (st.role==='coach') { if (st.coachRef==='gallery' && window.WORK) { v.innerHTML = WORK.html('gallery'); return; } if (st.coachRef && window.WORK) { v.innerHTML = `<button class="back2" data-coachback>← Панель коуча</button><h1>Справочник</h1><p class="sub">Ты видишь всё, включая систему, задания и промты для картинок. Он видит только правила, слова, ситуации, ловушки и механизмы.</p>` + WORK.html('ref'); WORK.bind('ref'); return; } v.innerHTML = coachV(); bindCoach(); return; }
+  if ((st.tab==='work' || st.tab==='ref') && !window.WORK) { v.innerHTML = '<p class="sub">Загружается…</p>'; return; }
+  if (st.tab==='ref') { v.innerHTML = WORK.html('ref').replace('</h1>', '</h1>' + (st.refNote ? '' : HOWCARD())); WORK.bind('ref'); if ($('#howgo')) { $('#howgo').onclick = howTo; $('#howq').onkeydown = e => { if (e.key==='Enter') howTo(); }; } return; }
+  if (st.tab==='work') { v.innerHTML = BACKTO('home','Учёба') + WORK.html('work'); WORK.bind('work'); return; }
+  if (st.tab==='daily' && !(run && run.kind==='daily')) { v.innerHTML = WORK.html('daily'); WORK.bind('daily'); return; }
+  v.innerHTML = st.tab==='home' ? homeV() : st.tab==='progress' ? progressV() : st.tab==='words' ? wordsV() : st.tab==='lesson' ? lessonV() : st.tab==='daily' ? dailyV() : st.tab==='read' ? readV() : demoV();
+  if ((st.tab==='lesson' || st.tab==='daily') && run && run.items[run.i]) bindItem(run.items[run.i]);
+  if (st.tab==='read' && $('#wikime')) { const ta = $('#wikime'); ta.oninput = () => { st.wikiDraft = ta.value; const c = wCheck(ta.value); document.querySelectorAll('#wcrit li').forEach((li, i) => li.classList.toggle('y', c[i][0])); }; }
+  if (st.tab==='demo') {
+    const ta = $('#demo'), upd = () => { const c = demoChecks(ta.value); document.querySelectorAll('#crit li').forEach((li,i) => li.classList.toggle('y', c[i][0])); $('#demogo').disabled = ta.value.trim().length < 15; };
+    ta.oninput = upd;
+    $('#demogo').onclick = () => { const c = demoChecks(ta.value); st.demos.push({text:ta.value.trim(), date:new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'}), checks:c.filter(x => x[0]).length}); addMin(3); save(); render(); };
+  }
+}
+function bindCoach(){
+  document.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.answer, val = $('#ca'+i).value.trim(); if (!val) return;
+    st.asks[i].a = val; const q = st.asks[i].q.replace(/^Как сказать\s*/i,'').replace(/[«»?]/g,'').trim();
+    st.custom.push({id:'c'+Date.now(), t:'tr', ru:q, a:[val]}); save(); render();
+  });
+  $('#reset').onclick = () => { if (window.MOBILE_APP && !confirm('Стереть весь прогресс на этом телефоне?')) return; st = seed(); st.role = 'coach'; run = null; save(); render(); };
+}
+
+/* ---------- word popup ---------- */
+const pop = $('#pop');
+function hidePop(){ pop.classList.remove('on'); }
+function showPop(el){
+  const k = el.dataset.w, v = st.V[k] || (st.V[k] = {s:0, due:today(), taps:0});
+  v.taps = (v.taps||0) + 1; let note = '';
+  if (v.s===0 && v.taps>=2) { v.s = 1; v.due = today(); note = 'Добавлено в повторение'; el.className = 'w w1'; }
+  save();
+  pop.innerHTML = `${window.KB && KB[k] ? `<img class="popimg" src="images/${encodeURI(k)}.webp" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${encodeURI(k)}-4.webp'}else this.remove()">` : ''}<div class="en">${esc(k)} ${sayBtn(k)}</div><div class="ru">${esc(DICT[k] || 'нет в словаре демо')}</div><div class="row" style="margin-top:4px">${window.KB && KB[k] ? `<button class="btn ghost" data-note="${esc(k)}">Заметка</button>` : ''}<button class="btn ghost" data-know="${esc(k)}">Знаю</button>${v.s===0 ? `<button class="btn ghost" data-learn="${esc(k)}">Учить</button>` : ''}</div>${note ? `<div class="note">${note}</div>` : ''}`;
+  const r = el.getBoundingClientRect();
+  pop.classList.add('on');
+  const pw = pop.offsetWidth, left = Math.max(16, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pw - 16));
+  pop.style.left = left + 'px'; pop.style.top = (window.scrollY + r.bottom + 8) + 'px';
+  if (canSpeak()) speak(k);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const T = e.target;
+  const ui = T.closest('[data-ui]'); if (ui) { st.ui[ui.dataset.ui] = (st.ui[ui.dataset.ui]||0) + 1; save(); }
+  const rb = T.closest('[data-rule]'); if (rb) { const b = rb.nextElementSibling; b.hidden = !b.hidden; rb.textContent = b.hidden ? 'Напомнить правило' : 'Скрыть правило'; return; }
+  const s = T.closest('[data-say]'); if (s) { speak(s.dataset.say, !!s.dataset.slow); return; }
+  const m = T.closest('[data-mic]');
+  if (m && DIC) { micTarget = document.getElementById(m.dataset.mic); if (document.body.classList.contains('listening')) DIC.stop().catch(() => {}); else DIC.start().catch(err => { if (err && err.code==='not_granted') { DIC = null; render(); } }); return; }
+  const r = T.closest('[data-role]'); if (r) { st.role = r.dataset.role; save(); render(); window.scrollTo(0,0); return; }
+  const st0 = T.closest('[data-start]'); if (st0) { st.tab = st0.dataset.start; startRun(st0.dataset.start); window.scrollTo(0,0); return; }
+  const tb = T.closest('[data-tab]'); if (tb) { st.tab = tb.dataset.tab; if (tb.dataset.tab!=='daily' && run && run.kind==='daily' && run.items[run.i].t==='end') run = null; if (tb.dataset.tab==='lesson' && run && run.kind==='lesson' && run.items[run.i].t==='end') { st.lesson = 0; run = null; } save(); render(); window.scrollTo(0,0); return; }
+  const sp = T.closest('[data-step]'); if (sp && !sp.disabled) { run = {kind:'lesson', items:LESSON, i:+sp.dataset.step, ans:false}; st.lesson = run.i; save(); render(); return; }
+  const wla = T.closest('[data-wla]'); if (wla) { wlAct('ans', wla.dataset.wla); return; }
+  const wl = T.closest('[data-wl]'); if (wl) { wlAct(wl.dataset.wl, wl.dataset.v); return; }
+  const rt = T.closest('[data-rt]'); if (rt) { const k = 'w-' + rt.dataset.rt; st.showTr[k] = !st.showTr[k]; save(); render(); return; }
+  const rdb = T.closest('[data-rd]'); if (rdb) { if (rdb.dataset.rd === 'save') st.wikiDraft = ($('#wikime') || {}).value || ''; rdAct(rdb.dataset.rd, rdb.dataset.v); return; }
+  const tr = T.closest('[data-tr]'); if (tr) { const n = +tr.dataset.tr; const cur = $('.sent:nth-child('+(n+1)+') .tr'); st.showTr[n] = !cur; save(); render(); return; }
+  const nt = T.closest('[data-note]'); if (nt) { st.refNote = nt.dataset.note; if (st.role==='coach') st.coachRef = 1; else st.tab = 'ref'; save(); hidePop(); render(); window.scrollTo(0,0); return; }
+  if (T.closest('[data-coachback]')) { st.coachRef = 0; save(); render(); return; }
+  if (T.closest('[data-coachgal]')) { st.coachRef = 'gallery'; save(); render(); window.scrollTo(0,0); return; }
+  if (T.closest('[data-coachref]')) { st.coachRef = 1; st.refNote = ''; save(); render(); window.scrollTo(0,0); return; }
+  const kn = T.closest('[data-know]'); if (kn) { const v = st.V[kn.dataset.know]; v.s = 5; v.due = today()+30; save(); hidePop(); if (st.tab==='read') render(); return; }
+  const ln = T.closest('[data-learn]'); if (ln) { const v = st.V[ln.dataset.learn]; v.s = 1; v.due = today(); save(); hidePop(); if (st.tab==='read') render(); return; }
+  const wd = T.closest('.w'); if (wd) { showPop(wd); return; }
+  const ru = T.closest('[data-ru]'); if (ru) { ru.classList.toggle('show'); setTimeout(() => ru.classList.remove('show'), 1800); }
+  if (!T.closest('#pop')) hidePop();
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') hidePop(); if (e.key==='Enter' && run && run.ans && !e.target.closest('input,textarea,button')) next(); });
+
+window.APP = {get st(){ return st; }, playRec, save, render, esc, check, toks, shuffle, DICT, addMin, sayBtn, micBtn, speak, TTS:() => TTS, DIC:() => DIC, SAMPLE:() => SAMPLE};
+render();
+
+/* outside Claude (phone app): the browser's own speech recognition */
+function webDictation(){
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+  let rec = null, fin = () => {}, part = () => {}, stt = () => {};
+  return {
+    start(){ return new Promise((res, rej) => { try {
+      rec = new R(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false;
+      rec.onresult = e => { let f = '', p = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } if (p) part({text:p}); if (f) fin({text:f.trim()}); };
+      rec.onstart = () => { stt({state:'listening'}); res(); };
+      rec.onend = () => stt({state:'idle'});
+      rec.onerror = e => { stt({state:'idle'}); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { rej({code:'not_granted'}); DIC = null; render(); } };
+      rec.start();
+    } catch(e) { rej(e); } }); },
+    stop(){ try { rec && rec.stop(); } catch(e) {} return Promise.resolve(); },
+    onFinal(f){ fin = f; }, onPartial(f){ part = f; }, onState(f){ stt = f; }
+  };
+}
+function wireDic(){
+  if (DIC) {
+    DIC.onFinal(({text}) => { if (micTarget) { micTarget.value = (micTarget.value + ' ' + text).trim(); micTarget.dispatchEvent(new Event('input')); } const p = $('#partial'); if (p) p.textContent = ''; });
+    DIC.onPartial(({text}) => { const p = $('#partial'); if (p) p.textContent = text; });
+    DIC.onState(({state}) => document.body.classList.toggle('listening', state==='listening'));
+  }
+}
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) { DIC = webDictation(); wireDic(); if (DIC && !(run && run.ans)) render(); return; }
+  const [t, d, s] = await Promise.all(['tts','dictation','sample'].map(n => c.use(n).catch(() => null)));
+  TTS = t; SAMPLE = s; DIC = d; wireDic();
+  if (TTS || DIC || SAMPLE) { if (!(run && run.ans)) render(); }
+})();
+}
+</script>
+<script src="work.js?v=21"></script>
+<script>window.APP && window.APP.render();</script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
