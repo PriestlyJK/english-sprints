@@ -24,8 +24,8 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="brand/splash/splash_1242x2688.png">
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_828x1792.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_750x1334.png">
-<script src="audio/index.js"></script>
-<script src="cloud.js"></script>
+<script src="audio/index.js?v=8e202f83"></script>
+<script src="cloud.js?v=6da59123"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -345,7 +345,7 @@ button.pcard:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 </header>
 <main class="wrap" id="view"></main>
 <div id="pop" role="dialog" aria-label="Слово"></div>
-<script src="kb.js?v=21"></script>
+<script src="kb.js?v=22"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -376,7 +376,7 @@ const D = {
  sort:{t:'drill', h:'С a или без?', sub:'Как сказать по-английски? Выбери один из двух вариантов. Подсказка: «кто? что?» → нужно a. «Какой? в каком состоянии?» → без a.', shuf:true, err:'article', items:[
   {p:'Я менеджер.', o:['I am a manager.','I am manager.'], a:'I am a manager.', h:'Кто ты? Менеджер → нужно a.'},
   {p:'Я занят.', o:['I am busy.','I am a busy.'], a:'I am busy.', h:'В каком ты состоянии? Занят → без a.'},
-  {p:'Кейт тестировщик.', o:['Kate is a tester.','Kate is tester.'], a:'Kate is a tester.', h:'Кто она? Тестировщик → нужно a.'},
+  {p:'Кейт — QA-инженер.', o:['Kate is a QA engineer.','Kate is QA engineer.'], a:'Kate is a QA engineer.', h:'Кто она? QA-инженер → нужно a.'},
   {p:'Кейт болеет.', o:['Kate is sick.','Kate is a sick.'], a:'Kate is sick.', h:'В каком она состоянии? Болеет → без a.'},
   {p:'Это новая задача.', o:['It is a new task.','It is new task.'], a:'It is a new task.', h:'Что это? Задача, одна → нужно a.'},
   {p:'Задача срочная.', o:['The task is urgent.','The task is a urgent.'], a:'The task is urgent.', h:'Какая задача? Срочная → без a.'},
@@ -433,7 +433,7 @@ const POOL = [
  {id:'p12', t:'tr', ru:'Кейт сегодня болеет.', a:['Kate is sick today','Today Kate is sick'], need:5},
  {id:'p11', t:'tr', ru:'Меня зовут Алекс.', hint:'имя — name', a:['My name is Alex'], need:5},
  {...D.sort, id:'d2', n:4, need:9},
- {id:'p4', t:'tr', ru:'Она тестировщик.', a:['She is a tester'], need:10},
+ {id:'p4', t:'tr', ru:'Она QA-инженер.', a:['She is a QA engineer','She is a QA',"She's a QA engineer"], need:10},
  {id:'p5', t:'tr', ru:'Мы команда.', a:['We are a team'], need:10},
  {id:'p13', t:'tr', ru:'Проект идёт по плану.', a:['The project is on track'], need:10},
  {id:'p6', t:'build', ru:'Это новый проект.', words:['is','This','project','new','a','are'], a:['This is a new project'], need:10},
@@ -447,7 +447,7 @@ const CAN = [
  {need:2, en:"I'm busy.", ru:'Я занят.'},
  {need:2, en:"Sorry, I'm late.", ru:'Извините, я опаздываю.'},
  {need:11, en:'I am a project manager.', ru:'Я менеджер проекта.'},
- {need:11, en:'Kate is a tester. She is sick today.', ru:'Кейт тестировщик. Она сегодня болеет.'},
+ {need:11, en:'Kate is a QA engineer. She is sick today.', ru:'Кейт — QA-инженер. Она сегодня болеет.'},
  {need:12, en:'My team is on track.', ru:'Моя команда идёт по плану.'},
  {need:15, en:"I'm not available today.", ru:'Я сегодня не на связи.'},
  {need:18, en:'Are you available?', ru:'Ты свободен?'},
@@ -785,7 +785,7 @@ function dailyV(){
   return `<h1>Дейли</h1><p class="sub">5 минут. Слова и фразы, которые пора освежить, плюс немного из темы недели. Что именно, система решает сама.</p><div class="row"><button class="btn blue" data-start="daily">${done ? 'Ещё раз' : 'Начать'}</button></div>`;
 }
 /* ---------- words of the week: easy ones as a list, real new ones as cards ---------- */
-const EASYW = ['team','project','manager','designer','developer','tester','client','colleague','company','office','boss','business','deadline','meeting','task','call','team lead','new','free','ready','done','sure','here','remote','in a meeting','on a call','in progress'];
+const EASYW = ['team','project','manager','designer','developer','QA engineer','client','colleague','company','office','boss','business','deadline','meeting','task','call','team lead','new','free','ready','done','sure','here','remote','in a meeting','on a call','in progress'];
 const WSETS = [['busy','available','out of office','sick','back'], ['almost','behind','blocked','on track','on time'], ['urgent','late','not yet','still','already']];
 const EIMG = {team:'team-1', business:'business-1', company:'company-4', deadline:'deadline-1', developer:'developer-1'};
 const WSETN = ['Где ты и можно ли тебя дёрнуть','Статус задачи и проекта','Срочность и время'];
@@ -798,22 +798,22 @@ function wInfo(w){
 }
 /* each new word: card, then a work situation, building the phrase, saying it yourself */
 const WX = {
- busy:{sit:['max','Are you free now? 🙂','Ты сейчас свободен?',["Sorry, I'm busy.","Sorry, I'm back.","Sorry, I'm on track."]], b:['Извини, я занят.',['Sorry,',"I'm",'busy.'],'is'], tr:['Я занят.',["I'm busy.",'I am busy.']]},
- available:{c:['свободен, доступен (для звонка, задачи)','эвэ́йлэбл','avail «пригодиться» + -able «можно»: тот, кем сейчас можно воспользоваться. Вежливее и «рабочее», чем free.'], sit:['max','Are you available for a call at two?','Ты свободен для созвона в два?',["Sure, I'm available.","Sure, I'm blocked.","Sure, I'm sick."]], b:['Анна свободна?',['Is','Anna','available?'],'are'], tr:['Я свободен в час.',["I'm available at one.",'I am available at one.',"I'm free at one."]]},
- 'out of office':{c:['не на работе: отпуск, выходной','аут ов о́фис','Дословно «вне офиса». Автоответ в почте так и называется: Out of office, коротко OOO.'], sit:['anna','Is Ivan here today?','Иван сегодня здесь? Ты видишь в календаре у Ивана: отпуск.',['No, he is out of office.','No, he is on track.','No, he is in progress.']], b:['Я не на работе в пятницу.',["I'm",'out','of','office','on','Friday.'],'is'], tr:['Она не на работе.',['She is out of office.',"She's out of office.",'She is OOO.']]},
- sick:{c:['болен','сик','Старое германское слово, родня немецкого siech «хворый». На работе: I’m sick today — «я сегодня болею».'], sit:['kate','Hi team! Sorry, I am sick today 🤒','Привет, команда! Простите, я сегодня болею.',['Oh no! No problem, the tests are not urgent.','Great! The tests are urgent.','Cool, the tests are done.']], b:['Макс сегодня болеет.',['Max','is','sick','today.'],'are'], tr:['Я болею.',["I'm sick.",'I am sick.',"I'm sick today."]]},
- back:{c:['вернулся, снова на месте','бэк','back — «назад, спина». I’m back — «я снова здесь»: после обеда, отпуска, болезни.'], sit:['ivan','Hi! The call is at ten. Are you here?','Привет! Созвон в десять. Ты здесь? (Ты отходил на обед.)',["Yes, I'm back!","Yes, I'm sick!","Yes, I'm out of office!"]], b:['Анна вернулась.',['Anna','is','back.'],'are'], tr:['Я вернулся.',["I'm back.",'I am back.']]},
- behind:{c:['отстаёт, позади графика','биха́йнд','be- + hind «зад»: позади. We are behind — «мы отстаём от графика». Пара к on track.'], sit:['client','Is the project on time?','Проект идёт по графику? Ты видишь: две задачи опаздывают.',['No, sorry, we are behind.','Yes, we are behind.','Yes, we are sick.']], b:['Мы отстаём.',['We','are','behind.'],'is'], tr:['Проект отстаёт.',['The project is behind.',"The project's behind."]]},
- almost:{sit:['ivan','Is the code done?','Код готов? Ты видишь в тикете: готов на 95%.',["Almost! It's almost done.","Yes, it's done.","It's blocked."]], b:['Дизайн почти готов.',['The','design','is','almost','ready.'],'are'], tr:['Почти готово.',['Almost done.',"It's almost done.","It's almost ready.",'Almost ready.','It is almost done.']]},
- blocked:{c:['заблокирован: не может двигаться дальше','блокт','block — «блок, преграда»: задача упёрлась в преграду и стоит. Тоже статус в Jira.'], sit:['max','The design is not ready, so the code is not ready too 😕','Дизайн не готов, поэтому и код не готов.',['So the task is blocked.','So the task is on track.','So the task is done.']], b:['Я заблокирован, нет дизайна.',["I'm",'blocked.','No','design.'],'is'], tr:['Задача заблокирована.',['The task is blocked.',"The task's blocked.",'Task is blocked.']]},
- 'on track':{c:['идёт по плану','он трэк','track — «колея, путь»: проект едет по своей колее. Любимая фраза статусов для клиента.'], sit:['client','Is the project OK? The deadline is Friday.','Проект в порядке? Дедлайн в пятницу.',['Yes, we are on track.','Yes, we are blocked.','Yes, we are sick.']], b:['Проект идёт по плану.',['The','project','is','on','track.'],'in'], tr:['Мы идём по плану.',['We are on track.',"We're on track."]]},
- 'on time':{c:['вовремя','он тайм','Дословно «на времени»: ровно к сроку.'], sit:['client','The demo is on Friday. Is it OK?','Демо в пятницу. Всё в порядке? Ты видишь: всё по плану.',["Yes, it's on time.","Yes, it's back.","Yes, it's sick."]], b:['Демо вовремя.',['The','demo','is','on','time.'],'in'], tr:['Всё вовремя.',["It's on time.",'It is on time.','Everything is on time.']]},
- urgent:{sit:['client','The demo is today, and the login is broken! 😱','Демо сегодня, а вход сломан!',["It's urgent!","It's on track!","It's back!"]], b:['Это срочно?',['Is','it','urgent?'],'are'], tr:['Это срочно.',["It's urgent.",'It is urgent.','This is urgent.']]},
- late:{sit:['anna','The meeting is at ten. Where is Max? 🤔','Встреча в десять. Где Макс?',["He's late.","He's on track.","He's available."]], b:['Извини, я опаздываю.',['Sorry,',"I'm",'late.'],'is'], tr:['Клиент опаздывает.',['The client is late.',"The client's late."]]},
- 'not yet':{c:['ещё нет, пока нет','нот ет','yet — «ещё» в вопросах и отрицаниях. Not yet — короткий честный ответ на «уже готово?».'], sit:['ivan','Is the task done?','Задача готова? Ты видишь: статус In progress.',['Not yet.',"Yes, it's done.","It's back."]], b:['Нет, ещё нет.',['No,','not','yet.'],'is'], tr:['Ещё нет.',['Not yet.','No, not yet.']]},
- still:{c:['всё ещё','стил','Старое значение — «неподвижно»: всё стоит на месте, то есть «всё ещё».'], sit:['client','Is the login page still in progress?','Страница входа всё ещё в работе? Ты видишь: да, в работе.',["Yes, it's still in progress.","Yes, it's still done.","Yes, it's still sick."]], b:['Задача всё ещё срочная.',['The','task','is','still','urgent.'],'are'], tr:['Я всё ещё занят.',["I'm still busy.",'I am still busy.']]},
- already:{c:['уже','олрэ́ди','all + ready, «всё готово». Так и запоминай: уже — значит всё готово.'], sit:['anna','Is the design ready for the demo?','Дизайн готов к демо? Ты видишь: дизайн сдан вчера.',["Yes, it's already done.","No, it's already late.","Yes, it's already sick."]], b:['Клиент уже здесь.',['The','client','is','already','here.'],'are'], tr:['Уже готово.',["It's already done.",'It is already done.','Already done.',"It's already ready."]]}};
-const WPPL = {anna:['Anna','Designer','#7b5cff'], max:['Max','Developer','#1f9d6b'], ivan:['Ivan','Team lead','#d98a00'], client:['Mark','Client','#4a6fa5'], kate:['Kate','Tester','#c2410c']};
+ busy:{sit:['max','Are you free now? 🙂','Ты сейчас свободен?',["Sorry, I'm busy.","Sorry, I'm back.","Sorry, I'm on track."]], b:['Извини, я занят.',['Sorry,',"I'm",'busy.'],'back'], tr:['Я занят.',["I'm busy.",'I am busy.']]},
+ available:{c:['свободен, доступен (для звонка, задачи)','эвэ́йлэбл','avail «пригодиться» + -able «можно»: тот, кем сейчас можно воспользоваться. Вежливее и «рабочее», чем free.'], sit:['max','Are you available for a call at two?','Ты свободен для созвона в два?',["Sure, I'm available.","Sure, I'm blocked.","Sure, I'm sick."]], b:['Анна свободна.',['Anna','is','available.'],'busy'], tr:['Я свободен.',["I'm available.",'I am available.',"I'm free.",'I am free.']]},
+ 'out of office':{c:['не на работе: отпуск, выходной','аут ов о́фис','Дословно «вне офиса». Автоответ в почте так и называется: Out of office, коротко OOO.'], sit:['anna','Is Ivan here today?','Иван сегодня здесь? Ты видишь в календаре у Ивана: отпуск.',['No, he is out of office.','No, he is on track.','No, he is in progress.']], b:['Я не на работе.',["I'm",'out of office.'],'sick'], tr:['Иван не на работе.',['Ivan is out of office.',"Ivan's out of office.",'Ivan is OOO.']]},
+ sick:{c:['болен','сик','Старое германское слово, родня немецкого siech «хворый». На работе: I’m sick today — «я сегодня болею».'], sit:['kate','Hi team! Sorry, I am sick today 🤒','Привет, команда! Простите, я сегодня болею.',['Oh no! No problem, the tests are not urgent.','Great! The tests are urgent.','Cool, the tests are done.']], b:['Макс болеет.',['Max','is','sick.'],'back'], tr:['Я болею.',["I'm sick.",'I am sick.',"I'm sick today."]]},
+ back:{c:['вернулся, снова на месте','бэк','back — «назад, спина». I’m back — «я снова здесь»: после обеда, отпуска, болезни.'], sit:['ivan','Hi! The call is at ten. Are you here?','Привет! Созвон в десять. Ты здесь? (Ты отходил на обед.)',["Yes, I'm back!","Yes, I'm sick!","Yes, I'm out of office!"]], b:['Анна вернулась.',['Anna','is','back.'],'sick'], tr:['Я вернулся.',["I'm back.",'I am back.']]},
+ behind:{c:['отстаёт, позади графика','биха́йнд','be- + hind «зад»: позади. We are behind — «мы отстаём от графика». Пара к on track.'], sit:['client','Is the project on time?','Проект идёт по графику? Ты видишь: две задачи опаздывают.',['No, sorry, we are behind.','Yes, we are behind.','Yes, we are sick.']], b:['Мы отстаём.',['We','are','behind.'],'blocked'], tr:['Макс отстаёт.',['Max is behind.',"Max's behind."]]},
+ almost:{sit:['ivan','Is the code done?','Код готов? Ты видишь в тикете: готов на 95%.',["Almost! It's almost done.","Yes, it's done.","It's blocked."]], b:['Я почти готов.',["I'm",'almost','ready.'],'behind'], tr:['Почти готово.',['Almost done.',"It's almost done.","It's almost ready.",'Almost ready.','It is almost done.']]},
+ blocked:{c:['заблокирован: не может двигаться дальше','блокт','block — «блок, преграда»: задача упёрлась в преграду и стоит. Тоже статус в Jira.'], sit:['max','The design is not ready, so the code is not ready too 😕','Дизайн не готов, поэтому и код не готов.',['So the task is blocked.','So the task is on track.','So the task is done.']], b:['Я заблокирован, нет дизайна.',["I'm",'blocked.','No design.'],'behind'], tr:['Анна заблокирована.',['Anna is blocked.',"Anna's blocked."]]},
+ 'on track':{c:['идёт по плану','он трэк','track — «колея, путь»: проект едет по своей колее. Любимая фраза статусов для клиента.'], sit:['client','Is the project OK? The deadline is Friday.','Проект в порядке? Дедлайн в пятницу.',['Yes, we are on track.','Yes, we are blocked.','Yes, we are sick.']], b:['Я иду по плану.',["I'm",'on track.'],'behind'], tr:['Мы идём по плану.',['We are on track.',"We're on track."]]},
+ 'on time':{c:['вовремя','он тайм','Дословно «на времени»: ровно к сроку.'], sit:['client','The demo is on Friday. Is it OK?','Демо в пятницу. Всё в порядке? Ты видишь: всё по плану.',["Yes, it's on time.","Yes, it's back.","Yes, it's sick."]], b:['Я вовремя.',["I'm",'on time.'],'blocked'], tr:['Анна вовремя.',['Anna is on time.',"Anna's on time."]]},
+ urgent:{sit:['client','The demo is today, and the login is broken! 😱','Демо сегодня, а вход сломан!',["It's urgent!","It's on track!","It's back!"]], b:['Это срочно.',["It's",'urgent.'],'late'], tr:['Извини, это срочно.',["Sorry, it's urgent.",'Sorry, it is urgent.',"It's urgent.",'It is urgent.']]},
+ late:{sit:['anna','The meeting is at ten. Where is Max? 🤔','Встреча в десять. Где Макс?',["He's late.","He's on track.","He's available."]], b:['Извини, я опаздываю.',['Sorry,',"I'm",'late.'],'urgent'], tr:['Марк опаздывает.',['Mark is late.',"Mark's late.",'The client is late.']]},
+ 'not yet':{c:['ещё нет, пока нет','нот ет','yet — «ещё» в вопросах и отрицаниях. Not yet — короткий честный ответ на «уже готово?».'], sit:['ivan','Is the task done?','Задача готова? Ты видишь: статус In progress.',['Not yet.',"Yes, it's done.","It's back."]], b:['Нет, ещё нет.',['No,','not yet.'],'already'], tr:['Ещё нет.',['Not yet.','No, not yet.']]},
+ still:{c:['всё ещё','стил','Старое значение — «неподвижно»: всё стоит на месте, то есть «всё ещё».'], sit:['client','Is the login page still in progress?','Страница входа всё ещё в работе? Ты видишь: да, в работе.',["Yes, it's still in progress.","Yes, it's still done.","Yes, it's still sick."]], b:['Я всё ещё занят.',["I'm",'still','busy.'],'already'], tr:['Я всё ещё болею.',["I'm still sick.",'I am still sick.']]},
+ already:{c:['уже','олрэ́ди','all + ready, «всё готово». Так и запоминай: уже — значит всё готово.'], sit:['anna','Is the design ready for the demo?','Дизайн готов к демо? Ты видишь: дизайн сдан вчера.',["Yes, it's already done.","No, it's already late.","Yes, it's already sick."]], b:['Я уже здесь.',["I'm",'already','here.'],'still'], tr:['Уже готово.',["It's already done.",'It is already done.','Already done.',"It's already ready."]]}};
+const WPPL = {anna:['Anna','Designer','#7b5cff'], max:['Max','Developer','#1f9d6b'], ivan:['Ivan','Team lead','#d98a00'], client:['Mark','Client','#4a6fa5'], kate:['Kate','QA engineer','#c2410c']};
 const WPH = ['card','sit','build','say'], WPHN = ['Слово','Ситуация','Собери фразу','Скажи сам'];
 function wordsV(){
   const W = st.wl || (st.wl = {set:-1, i:0, ph:0});
@@ -825,9 +825,12 @@ function wordsV(){
   if (W.i >= set.length) return `${head}<div class="card end"><div class="kicker">Набор ${W.set + 1} из 3 готов</div><div class="big">${set.join(', ')}</div><p class="sub">Ты уже ответил с этими словами в чатах и сказал их сам. Теперь они в повторении: разминка будет их возвращать, пока не запомнятся.</p></div><div class="row"><button class="btn" data-wl="${W.set < 2 ? 'nextset' : 'finish'}">${W.set < 2 ? `Набор ${W.set + 2}` : 'Готово, к пути недели'}</button>${W.set < 2 ? '<button class="btn ghost" data-tab="home">Потом</button>' : ''}</div>`;
   const w = set[W.i], x = wInfo(w), X = WX[w], ph = WPH[W.ph];
   const bar = `<p class="sub" style="margin-top:0">${WSETN[W.set]} · слово ${W.i + 1} из 5: <b>${esc(w)}</b></p><div class="wph">${WPHN.map((n, k) => `<span class="${k < W.ph ? 'y' : k === W.ph ? 'c' : ''}">${n}</span>`).join('')}</div>`;
-  // I'm comes before the lesson explains to be: the first two words name it, each with its own phrase
-  const IMH = {busy:["I'm busy", 'я занят'], available:["I'm available", 'я свободен']}[w];
-  const imhint = W.set === 0 && IMH ? `<p class="hintbox">${W.i === 0 ? `I'm = «я» + связка. Пока запоминай целиком: <b>${IMH[0]}</b> — «${IMH[1]}». В уроке разберём, откуда она берётся.` : `Как и с busy: <b>${IMH[0]}</b> — «${IMH[1]}».`}</p>` : '';
+  // chunks the lesson has not explained yet: named where they first appear, on every phase of that word
+  const WHINT = {busy:`I'm = «я» + связка. Пока запоминай целиком: <b>I'm busy</b> — «я занят». В уроке разберём, откуда она берётся.`,
+    available:`Как и с busy: <b>I'm available</b> — «я свободен». А про другого человека вместо 'm будет is: <b>Anna is available</b> — «Анна свободна».`,
+    behind:`Про «мы» связка будет are: <b>We are behind</b> — «мы отстаём». Почему так — в уроке.`,
+    urgent:`It's = it is: it — «это», is — связка. <b>It's urgent</b> — «это срочно».`}[w];
+  const imhint = WHINT ? `<p class="hintbox">${WHINT}</p>` : '';
   let body;
   if (ph === 'card') body = `<div class="card wcard"><img src="images/${encodeURI(WIMG[w] || w)}.webp" alt="" onerror="this.remove()"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
   else if (ph === 'sit') { const [who, msg, ru, opts] = X.sit, pp = WPPL[who], ord = W.ord || [0, 1, 2];
@@ -835,11 +838,11 @@ function wordsV(){
      ${W.ok ? `<div class="fb good"><b>Отправлено.</b> ${esc(opts[0])} ${sayBtn(opts[0])}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<p class="sub">Что ответишь? Выбери сообщение.</p><div class="opts">${ord.map(k => `<button class="opt ${W.bad && W.bad[k] ? 'wrong' : ''}" data-wl="sit" data-v="${k}" ${W.bad && W.bad[k] ? 'disabled' : ''}>${esc(opts[k])}</button>`).join('')}</div>${W.bad ? `<p class="sub">Не подходит по смыслу. Подсказка: <b>${esc(w)}</b> — ${esc(x.ru)}.</p>` : ''}`}</div>`; }
   else if (ph === 'build') { const [ru, parts, extra] = X.b, pool = W.pool || [], line = W.line || [];
     body = `<div class="card"><h2>${esc(ru)}</h2><p class="sub" style="margin-top:2px">Собери фразу по-английски. Одно слово лишнее.</p><div class="chips line">${line.map((c, k) => `<button class="chip" data-wl="unb" data-v="${k}">${esc(c)}</button>`).join('')}</div><div class="chips">${pool.map((c, k) => `<button class="chip" data-wl="bld" data-v="${k}">${esc(c)}</button>`).join('')}</div>
-     ${W.res ? (W.res === 'ok' ? `<div class="fb good"><b>Верно:</b> ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<div class="fb bad"><b>Почти.</b> Правильно: ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}<div class="sub">${extra === 'are' || extra === 'is' || extra === 'am' ? 'Смотри на связку: I → am, он/она/оно → is, мы/вы/они → are.' : 'Посмотри на порядок и на лишнее слово.'}</div></div><div class="row"><button class="btn" data-wl="ph">Дальше →</button><button class="btn ghost" data-wl="rebuild">Собрать ещё раз</button></div>`) : `<div class="row"><button class="btn" data-wl="bcheck" ${line.length ? '' : 'disabled'}>Проверить</button></div>`}</div>${imhint}`; }
+     ${W.res ? (W.res === 'ok' ? `<div class="fb good"><b>Верно:</b> ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<div class="fb bad"><b>Почти.</b> Правильно: ${esc(parts.join(' '))} ${sayBtn(parts.join(' '))}<div class="sub">Лишнее тут — «${esc(extra)}»: оно значит другое.</div></div><div class="row"><button class="btn" data-wl="ph">Дальше →</button><button class="btn ghost" data-wl="rebuild">Собрать ещё раз</button></div>`) : `<div class="row"><button class="btn" data-wl="bcheck" ${line.length ? '' : 'disabled'}>Проверить</button></div>`}</div>${imhint}`; }
   else { const [ru, acc] = X.tr;
     body = `<div class="card"><h2>${esc(ru)}</h2><p class="sub" style="margin-top:2px">Напиши или продиктуй по-английски.</p><div class="ask"><input id="wtr" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(W.typed || '')}" placeholder="Напиши или продиктуй">${micBtn('wtr')}</div><div class="partial" id="partial"></div>
      ${W.res ? fbHTML(W.res === 'ok' ? {ok:true, a:acc[0]} : W.r, {}) + `<div class="row"><button class="btn" data-wl="ph">${W.i < 4 ? 'Следующее слово →' : 'Закончить набор'}</button></div>` : `<div class="row"><button class="btn" data-wl="say">Проверить</button></div>`}</div>`; }
-  return `${head}${bar}${body}`;
+  return `${head}${bar}${ph === 'card' ? body : imhint + body}`;
 }
 function wlAct(a, v){
   const W = st.wl, set = WSETS[W.set], w = set && set[W.i], X = w && WX[w];
@@ -865,18 +868,18 @@ const WIKI = [
  {id:'team', table:true},
  {id:'client', h:'Client', en:'Mark is our client. The client meeting is on Monday.', ru:'Марк — наш клиент. Встреча с клиентом в понедельник.'},
  {id:'week', h:'Our week', en:'The daily meeting is at ten. It is short: 15 minutes. Friday is an office day. The deadline is Friday.', ru:'Ежедневная встреча в десять. Она короткая: 15 минут. Пятница — офисный день. Дедлайн в пятницу.'}];
-const TEAM = [['Ivan','Team lead','Office','deadlines, urgent tasks','тимлид','офис','дедлайны, срочные задачи'],['Anna','Designer','Office','design','дизайнер','офис','дизайн'],['Max','Developer','Office','bugs, login','разработчик','офис','баги, вход в аккаунт'],['Kate','Tester','Remote','tests','тестировщица','удалёнка','тесты'],['ME','Project manager','Office','everything','менеджер проекта','офис','всё']];
+const TEAM = [['Ivan','Team lead','Office','deadlines, urgent tasks','тимлид','офис','дедлайны, срочные задачи'],['Anna','Designer','Office','design','дизайнер','офис','дизайн'],['Max','Developer','Office','bugs, login','разработчик','офис','баги, вход в аккаунт'],['Kate','QA engineer','Remote','tests','QA-инженер','удалёнка','тесты'],['ME','Project manager','Office','everything','менеджер проекта','офис','всё']];
 const SPRINT = {intro:{en:'The goal of the sprint: a new login page for the app. The deadline is Friday.', ru:'Цель спринта: новая страница входа в приложение. Дедлайн в пятницу.'},
  rows:[['Login page: design','Anna','Done','дизайн страницы входа','готово'],['Login page: code','Max','Almost done','код страницы входа','почти готово'],['Tests','Kate','Not ready','тесты','не готово'],['Demo for the client','ME','Friday','демо для клиента','в пятницу']],
  note:{en:'Kate is busy today. The tests are urgent!', ru:'Кейт сегодня занята. Тесты срочные!'}};
 const RD = [
  {t:'Кто есть кто', page:'team', how:'Найди ответ на странице команды.', kind:'mc', items:[
-  {q:'Who is the tester?', ru:'Кто тестировщик?', o:['Kate','Anna','Max'], ref:'team'},
+  {q:'Who is the QA engineer?', ru:'Кто QA-инженер?', o:['Kate','Anna','Max'], ref:'team'},
   {q:'Is Kate in the office?', ru:'Кейт в офисе?', o:['No, she is remote.','Yes, she is.'], ref:'team'},
   {q:'Who is Mark?', ru:'Кто такой Марк?', o:['The client.','A developer.','The team lead.'], ref:'client'},
   {q:'When is the daily meeting?', ru:'Когда ежедневная встреча?', o:['At ten.','At one.','On Monday.'], ref:'week'}]},
  {t:'Правда или нет', page:'team', how:'Сверь с вики. Если неправда, выбери, как правильно.', kind:'tf', items:[
-  {q:'Anna is a developer.', ok:false, fix:['Anna is a designer.','Anna is a tester.'], ref:'team'},
+  {q:'Anna is a developer.', ok:false, fix:['Anna is a designer.','Anna is a QA engineer.'], ref:'team'},
   {q:'Ivan is the team lead.', ok:true, ref:'team'},
   {q:'The daily meeting is at one.', ok:false, fix:['The daily meeting is at ten.','The daily meeting is on Friday.'], ref:'week'},
   {q:'Kate is remote.', ok:true, ref:'team'},
@@ -1104,7 +1107,7 @@ function wireDic(){
 })();
 }
 </script>
-<script src="work.js?v=22"></script>
+<script src="work.js?v=23"></script>
 <script>window.APP && window.APP.render();</script>
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
