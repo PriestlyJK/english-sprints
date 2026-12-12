@@ -301,9 +301,13 @@ button.pcard:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .stt.ok{background:var(--okbg);color:var(--ok)}
 .stt.bad{background:var(--badbg);color:var(--bad)}
 .tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.rmsg{display:flex;gap:8px;margin:14px 0 6px}
-.rmsg .bub{background:var(--soft);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:16px}
-.rmsg .meta{font-size:12px;color:var(--mute);margin-bottom:2px}
+.rmsg{border:1px solid #dddddd;border-radius:8px;margin:14px 0 6px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1c1d;overflow:hidden}
+.rch{padding:9px 14px;border-bottom:1px solid #e2e2e2;font-weight:900;font-size:15px}
+.rrow{display:flex;gap:8px;padding:10px 14px}
+.rmsg .av{border-radius:6px}
+.rmsg .bub{font-size:16px;line-height:1.47}
+.rmsg .meta{font-weight:900;font-size:15px}
+.rmsg .meta time,.wn time{font-weight:400;font-size:12px;color:#616061;margin-left:6px}
 .rppl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rppl .opt b{display:block}
 .rppl .opt small{color:var(--mute);font-size:13px}
@@ -320,24 +324,25 @@ button.pcard:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .wcard img{margin:0;flex:0 1 300px}
 .wcard>div{flex:1 1 260px}
 .wsit{max-width:620px}
-.wchat{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:12px}
-.wch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.wch small{color:var(--mute)}
-.wch .av{width:30px;height:30px;font-size:13px}
-.wmsg{max-width:85%}
-.wmsg .bub{background:var(--bg);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:17px;display:inline-block}
-.wmsg.me{margin:8px 0 0 auto;text-align:right}
-.wmsg.me .bub{background:var(--blue);color:#fff;border-radius:14px 4px 14px 14px}
+.wchat{border:1px solid #dddddd;border-radius:8px;overflow:hidden;margin-bottom:12px;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1c1d}
+.wch{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #e2e2e2}
+.wch b{font-weight:900}
+.wch small{color:#616061;margin-left:4px}
+.wch .av{width:24px;height:24px;font-size:12px;border-radius:5px}
+.ondot{width:8px;height:8px;border-radius:50%;background:#2bac76}
+.wmsg{display:flex;gap:8px;padding:8px 14px}
+.wmsg .av{width:36px;height:36px;border-radius:6px}
+.wn b{font-weight:900;font-size:15px}
+.wmsg .bub{font-size:16px;line-height:1.47}
 .hintbox{background:var(--mark2);border-radius:10px;padding:10px 12px;font-size:15px;max-width:620px}
 @media(max-width:600px){.bar{flex-wrap:nowrap;padding-block:8px}.brand{font-size:15px}.brand span{display:none}.seg button{padding:6px 12px;min-height:36px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);margin:0;padding:4px 4px max(4px,env(safe-area-inset-bottom));gap:0;box-shadow:0 -2px 10px rgb(16 24 40/.05)}.tabs button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;min-height:54px;border-bottom:0;justify-content:center;text-align:center;line-height:1.15}.tabs button svg{width:22px;height:22px}.tabs button.on{background:none}main{padding-bottom:96px}.toast{bottom:84px}}
 </style>
-<link rel="stylesheet" href="work.css?v=21">
+<link rel="stylesheet" href="work.css?v=22">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <div class="brand">Английский спринтами</div>
       <div class="seg" id="roles"><button data-role="he">Он</button><button data-role="coach">Коуч</button></div>
     </div>
     <nav class="tabs" id="tabs"></nav>
@@ -834,7 +839,7 @@ function wordsV(){
   let body;
   if (ph === 'card') body = `<div class="card wcard"><div><div class="wbig">${esc(w)} ${sayBtn(w, true)}</div><div class="wru2">${esc(x.ru)}</div>${x.real ? `<p class="whk"><b>Откуда слово:</b> ${esc(x.real)}</p>` : ''}${x.trick ? `<p class="whk"><b>Зацепка, чтобы запомнить:</b> ${esc(x.trick)}</p>` : ''}</div></div>${imhint}<div class="row"><button class="btn" data-wl="ph">В ситуацию →</button></div>`;
   else if (ph === 'sit') { const [who, msg, ru, opts] = X.sit, pp = WPPL[who], ord = W.ord || [0, 1, 2];
-    body = `<div class="card wsit"><div class="wchat"><div class="wch"><span class="av" style="background:${pp[2]}">${pp[0][0]}</span><b>${pp[0]}</b><small>${pp[1]}</small></div><div class="wmsg"><div class="bub">${wrapW(msg)}</div><div class="wru">${esc(ru)}</div></div>${W.ok ? `<div class="wmsg me"><div class="bub">${esc(opts[0])}</div></div>` : ''}</div>
+    body = `<div class="card wsit"><div class="wchat"><div class="wch"><span class="av" style="background:${pp[2]}">${pp[0][0]}</span><b>${pp[0]}</b><i class="ondot"></i><small>${pp[1]}</small></div><div class="wmsg"><span class="av" style="background:${pp[2]}">${pp[0][0]}</span><div><div class="wn"><b>${pp[0]}</b><time>9:41 AM</time></div><div class="bub">${wrapW(msg)}</div><div class="wru">${esc(ru)}</div></div></div>${W.ok ? `<div class="wmsg"><span class="av" style="background:#555c75">${esc(((st.wk && st.wk.name) || 'You')[0])}</span><div><div class="wn"><b>${esc((st.wk && st.wk.name) || 'You')}</b><time>9:42 AM</time></div><div class="bub">${esc(opts[0])}</div></div></div>` : ''}</div>
      ${W.ok ? `<div class="fb good"><b>Отправлено.</b> ${esc(opts[0])} ${sayBtn(opts[0])}</div><div class="row"><button class="btn" data-wl="ph">Дальше →</button></div>` : `<p class="sub">Что ответишь? Выбери сообщение.</p><div class="opts">${ord.map(k => `<button class="opt ${W.bad && W.bad[k] ? 'wrong' : ''}" data-wl="sit" data-v="${k}" ${W.bad && W.bad[k] ? 'disabled' : ''}>${esc(opts[k])}</button>`).join('')}</div>${W.bad ? `<p class="sub">Не подходит по смыслу. Подсказка: <b>${esc(w)}</b> — ${esc(x.ru)}.</p>` : ''}`}</div>`; }
   else if (ph === 'build') { const [ru, parts, extra] = X.b, pool = W.pool || [], line = W.line || [];
     body = `<div class="card"><h2>${esc(ru)}</h2><p class="sub" style="margin-top:2px">Собери фразу по-английски. Одно слово лишнее.</p><div class="chips line">${line.map((c, k) => `<button class="chip" data-wl="unb" data-v="${k}">${esc(c)}</button>`).join('')}</div><div class="chips">${pool.map((c, k) => `<button class="chip" data-wl="bld" data-v="${k}">${esc(c)}</button>`).join('')}</div>
@@ -932,7 +937,7 @@ function readV(){
     else if (task.kind === 'tf') panel = r.step === 'fix'
       ? `${head}<h2 class="rqq"><s>${esc(it.q)}</s></h2><p class="sub" style="margin-top:0">Верно, это неправда. А как правильно?</p><div class="opts">${it.fix.map((o, n) => `<button style="order:${(n + r.i) % 2}" class="opt ${r.wrong['f' + n] ? 'wrong' : ''}" data-rd="fix" data-v="${n}" ${r.wrong['f' + n] ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`
       : `${head}<h2 class="rqq">${wrapW(it.q)}</h2><div class="tfb"><button class="opt ${r.wrong.t ? 'wrong' : ''}" data-rd="tf" data-v="1" ${r.wrong.t ? 'disabled' : ''}>Правда</button><button class="opt ${r.wrong.f ? 'wrong' : ''}" data-rd="tf" data-v="0" ${r.wrong.f ? 'disabled' : ''}>Неправда</button></div>${miss ? '<p class="sub">Не так. Посмотри подсвеченный блок.</p>' : ''}`;
-    else if (task.kind === 'route') panel = `${head}<div class="rmsg"><span class="av" style="background:#8a94a6">?</span><div><div class="meta">#atlas-team</div><div class="bub">${wrapW(it.q)}</div><button class="trb" data-rt="r${r.i}">перевод</button>${tr('r' + r.i) ? `<div class="wru">${esc(it.ru)}</div>` : ''}</div></div><p class="sub">Кто ответит?</p><div class="rppl">${['Ivan','Anna','Max','Kate'].map(p => `<button class="opt ${r.wrong[p] ? 'wrong' : ''}" data-rd="route" data-v="${p}" ${r.wrong[p] ? 'disabled' : ''}><b>${p}</b><small>${TEAM.find(t => t[0] === p)[1]}</small></button>`).join('')}</div>${miss ? '<p class="sub">Не тот человек. Посмотри колонку «Questions about».</p>' : ''}`;
+    else if (task.kind === 'route') panel = `${head}<div class="rmsg"><div class="rch"># atlas-team</div><div class="rrow"><span class="av" style="background:#8a94a6">?</span><div><div class="meta">Someone <time>9:30 AM</time></div><div class="bub">${wrapW(it.q)}</div><button class="trb" data-rt="r${r.i}">перевод</button>${tr('r' + r.i) ? `<div class="wru">${esc(it.ru)}</div>` : ''}</div></div></div><p class="sub">Кто ответит?</p><div class="rppl">${['Ivan','Anna','Max','Kate'].map(p => `<button class="opt ${r.wrong[p] ? 'wrong' : ''}" data-rd="route" data-v="${p}" ${r.wrong[p] ? 'disabled' : ''}><b>${p}</b><small>${TEAM.find(t => t[0] === p)[1]}</small></button>`).join('')}</div>${miss ? '<p class="sub">Не тот человек. Посмотри колонку «Questions about».</p>' : ''}`;
     else if (task.kind === 'err') { const ws2 = it.q.replace(/\.$/, '').split(' ');
       panel = `${head}<h2 class="rqq errline">${ws2.map((w, n) => `<button class="ew ${r.wrong[n] ? 'no' : ''} ${r.step === 'ok' && n === it.bad ? 'yes' : ''}" data-rd="err" data-v="${n}" ${r.step === 'ok' ? 'disabled' : ''}>${esc(w)}</button>`).join(' ')}.</h2>${r.step === 'ok' ? `<div class="fb good"><b>${esc(ws2[it.bad])} → ${esc(it.fix)}</b><div>${esc(it.why)}</div></div><div class="row"><button class="btn" data-rd="errnext">Дальше</button></div>` : miss ? '<p class="sub">Это слово в порядке. Смотри на am / is / are.</p>' : ''}`; }
     else { const c = wCheck(st.wikiDraft || '');
@@ -1072,7 +1077,7 @@ document.addEventListener('keydown', e => { if (e.key==='Escape') hidePop(); if 
 
 window.APP = {get st(){ return st; }, store(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }, replace(d){ st = d; run = null; APP.store(); render(); }, playRec, save, render, esc, check, toks, shuffle, DICT, addMin, sayBtn, micBtn, speak, TTS:() => TTS, DIC:() => DIC, SAMPLE:() => SAMPLE};
 // on the phone app there is no coach mode: the coach panel lives only in the coach's own copy
-if (window.MOBILE_APP) { st.role = 'he'; $('#roles').remove(); }
+if (window.MOBILE_APP) { st.role = 'he'; $('.bar').remove(); }
 render();
 if (window.CLOUD) CLOUD.start();
 
@@ -1109,7 +1114,7 @@ function wireDic(){
 })();
 }
 </script>
-<script src="work.js?v=24"></script>
+<script src="work.js?v=25"></script>
 <script>window.APP && window.APP.render();</script>
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

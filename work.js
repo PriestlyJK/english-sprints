@@ -37,6 +37,25 @@ const IC = {
   call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
   send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>'
 };
+/* icons for the work apps */
+const svg = (d, n) => `<svg viewBox="0 0 24 24" width="${n || 20}" height="${n || 20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const G = {
+  hash:'<path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/>', search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>', pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', sent:'<path d="M3 20l18-8L3 4v6l12 2-12 2z"/>',
+  file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', back:'<path d="M19 12H5M11 6l-6 6 6 6"/>', reply:'<path d="M10 8l-6 5 6 5"/><path d="M4 13h10a6 6 0 0 1 6 6"/>',
+  fwd:'<path d="M14 8l6 5-6 5"/><path d="M20 13H10a6 6 0 0 0-6 6"/>', archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  micoff:'<path d="M15 10V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.7 2.5M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.7 3M12 18v3M3 3l18 18"/>',
+  camoff:'<path d="M16 16v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h2M10 6h5a1 1 0 0 1 1 1v3l5-3v10M3 3l18 18"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  hang:'<path d="M2.5 14.2c5.3-5 13.7-5 19 0l-2.4 2.7-3.9-1.5v-2.5a12.5 12.5 0 0 0-6.4 0v2.5l-3.9 1.5z" fill="currentColor" stroke="none"/>',
+  replay:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>', chev:'<path d="M6 9l6 6 6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  at:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/>', bold:'<path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/>', italic:'<path d="M10 4h8M6 20h8M14 4l-4 16"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  check:'<rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#fff"/>', up2:'<path d="M6 13l6-6 6 6M6 19l6-6 6 6"/>', eq:'<path d="M5 9h14M5 15h14"/>', down:'<path d="M6 9l6 6 6-6"/>',
+};
+const ampm = t => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) || isNaN(m) ? String(t || '') : `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const VOICE_OK = () => !!A.TTS() || !!window.speechSynthesis || !!window.AUDIO;
 async function speakAs(who, text, rate){
   const T = A.TTS();
@@ -276,37 +295,45 @@ function bankTap(btn){
 function composer(id){
   const w = W(), it = CH[id].items[w.seg[id]];
   if (!it || !it.me) return '';
-  const task = `<div class="task"><b>Твой ход.</b> ${esc(sub(it.q))}${it.ru && it.me !== 'build' ? ` <span data-ru="${esc(sub(it.ru))}">смысл</span>` : ''}</div>`;
+  const nm = P[CH[id].chat].n;
+  const task = `<div class="learn"><b>Твой ход.</b> ${esc(sub(it.q))}${it.ru && it.me !== 'build' ? ` <span data-ru="${esc(sub(it.ru))}">смысл</span>` : ''}</div>`;
+  const tools = `<div class="sl-tools">${['bold','italic','link','list'].map(k => svg(G[k], 16)).join('')}</div>`;
+  const foot = (extra, send) => `<div class="sl-foot"><span class="sl-deco">${svg(G.plus, 18)}${svg(G.at, 18)}</span><span class="sp"></span>${extra}${send}</div>`;
   if (it.me === 'choose') return `<div class="comp">${task}<div class="qr">${it.opts.map((o, i) => `<button data-wk="opt" data-i="${i}" class="${ui.wrong[i] ? 'wrong' : ''}">${esc(o)}</button>`).join('')}</div>${ui.fb ? `<div class="cfb" style="margin-top:10px">${esc(ui.fb)}</div>` : ''}</div>`;
   if (it.me === 'build') {
     if (!ui.chips) ui.chips = {pool: A.shuffle(it.chips.map((c, i) => i)), line: []};
-    return `<div class="comp">${task}${ui.fb ? fbBox(ui.fb) : ''}<div class="cin"><div class="cline">${ui.chips.line.map(i => `<button class="chip" data-wk="unchip" data-i="${i}">${esc(it.chips[i])}</button>`).join('') || '<span class="sub" style="padding:8px">Нажимай на слова ниже</span>'}</div><button class="send" data-wk="sendchips" aria-label="Отправить">${IC.send}</button></div><div class="cpool">${ui.chips.pool.map(i => `<button class="chip" data-wk="chip" data-i="${i}">${esc(it.chips[i])}</button>`).join('')}</div></div>`;
+    return `<div class="comp">${task}${ui.fb ? fbBox(ui.fb) : ''}<div class="sl-box">${tools}<div class="cline">${ui.chips.line.map(i => `<button class="chip" data-wk="unchip" data-i="${i}">${esc(it.chips[i])}</button>`).join('') || '<span class="sl-ph">Нажимай на слова ниже</span>'}</div>${foot('', `<button class="send" data-wk="sendchips" aria-label="Отправить">${IC.send}</button>`)}</div><div class="cpool">${ui.chips.pool.map(i => `<button class="chip" data-wk="chip" data-i="${i}">${esc(it.chips[i])}</button>`).join('')}</div></div>`;
   }
   const long = it.me === 'voice';
-  return `<div class="comp">${task}${ui.fb ? fbBox(ui.fb) : ''}${long ? `<ul class="crit2" id="vcrit">${vChecks('').map(c => `<li>${esc(c[1])}</li>`).join('')}</ul>` : ''}<div class="cin ${long ? 'long' : ''}"><textarea id="cmp" placeholder="${long ? 'Hi team! I am…' : 'Напиши по-английски…'}"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="send" aria-label="Отправить">${IC.send}</button></div><div class="partial" id="partial"></div>${long && !A.DIC() ? '<div class="fhint">В этом браузере нет голосового ввода, можно напечатать. Голосом получится в Safari или Chrome.</div>' : ''}<button class="wbt" data-wk="bank">${w.bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${w.bank ? `<div class="fhint">Тап — перевод, двойной тап — показать слово целиком и вставить.</div>${bankHTML()}` : ''}</div>`;
+  return `<div class="comp">${task}${ui.fb ? fbBox(ui.fb) : ''}${long ? `<ul class="crit2" id="vcrit">${vChecks('').map(c => `<li>${esc(c[1])}</li>`).join('')}</ul>` : ''}<div class="sl-box ${long ? 'long' : ''}">${tools}<textarea id="cmp" placeholder="${long ? 'Hi team! I am…' : 'Message ' + esc(nm)}"></textarea>${foot(A.micBtn('cmp'), `<button class="send" data-wk="send" aria-label="Отправить">${IC.send}</button>`)}</div><div class="partial" id="partial"></div>${long && !A.DIC() ? '<div class="fhint">В этом браузере нет голосового ввода, можно напечатать. Голосом получится в Safari или Chrome.</div>' : ''}<button class="wbt" data-wk="bank">${w.bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${w.bank ? `<div class="fhint">Тап — перевод, двойной тап — показать слово целиком и вставить.</div>${bankHTML()}` : ''}</div>`;
 }
 function vChecks(t){
   const tk = A.toks(t), ss = t.split(/[.!?]+/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 2);
   return [[ss.length >= 4, 'Не меньше 4 предложений'], [tk.filter(x => ['am','is','are'].includes(x)).length >= 3, 'Связка am / is / are хотя бы 3 раза'], [/\ba (project )?(manager|pm|developer|designer|tester|qa engineer|qa)\b/i.test(t), 'Кто ты, с a: a project manager…'], [W().picked.some(p => t.toLowerCase().includes(p.toLowerCase().replace(/[?!.]/g, ''))) || /on it|all set/i.test(t), 'Подхваченная фраза: I’m on it, All set…']];
 }
-function msgHTML(m, chat){
-  if (m.who === 'me') return `<div class="msg me"><div><div class="meta">${esc(m.at || '')}</div><div class="bub">${m.kind === 'voice' ? `<div class="voice">▶<span class="wave">${Array.from({length:22}, (_, i) => `<i style="height:${6 + (i*7 % 16)}px"></i>`).join('')}</span></div><div style="font-size:14px;opacity:.85;margin-top:4px">${esc(m.t)}</div>` : esc(m.t)}</div></div></div>`;
-  const p = P[m.who], picks = m.pick ? [m.pick[0]] : [];
-  return `<div class="msg ${m.err ? 'err' : ''}">${av(m.who)}<div><div class="meta">${esc(p.n)} · ${esc(m.at || '')}</div><div class="bub">${words(m.t, picks)}${m.ru ? `<div><button class="trb" data-wk="tr">перевод</button></div><div class="tr" hidden>${esc(m.ru)}</div>` : ''}</div></div></div>`
+function msgHTML(m, chat, prev){
+  const mine = m.who === 'me', name = mine ? me() : P[m.who].n, cont = prev && prev.who === m.who && !prev.nw && !prev.pick;
+  const body = mine
+    ? (m.kind === 'voice' ? `<div class="clip"><span class="cplay">${svg(G.play, 13)}</span><span class="wave">${Array.from({length:26}, (_, i) => `<i style="height:${5 + (i*7 % 15)}px"></i>`).join('')}</span><span class="cdur">0:${String(Math.min(59, 8 + Math.round(m.t.length / 12))).padStart(2, '0')}</span></div><div class="cscript">${esc(m.t)}</div>` : esc(m.t))
+    : words(m.t, m.pick ? [m.pick[0]] : []) + (m.ru ? `<div><button class="trb" data-wk="tr">перевод</button></div><div class="tr" hidden>${esc(m.ru)}</div>` : '');
+  return `<div class="sl-m ${cont ? 'cont' : ''} ${m.err ? 'err' : ''}">${cont ? `<span class="sl-t">${esc(ampm(m.at).replace(/ [AP]M/, ''))}</span>` : av(m.who)}<div class="sl-b">${cont ? '' : `<div class="sl-n"><b>${esc(name)}</b><time>${esc(ampm(m.at))}</time></div>`}<div class="sl-x">${body}</div></div></div>`
    + (m.nw ? m.nw.map(n => `<div class="nw">Новое: <b>${esc(n[0])}</b> — ${esc(n[1])}</div>`).join('') : '')
    + (m.pick ? `<div class="pinned">Подхвачено: ${esc(m.pick[0])} — ${esc(m.pick[1])}. Пригодится дальше.</div>` : '');
 }
 function chatHTML(){
   const w = W(), open = w.chatOpen;
   const items = CHATS.filter(c => (w.log[c] && w.log[c].length) || ORDER.some(id => CH[id].chat === c && unlocked(id)));
-  const list = `<div class="clist"><h4>Сообщения</h4>${items.map(c => { const lg = w.log[c] || [], last = lg[lg.length-1], pend = segOf(c); return `<button class="citem ${open === c ? 'on' : ''}" data-wk="open" data-c="${c}">${av(c)}<div><b>${esc(P[c].n)}</b><span>${last ? esc((last.who === 'me' ? 'Ты: ' : '') + (last.kind === 'voice' ? 'голосовое' : sub(last.t))) : esc(P[c].r)}</span></div>${pend ? '<i></i>' : ''}</button>`; }).join('')}
-   ${ORDER.some(id => CH[id].chat && !unlocked(id)) ? '<p class="sub" style="padding:0 14px;font-size:13px">Остальные напишут позже, по ходу дня.</p>' : ''}</div>`;
-  if (!open) return `<div class="chat">${list}<div class="conv"><div class="empty">Выбери чат слева. Новые сообщения отмечены красной точкой.</div></div></div>`;
+  const dm = c => { const lg = w.log[c] || [], last = lg[lg.length-1], pend = segOf(c);
+    return `<button class="sl-it dm ${open === c ? 'on' : ''} ${pend && open !== c ? 'unread' : ''}" data-wk="open" data-c="${c}">${av(c)}<span class="sl-nm"><b>${esc(P[c].n)}${c === 'client' ? '<em>external</em>' : ''}</b><small>${last ? esc((last.who === 'me' ? 'You: ' : '') + (last.kind === 'voice' ? 'Audio clip' : sub(last.t))) : esc(P[c].r)}</small></span>${pend && open !== c ? '<i class="cnt">1</i>' : ''}</button>`; };
+  const side = `<aside class="sl-side"><div class="sl-ws"><b>Atlas</b>${svg(G.chev, 16)}</div><div class="sl-search">${svg(G.search, 15)}Search Atlas</div>
+   <div class="sl-sec">${svg(G.chev, 12)}Channels</div><span class="sl-it ch">${svg(G.hash, 15)}general</span><span class="sl-it ch">${svg(G.hash, 15)}atlas-team</span>
+   <div class="sl-sec">${svg(G.chev, 12)}Direct messages</div>${items.map(dm).join('')}
+   ${ORDER.some(id => CH[id].chat && !unlocked(id)) ? '<p class="sl-later">Остальные напишут позже, по ходу дня.</p>' : ''}</aside>`;
+  if (!open) return `<div class="sl">${side}<section class="sl-main"><div class="empty">Выбери чат слева. Непрочитанные выделены жирным.</div></section></div>`;
   const id = startedSeg(open) || segOf(open), lg = w.log[open] || [];
-  const status = {anna:'online', max:'online', ivan:'online', client:'online'}[open];
-  return `<div class="chat open">${list}<div class="conv"><div class="chead"><button class="back" data-wk="close" aria-label="Назад">←</button>${av(open)}<div><b>${esc(P[open].n)}</b><span>${esc(P[open].r)} · ${status}</span></div></div>
-   <div class="msgs" id="msgs">${lg.map(m => msgHTML(m, open)).join('')}${typingChat === open ? `<div class="typing"><i></i><i></i><i></i> ${esc(P[open].n)} печатает</div>` : ''}${!id && !typingChat ? '<div class="sub" style="text-align:center;font-size:13px">Пока всё. Дальше по ходу дня.</div>' : ''}</div>
-   ${id && typingChat !== open ? composer(id) : ''}</div></div>`;
+  return `<div class="sl open">${side}<section class="sl-main"><header class="sl-head"><button class="back" data-wk="close" aria-label="Назад">${svg(G.back, 22)}</button>${av(open)}<div><b>${esc(P[open].n)}</b><span class="on-dot"></span><small>${esc(P[open].r)}</small></div></header>
+   <div class="sl-msgs" id="msgs"><div class="sl-day"><span>Today</span></div>${lg.map((m, i) => msgHTML(m, open, lg[i-1])).join('')}${typingChat === open ? `<div class="sl-typing"><i></i><i></i><i></i> ${esc(P[open].n)} is typing…</div>` : ''}${!id && !typingChat ? '<div class="sl-later c">Пока всё. Дальше по ходу дня.</div>' : ''}</div>
+   ${id && typingChat !== open ? composer(id) : ''}</section></div>`;
 }
 
 /* ---------- tracker ---------- */
@@ -314,22 +341,26 @@ let tk = {open:false, res:null};
 function trkHTML(){
   const w = W(), on = unlocked('tix'), done = isDone('tix'), n = w.tix.length, b = BRIEF[n];
   const all = TIX0.concat(w.tix);
-  const board = `<div class="board">${['To do','In progress','Done'].map(s => `<div class="col"><h5>${s}</h5>${all.filter(t => t.s === s).map(t => `<div class="tk ${t.mine ? 'new' : ''}"><div>${words(t.t)}</div><div class="k"><span>${t.k} <span class="prio ${t.p}">${t.p}</span></span>${av(t.a, 1)}</div></div>`).join('')}</div>`).join('')}</div>`;
+  const PRI = {Urgent:['up2', '#e2483d'], Medium:['eq', '#e97f33'], Low:['down', '#2684ff']};
+  const card = t => `<div class="jr-card ${t.mine ? 'new' : ''}"><div class="jr-sum">${words(t.t)}</div><div class="jr-foot"><span class="jr-type">${svg(G.check, 16)}</span><span class="jr-key">${t.k}</span><span class="sp"></span><span class="jr-pri" title="${t.p}" style="color:${PRI[t.p][1]}">${svg(G[PRI[t.p][0]], 16)}</span>${av(t.a, 1)}</div></div>`;
+  const board = `<div class="jr-board">${['To do','In progress','Done'].map(s => { const l = all.filter(t => t.s === s); return `<div class="jr-col"><h5>${s.toUpperCase()}<span>${l.length}</span></h5>${l.map(card).join('')}</div>`; }).join('')}</div>`;
+  const create = on && !done && !tk.open ? `<button class="jr-create" data-wk="tnew">${svg(G.plus, 16)}Create</button>` : '';
   let top = '';
-  if (!on) top = `<div class="brief">После созвона здесь появятся задачи для тебя.</div>`;
-  else if (done) top = `<div class="brief"><b>Готово:</b> оба тикета заведены. Теперь пингани Anna в чате.</div>`;
-  else if (!tk.open) top = `<div class="brief"><b>Задача от Ivan:</b> заведи тикеты по итогам созвона (${n + 1} из 2).<br>${esc(b.ru)}<p class="fhint">ticket — тикет, задача в трекере. Заголовок пишут коротко, как заметку. Описание — полными предложениями.</p><div class="row"><button class="btn blue" data-wk="tnew">Create ticket</button></div></div>`;
+  if (!on) top = `<div class="learn">После созвона здесь появятся задачи для тебя.</div>`;
+  else if (done) top = `<div class="learn"><b>Готово:</b> оба тикета заведены. Теперь пингани Anna в чате.</div>`;
+  else if (!tk.open) top = `<div class="learn"><b>Задача от Ivan:</b> заведи тикеты по итогам созвона (${n + 1} из 2). ${esc(b.ru)} Нажми <b>Create</b>.<div class="fhint">ticket — тикет, задача в трекере. Заголовок пишут коротко, как заметку. Описание — полными предложениями.</div></div>`;
   else {
     const r = tk.res || {};
-    top = `<div class="brief"><b>Тикет ${n + 1} из 2.</b> ${esc(b.ru)}</div><div class="form"><div>
-     <div class="fld"><label data-ru="Заголовок">Summary</label><input type="text" id="tt" placeholder="Коротко, о чём тикет">${r.t === false ? `<div class="ferr">${esc(b.kwHint)}</div>` : ''}</div>
-     <div class="fld"><label data-ru="Исполнитель">Assignee</label><select id="ta"><option value="">—</option>${['anna','max','ivan','kate'].map(p => `<option value="${p}">${P[p].n} · ${P[p].r}</option>`).join('')}</select>${r.a === false ? '<div class="ferr">Перечитай бриф: кто делает?</div>' : ''}</div>
-     <div class="fld"><label data-ru="Приоритет">Priority</label><select id="tp"><option value="">—</option>${['Urgent','Medium','Low'].map(p => `<option>${p}</option>`).join('')}</select><div class="fhint">Urgent — срочно, Low — не срочно.</div>${r.p === false ? '<div class="ferr">Перечитай бриф: срочно или нет?</div>' : ''}</div>
+    top = `<div class="learn"><b>Тикет ${n + 1} из 2.</b> ${esc(b.ru)}</div><div class="form"><div class="jr-modal"><h4>Create issue</h4>
+     <div class="jr-meta"><div><label>Project</label><span>${svg(G.check, 16)}Atlas (PRJ)</span></div><div><label>Issue type</label><span>${svg(G.check, 16)}Task</span></div></div>
+     <div class="fld"><label data-ru="Заголовок">Summary<i>*</i></label><input type="text" id="tt" placeholder="Коротко, о чём тикет">${r.t === false ? `<div class="ferr">${esc(b.kwHint)}</div>` : ''}</div>
      <div class="fld"><label data-ru="Описание">Description</label>${b.lines.map((l, i) => { const x = r.l && r.l[i]; return `<div class="ln"><span class="st ${x ? (x.ok ? 'y' : 'n') : ''}">${x ? (x.ok ? '✓' : '!') : i + 1}</span><input type="text" data-line="${i}" placeholder="${esc(l.ru)}"></div>${x && !x.ok ? `<div class="ferr"><div class="diff">${x.diff}</div>${x.errs.map(e => esc(e[1])).join(' ')} Правильно: <b>${esc(x.a)}</b></div>` : ''}`; }).join('')}</div>
-     <div class="row"><button class="btn blue" data-wk="tsave">Create</button><button class="btn ghost" data-wk="tcancel">Cancel</button></div></div>
+     <div class="fld"><label data-ru="Исполнитель">Assignee</label><select id="ta"><option value="">Unassigned</option>${['anna','max','ivan','kate'].map(p => `<option value="${p}">${P[p].n} · ${P[p].r}</option>`).join('')}</select>${r.a === false ? '<div class="ferr">Перечитай задачу: кто делает?</div>' : ''}</div>
+     <div class="fld"><label data-ru="Приоритет">Priority</label><select id="tp"><option value="">None</option>${['Urgent','Medium','Low'].map(p => `<option>${p}</option>`).join('')}</select><div class="fhint">Urgent — срочно, Low — не срочно.</div>${r.p === false ? '<div class="ferr">Перечитай задачу: срочно или нет?</div>' : ''}</div>
+     <div class="jr-mf"><button class="jr-cancel" data-wk="tcancel">Cancel</button><button class="jr-create" data-wk="tsave">Create</button></div></div>
      <div class="side"><h5>Банк слов</h5><p>Тап — перевод. Двойной тап — слово целиком, вставится в поле, где курсор. Подсмотренные слова чаще придут в повторение.</p>${bankHTML()}</div></div>`;
   }
-  return `<div class="trk"><h3>${IC.trk.replace('<svg', '<svg width="22" height="22"')} Project board</h3>${top}${board}</div>`;
+  return `<div class="trk jr"><div class="jr-crumb">Projects / Atlas</div><div class="jr-row"><h3>PRJ board</h3>${create}</div><div class="jr-bar"><div class="jr-search">${svg(G.search, 15)}Search board</div><span class="jr-avs">${['ivan','anna','max','kate'].map(p => av(p, 1)).join('')}</span></div>${top}${board}</div>`;
 }
 function saveTicket(){
   const w = W(), b = BRIEF[w.tix.length], vals = {};
@@ -351,19 +382,30 @@ function saveTicket(){
 
 /* ---------- call ---------- */
 let callTok = 0, callUi = {talk:'', line:null, cc:true, rec:null, recLine:null, playing:false, showTr:false};
+const mtTile = (p, talk) => `<div class="mt-tile ${talk ? 'talk' : ''}">${av(p)}<span class="mt-nm">${p === 'me' ? esc(me()) + ' (You)' : esc(P[p].n)}</span><span class="mt-mic">${talk ? '<i></i><i></i><i></i>' : svg(G.micoff, 14)}</span></div>`;
 function callHTML(){
   const w = W(), c = w.call, on = unlocked('call1') && !isDone('call1');
   if (callUi.rec) return recHTML();
   if (c.ph === 'live' && on) {
-    const ln = CALL[c.i] || {};
-    return `<div class="call"><div class="stage"><div class="tiles">${['ivan','anna','max','me'].map(p => `<div class="tile ${p === 'me' ? 'me' : ''} ${callUi.talk === p ? 'talk' : ''}">${p === 'me' ? av('me') : av(p)}<span class="nm">${p === 'me' ? esc(me()) + ' (ты)' : P[p].n + ' · ' + P[p].r}</span></div>`).join('')}</div>
-     ${callUi.cc && callUi.line ? `<div class="cc"><span class="who">${esc(P[callUi.line.s].n)}</span>${words(callUi.line.t)}${callUi.showTr ? `<span class="trc">${esc(callUi.line.ru)}</span>` : ''}</div>` : '<div class="cc"></div>'}
-     <div class="cbar"><button class="${callUi.cc ? 'on' : ''}" data-wk="cc">CC субтитры</button><button class="${callUi.showTr ? 'on' : ''}" data-wk="cctr">Перевод</button><button data-wk="crep">Повторить</button><button class="leave" data-wk="cleave">Выйти</button></div>
-     ${ln.me ? `<div class="myturn"><div class="task" style="font-size:14px;color:var(--mute);margin-bottom:8px"><b style="color:var(--ink)">Твоя очередь говорить.</b> ${esc(sub(ln.q))} <span data-ru="${esc(sub(ln.ru))}">смысл</span></div>${ui.fb ? fbBox(ui.fb) : ''}<div class="cin"><textarea id="cmp" placeholder="${A.DIC() ? 'Нажми микрофон и скажи' : 'Скажи вслух и напечатай'}"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="csay" aria-label="Ответить">${IC.send}</button></div><div class="partial" id="partial"></div></div>` : ''}</div></div>`;
+    const ln = CALL[c.i] || {}, l = callUi.line;
+    const cap = callUi.cc && l ? `<div class="mt-cc">${av(l.s, 1)}<div><b>${esc(P[l.s].n)}</b><div class="mt-cct">${words(l.t)}</div>${callUi.showTr ? `<div class="trc">${esc(l.ru)}</div>` : ''}</div></div>` : '';
+    return `<div class="call"><div class="mt"><div class="mt-stage"><div class="mt-tiles">${['ivan','anna','max','me'].map(p => mtTile(p, callUi.talk === p)).join('')}</div><div class="mt-ccslot">${cap}</div></div>
+     <div class="mt-bar"><div class="mt-info">10:00 | Standup</div><div class="mt-ctl">
+      <span class="mt-btn ${callUi.talk === 'me' ? '' : 'red'}">${svg(callUi.talk === 'me' ? G.mic : G.micoff)}</span><span class="mt-btn red">${svg(G.camoff)}</span>
+      <button class="mt-btn ${callUi.cc ? 'on' : ''}" data-wk="cc" aria-label="Субтитры" title="Субтитры"><b>CC</b></button>
+      <button class="mt-btn ${callUi.showTr ? 'on' : ''}" data-wk="cctr" aria-label="Перевод субтитров" title="Перевод субтитров"><b>RU</b></button>
+      <button class="mt-btn" data-wk="crep" aria-label="Повторить фразу" title="Повторить фразу">${svg(G.replay)}</button>
+      <button class="mt-btn hang" data-wk="cleave" aria-label="Выйти из созвона" title="Выйти">${svg(G.hang, 24)}</button></div>
+      <div class="mt-right">${svg(G.people)}<span>4</span></div></div></div>
+     <p class="learn-hint">CC — субтитры · RU — их перевод · ${svg(G.replay, 13)} — повторить фразу · красная трубка — выйти</p>
+     ${ln.me ? `<div class="myturn"><div class="learn"><b>Твоя очередь говорить.</b> ${esc(sub(ln.q))} <span data-ru="${esc(sub(ln.ru))}">смысл</span></div>${ui.fb ? fbBox(ui.fb) : ''}<div class="cin"><textarea id="cmp" placeholder="${A.DIC() ? 'Нажми микрофон и скажи' : 'Скажи вслух и напечатай'}"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="csay" aria-label="Ответить">${IC.send}</button></div><div class="partial" id="partial"></div></div>` : ''}</div>`;
   }
-  if (c.ph === 'quiz' && on) { const q = CALLQ[c.qi]; return `<div class="call"><h3>Созвон закончился</h3><p class="sub">Три вопроса: что ты услышал.</p><div class="quiz"><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o, i) => `<button class="opt ${ui.wrong[i] ? 'wrong' : ''}" data-wk="cq" data-i="${i}">${esc(o)}</button>`).join('')}</div></div></div>`; }
-  const lob = on ? `<button class="go main" data-wk="cjoin"><div><strong>Стендап · 10:00</strong><span>Ivan, Anna, Max. Тебе будут задавать вопросы, отвечаешь голосом.</span></div><span class="arrow">→</span></button>` : isDone('call1') ? `<div class="brief">Стендап пройден.</div>` : `<div class="brief">Стендап в 10:00. Сначала ответь в чатах.</div>`;
-  return `<div class="call lobby"><h3>Созвоны</h3>${lob}<h3 style="margin-top:22px">Записи созвонов</h3><p class="sub">Короткие разговоры коллег. Слушаешь и отвечаешь на 5 вопросов. Текст открывается после ответов.</p><div class="recs">${RECS.map(r => { const s = w.recs[r.id]; return `<button class="go" data-wk="rec" data-r="${r.id}"><div><strong>${esc(r.t)}</strong><span>${r.who.map(x => P[x].n).join(' и ')}${s && s.done ? ` · ${s.score} из 5` : ''}</span></div><span class="arrow">▶</span></button>`; }).join('')}</div></div>`;
+  if (c.ph === 'quiz' && on) { const q = CALLQ[c.qi]; return `<div class="call"><div class="mt-left"><h3>You left the meeting</h3><p class="sub">Созвон закончился. Три вопроса: что ты услышал.</p></div><div class="quiz"><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o, i) => `<button class="opt ${ui.wrong[i] ? 'wrong' : ''}" data-wk="cq" data-i="${i}">${esc(o)}</button>`).join('')}</div></div></div>`; }
+  const ready = on ? `<div class="mt-lobby"><div class="mt-pre"><div class="mt-tile">${av('me')}<span class="mt-nm">${esc(me())}</span></div><div class="mt-prectl"><span class="mt-btn">${svg(G.mic)}</span><span class="mt-btn red">${svg(G.camoff)}</span></div></div>
+     <div class="mt-ready"><h3>Ready to join?</h3><div class="mt-who">${['ivan','anna','max'].map(p => av(p, 1)).join('')}<span>Ivan, Anna and Max are in this call</span></div><button class="mt-join" data-wk="cjoin">Join now</button><p class="learn-hint">Стендап в 10:00. Тебе будут задавать вопросы, отвечаешь голосом.</p></div></div>`
+    : `<div class="learn" style="margin-bottom:20px">${isDone('call1') ? 'Стендап пройден.' : 'Стендап в 10:00. Сначала ответь в чатах.'}</div>`;
+  return `<div class="call lobby"><h3 class="mt-h">Standup · 10:00</h3>${ready}<h3 class="mt-h">Recordings</h3><p class="sub">Записи коротких разговоров коллег. Слушаешь и отвечаешь на 5 вопросов. Текст открывается после ответов.</p>
+   <div class="mt-recs">${RECS.map(r => { const s = w.recs[r.id]; return `<button class="mt-rec" data-wk="rec" data-r="${r.id}"><span class="mt-thumb">${r.who.map(p => av(p, 1)).join('')}<i>${svg(G.play, 11)}</i></span><span class="mt-rt"><b>${esc(r.t)}</b><small>${r.who.map(x => P[x].n).join(', ')}${s && s.done ? ` · ${s.score} из 5` : ''}</small></span></button>`; }).join('')}</div></div>`;
 }
 async function runCall(){
   const w = W(), tok = ++callTok;
@@ -380,13 +422,13 @@ async function runCall(){
 }
 function recHTML(){
   const r = RECS.find(x => x.id === callUi.rec), w = W(), s = w.recs[r.id] || (w.recs[r.id] = {qi:0, score:0, done:false, heard:false});
-  const tiles = `<div class="stage"><div class="tiles">${r.who.map(p => `<div class="tile ${callUi.talk === p ? 'talk' : ''}">${av(p)}<span class="nm">${P[p].n} · ${P[p].r}</span></div>`).join('')}</div><div class="cbar"><button data-wk="rplay">${callUi.playing ? 'Играет…' : s.heard ? 'Прослушать ещё раз' : '▶ Слушать'}</button><button data-wk="rslow">Медленнее</button></div></div>`;
+  const player = `<div class="mt"><div class="mt-stage"><div class="mt-tiles">${r.who.map(p => mtTile(p, callUi.talk === p)).join('')}</div></div><div class="mt-bar"><div class="mt-info">${esc(r.t)} · recording</div><div class="mt-ctl"><button class="mt-pill" data-wk="rplay">${svg(s.heard && !callUi.playing ? G.replay : G.play, 16)}${callUi.playing ? 'Играет…' : s.heard ? 'Ещё раз' : 'Слушать'}</button><button class="mt-pill ghost" data-wk="rslow">0.75×</button></div><div class="mt-right"></div></div></div><p class="learn-hint">0.75× — медленнее.</p>`;
   const nw = r.nw ? r.nw.map(n => `<div class="nw" style="margin-left:0">Новое в записи: <b>${esc(n[0])}</b> — ${esc(n[1])}</div>`).join('') : '';
   let body = '';
   if (!s.heard) body = `<p class="sub" style="margin-top:12px">Сначала послушай. Можно сколько угодно раз.</p>`;
   else if (!s.done) { const q = r.qs[s.qi]; body = `<div class="quiz"><div class="sub">Вопрос ${s.qi + 1} из 5</div><p class="q">${esc(q[0])}</p><div class="opts">${q[1].map((o, i) => `<button class="opt ${ui.wrong[i] ? 'wrong' : ''}" data-wk="rq" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`; }
   else body = `<p class="dsum">${s.score} из 5 с первого раза</p><div class="tscript">${r.lines.map(l => `<p><b>${P[l[0]].n}:</b> ${words(l[1])} <span class="tr">${esc(l[2])}</span></p>`).join('')}</div>`;
-  return `<div class="call"><button class="back2" data-wk="rback">← Все записи</button><h3>Запись: ${esc(r.t)}</h3>${nw}${tiles}${body}</div>`;
+  return `<div class="call"><button class="back2" data-wk="rback">← Все записи</button><h3 class="mt-h">Запись: ${esc(r.t)}</h3>${nw}${player}${body}</div>`;
 }
 async function playRec(slow){
   const r = RECS.find(x => x.id === callUi.rec); if (!r || callUi.playing) return;
@@ -408,14 +450,25 @@ function todayMail(){
 }
 function mailHTML(ids){
   const m = M(), list = MAIL.filter(x => !ids || ids.includes(x.id)), open = list.find(x => x.id === mUi.open);
-  const lst = `<div class="clist"><h4>Inbox</h4>${list.map(x => `<button class="citem ${mUi.open === x.id ? 'on' : ''}" data-wk="mopen" data-m="${x.id}">${av(x.from)}<div><b>${esc(P[x.from].n)}${m.ans[x.id] ? ' <small style="color:var(--ok)">↩︎</small>' : ''}</b><span style="${m.read[x.id] ? '' : 'font-weight:700;color:var(--ink)'}">${esc(x.subj)}</span><span>${esc(sub(x.body[1][0]))}</span></div>${m.read[x.id] ? '' : '<i></i>'}</button>`).join('')}</div>`;
-  if (!open) return `<div class="chat mail">${lst}<div class="conv"><div class="empty">Открой письмо слева. Тапай по словам — перевод, «перевод» под абзацем — весь абзац.</div></div></div>`;
-  const body = open.body.map((p, i) => `<p class="mp">${words(p[0])} <button class="trb" data-wk="mtr" data-i="${i}">${mUi.tr[i] ? 'скрыть' : 'перевод'}</button>${mUi.tr[i] ? `<span class="tr">${esc(p[1])}</span>` : ''}</p>`).join('');
-  const reply = m.ans[open.id] ? `<div class="mrep"><div class="sub">Ты ответил · Re: ${esc(open.subj)}</div><div>${esc(m.ans[open.id])}</div></div>`
-    : !mUi.reply ? `<div class="row"><button class="btn blue" data-wk="mreply">Reply</button><span class="sub">${esc(sub(open.task.q))}</span></div>`
-    : `<div class="mcomp"><div class="mh"><span>To:</span> ${esc(EMAIL(open.from))}</div><div class="mh"><span>Subject:</span> Re: ${esc(open.subj)}</div><div class="task" style="font-size:14px;color:var(--mute);margin:8px 0"><b style="color:var(--ink)">Задача.</b> ${esc(sub(open.task.q))} <span data-ru="${esc(sub(open.task.ru))}">смысл</span> Можно своими словами: подойдёт любой правильный вариант.</div>${mUi.fb ? fbBox(mUi.fb) : ''}<div class="cin long"><textarea id="cmp" placeholder="Hi ${esc(P[open.from].n)}!…"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="msend" aria-label="Отправить">${IC.send}</button></div><div class="partial" id="partial"></div><button class="wbt" data-wk="bank">${W().bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${W().bank ? `<div class="fhint">Тап — перевод, двойной тап — слово целиком и вставить.</div>${bankHTML()}` : ''}</div>`;
-  return `<div class="chat mail open">${lst}<div class="conv"><div class="chead"><button class="back" data-wk="mclose" aria-label="Назад">←</button>${av(open.from)}<div><b>${esc(open.subj)}</b><span>${esc(P[open.from].n)} &lt;${esc(EMAIL(open.from))}&gt; · ${esc(open.time)}</span></div></div>
-   <div class="msgs mbody">${body}<div class="nw" style="margin-left:0">Новые слова в письме: ${open.nw.concat(open.task.new || []).map(n => `<b>${esc(n[0])}</b> — ${esc(n[1])}`).join(' · ')}</div>${reply}</div></div></div>`;
+  const unread = list.filter(x => !m.read[x.id]).length;
+  const top = `<div class="gm-top"><span class="gm-ib">${svg(G.menu, 22)}</span><div class="gm-search">${svg(G.search, 18)}<span>Search mail</span></div>${av('me')}</div>`;
+  const nav = `<nav class="gm-nav"><span class="gm-compose">${svg(G.pencil, 20)}Compose</span><span class="on">${svg(G.inbox, 18)}Inbox${unread ? `<b>${unread}</b>` : ''}</span><span>${svg(G.star, 18)}Starred</span><span>${svg(G.clock, 18)}Snoozed</span><span>${svg(G.sent, 18)}Sent</span><span>${svg(G.file, 18)}Drafts</span></nav>`;
+  const row = x => `<button class="gm-row ${m.read[x.id] ? '' : 'unread'}" data-wk="mopen" data-m="${x.id}">${av(x.from)}<span class="gm-star">${svg(G.star, 18)}</span><span class="gm-fr">${esc(P[x.from].n)}${m.ans[x.id] ? ', me <small>2</small>' : ''}</span><span class="gm-sj"><b>${esc(x.subj)}</b><span class="gm-dash"> — </span><span class="gm-sn">${esc(sub(x.body[1][0]))}</span></span><time>${esc(ampm(x.time))}</time></button>`;
+  let main;
+  if (!open) main = `<div class="gm-tabs"><span>${svg(G.inbox, 18)}Primary</span></div>${list.map(row).join('')}<p class="learn-hint">Открой письмо. Тап по слову — перевод, «перевод» после абзаца — весь абзац.</p>`;
+  else {
+    const myMail = me().toLowerCase().replace(/[^a-z]/g, '') + '@team.io';
+    const head = (who, email, time, to) => `<div class="gm-from">${av(who)}<div class="gm-fw"><b>${esc(who === 'me' ? me() : P[who].n)}</b> <small>&lt;${esc(email)}&gt;</small><div class="gm-to">to ${esc(to)}${svg(G.chev, 12)}</div></div><time>${esc(time)}</time></div>`;
+    const body = open.body.map((p, i) => `<p class="gm-p">${words(p[0])} <button class="trb" data-wk="mtr" data-i="${i}">${mUi.tr[i] ? 'скрыть' : 'перевод'}</button>${mUi.tr[i] ? `<span class="tr">${esc(p[1])}</span>` : ''}</p>`).join('');
+    const task = `<b>Задача.</b> ${esc(sub(open.task.q))} <span data-ru="${esc(sub(open.task.ru))}">смысл</span>`;
+    const reply = m.ans[open.id] ? `<div class="gm-msg mine">${head('me', myMail, '', P[open.from].n)}<div class="gm-text"><p class="gm-p">${esc(m.ans[open.id])}</p></div></div>`
+      : !mUi.reply ? `<div class="learn">${task}</div><div class="gm-acts"><button class="gm-pill" data-wk="mreply">${svg(G.reply, 18)}Reply</button><span class="gm-pill off">${svg(G.fwd, 18)}Forward</span></div>`
+      : `<div class="learn">${task} Можно своими словами: подойдёт любой правильный вариант.</div>${mUi.fb ? fbBox(mUi.fb) : ''}<div class="gm-comp">${av('me')}<div class="gm-cbox"><div class="gm-ch">${svg(G.reply, 16)}${esc(P[open.from].n)} &lt;${esc(EMAIL(open.from))}&gt;</div><div class="cin long"><textarea id="cmp" placeholder="Hi ${esc(P[open.from].n)}!…"></textarea></div><div class="gm-cf"><button class="gm-send" data-wk="msend">Send</button>${A.micBtn('cmp')}<span class="sp"></span><span class="gm-ib">${svg(G.trash, 18)}</span></div></div></div><div class="partial" id="partial"></div><button class="wbt" data-wk="bank">${W().bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${W().bank ? `<div class="fhint">Тап — перевод, двойной тап — слово целиком и вставить.</div>${bankHTML()}` : ''}`;
+    main = `<div class="gm-read"><div class="gm-tool"><button class="gm-ib" data-wk="mclose" aria-label="Назад к письмам">${svg(G.back)}</button><span class="gm-ib">${svg(G.archive)}</span><span class="gm-ib">${svg(G.trash)}</span><span class="gm-ib">${svg(G.mail)}</span></div>
+     <h2 class="gm-subj">${esc(open.subj)} <span class="gm-chip">Inbox</span></h2><div class="gm-msg">${head(open.from, EMAIL(open.from), ampm(open.time), 'me')}<div class="gm-text">${body}</div></div>
+     <div class="nw gm-nw">Новые слова в письме: ${open.nw.concat(open.task.new || []).map(n => `<b>${esc(n[0])}</b> — ${esc(n[1])}`).join(' · ')}</div>${reply}</div>`;
+  }
+  return `<div class="gm ${open ? 'open' : ''}">${top}<div class="gm-body">${nav}<div class="gm-main">${main}</div></div></div>`;
 }
 function mailClick(act, b){
   const m = M();
@@ -436,7 +489,7 @@ function dailyHTML(){
   const ids = todayMail(), m = M(), left = ids.filter(id => !m.ans[id]).length;
   return `<h1>Практика</h1><p class="sub">Каждый день 10 минут: ответить на письма коллег и освежить слова. Новое здесь не появляется, только то, что уже было в уроках.</p>
    <h2 style="margin-top:22px">1. Почта</h2><p class="sub">${left ? `${left === 1 ? 'Одно письмо ждёт' : left + ' письма ждут'} ответа. Отвечай своими словами: подойдёт любой правильный вариант.` : 'На сегодня всё разобрано. Завтра придут новые.'}</p>
-   <div class="ws" style="grid-template-columns:minmax(0,1fr);margin-top:16px">${mailHTML(ids)}</div>
+   <div class="ws plain">${mailHTML(ids)}</div>
    <h2 style="margin-top:28px">2. Разминка</h2><div class="card" style="margin-top:8px"><p class="sub" style="margin-top:0">Слова и фразы, которые пора освежить, включая подхваченные в чатах. 2–3 минуты.</p><div class="row"><button class="btn" data-start="daily">Начать разминку</button></div></div>`;
 }
 
@@ -447,7 +500,7 @@ function workHTML(){
   const allDone = ORDER.every(isDone);
   const rib = `<div class="dayrib">${RIB.map(([t, n, ids]) => { const ok = ids.every(isDone), cur = !ok && ids.some(id => unlocked(id)); return `<div class="${ok ? 'ok' : cur ? 'cur' : ''}"><b>${t}</b>${n}</div>`; }).join('')}</div>`;
   const badge = app => ORDER.some(id => !isDone(id) && unlocked(id) && ((CH[id].app || 'chat') === app));
-  const rail = `<nav class="rail">${[['chat','Чаты'],['trk','Задачи'],['call','Созвоны']].map(([k, n]) => `<button class="${w.app === k ? 'on' : ''}" data-wk="app" data-a="${k}" aria-label="${n}">${IC[k]}${badge(k) ? '<span class="badge"></span>' : ''}</button><small>${n}</small>`).join('')}</nav>`;
+  const rail = `<nav class="rail">${[['chat','Чаты'],['trk','Задачи'],['call','Созвоны']].map(([k, n]) => `<button class="app-${k} ${w.app === k ? 'on' : ''}" data-wk="app" data-a="${k}" aria-label="${n}"><span class="ai">${IC[k]}</span>${badge(k) ? '<span class="badge"></span>' : ''}<small>${n}</small></button>`).join('')}</nav>`;
   const main = w.app === 'trk' ? trkHTML() : w.app === 'call' ? callHTML() : chatHTML();
   const end = allDone ? `<div class="card" style="margin-top:16px"><h2>День закрыт</h2><p>Ты сам написал и сказал на английском:</p><ul class="can">${Object.values(w.log).flat().filter(m => m.who === 'me').map(m => `<li><div>${esc(m.t)}</div>${A.sayBtn(m.t)}</li>`).join('')}</ul><p class="sub">Подхваченные фразы (${w.picked.map(esc).join(', ')}) уже в повторении. Слова, которые ты подсмотрел в банке, придут в дейли.</p><div class="row"><button class="btn ghost" data-wk="restart">Пройти день заново</button></div></div>` : '';
   return `<h1>Рабочий день</h1><p class="sub">Финал недели. Тапай по любому слову — перевод. Ошибки разбираются сразу, никаких баллов.</p>${rib}<div class="ws">${rail}<div>${main}</div></div>${end}`;
