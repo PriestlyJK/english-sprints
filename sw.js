@@ -2,7 +2,7 @@
    - The app shell (html, js, css) goes into the cache at install.
    - Pictures and voice recordings: from the cache, else from the network and then cached.
    - After install all pictures and recordings are fetched in the background, so the app works offline. */
-const SHELL_CACHE = 'shell-6cb7868782'
+const SHELL_CACHE = 'shell-ff7e4b4bd7'
 const ART_CACHE = 'art-267015947e'
 const FONT_CACHE = 'fonts-1'
 const SHELL = ["./", "index.html", "manifest.webmanifest", "work.js", "work.css", "kb.js", "brand/icon-192.png", "brand/apple-touch-icon.png", "audio/index.js", "cloud.js"]
@@ -43,7 +43,9 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return
   // page and code: network first, so updates arrive; cache when offline
   if (req.mode === 'navigate' || /\.(js|css|webmanifest)$/.test(url.pathname)) {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(SHELL_CACHE).then(c => c.put(req, copy)); return r })
+    // no-cache: ask the server every time, so a stale copy in the browser's own cache never shows an old version
+    const fresh = req.mode === 'navigate' ? fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}) : fetch(req, {cache: 'no-cache'})
+    e.respondWith(fresh.then(r => { const copy = r.clone(); caches.open(SHELL_CACHE).then(c => c.put(req, copy)); return r })
       .catch(() => caches.match(req, {ignoreSearch: true}).then(r => r || caches.match('./'))))
     return
   }

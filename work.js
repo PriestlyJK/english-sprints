@@ -151,9 +151,9 @@ const RECS = [
   qs:[['Кто опоздал?',['Max','Ivan','Клиент']],['Кто ещё опаздывает?',['Босс','Клиент','Anna']],['Где клиент?',['На встрече','На созвоне','В офисе']],['Срочный ли проект?',['Всё срочное, говорит Ivan','Нет','Непонятно']],['Последняя фраза — серьёзно или шутка?',['Скорее шутка','Серьёзно']]]},
 ];
 const TIX0 = [
- {k:'PRJ-100', t:'Client call at ten', a:'ivan', p:'Medium', s:'Done'},
- {k:'PRJ-101', t:'New design for the client', a:'anna', p:'Urgent', s:'In progress'},
- {k:'PRJ-102', t:'Login page is slow', a:'max', p:'Medium', s:'To do'},
+ {k:'PRJ-100', t:'Client call at ten', a:'ivan', p:'Medium', s:'Done', d:'The call is at ten. The client is Mark. The call is done.', ru:'Созвон в десять. Клиент — Марк. Созвон прошёл.'},
+ {k:'PRJ-101', t:'New design for the client', a:'anna', p:'Urgent', s:'In progress', d:'The client is not happy with the old design. The new design is almost ready. It is urgent.', ru:'Клиент недоволен старым дизайном. Новый дизайн почти готов. Это срочно.'},
+ {k:'PRJ-102', t:'Login page is slow', a:'max', p:'Medium', s:'To do', d:'The login page is slow. The client is not happy. It is not urgent, but it is important.', ru:'Страница входа медленная. Клиент недоволен. Это не срочно, но важно.'},
 ];
 const BRIEF = [
  {ru:'После созвона: дизайн не готов. Делает Anna. Дедлайн — пятница. Срочно.', kw:/design/i, kwHint:'В заголовке должно быть слово про дизайн.', a:'anna', p:'Urgent', lines:[
@@ -337,12 +337,12 @@ function chatHTML(){
 }
 
 /* ---------- tracker ---------- */
-let tk = {open:false, res:null};
+let tk = {open:false, res:null, view:'', tr:false};
 function trkHTML(){
   const w = W(), on = unlocked('tix'), done = isDone('tix'), n = w.tix.length, b = BRIEF[n];
   const all = TIX0.concat(w.tix);
   const PRI = {Urgent:['up2', '#e2483d'], Medium:['eq', '#e97f33'], Low:['down', '#2684ff']};
-  const card = t => `<div class="jr-card ${t.mine ? 'new' : ''}"><div class="jr-sum">${words(t.t)}</div><div class="jr-foot"><span class="jr-type">${svg(G.check, 16)}</span><span class="jr-key">${t.k}</span><span class="sp"></span><span class="jr-pri" title="${t.p}" style="color:${PRI[t.p][1]}">${svg(G[PRI[t.p][0]], 16)}</span>${av(t.a, 1)}</div></div>`;
+  const card = t => `<div class="jr-card ${t.mine ? 'new' : ''} ${tk.view === t.k ? 'on' : ''}" data-wk="topen" data-k="${t.k}" role="button" tabindex="0"><div class="jr-sum">${esc(t.t)}</div><div class="jr-foot"><span class="jr-type">${svg(G.check, 16)}</span><span class="jr-key">${t.k}</span><span class="sp"></span><span class="jr-pri" title="${t.p}" style="color:${PRI[t.p][1]}">${svg(G[PRI[t.p][0]], 16)}</span>${av(t.a, 1)}</div></div>`;
   const board = `<div class="jr-board">${['To do','In progress','Done'].map(s => { const l = all.filter(t => t.s === s); return `<div class="jr-col"><h5>${s.toUpperCase()}<span>${l.length}</span></h5>${l.map(card).join('')}</div>`; }).join('')}</div>`;
   const create = on && !done && !tk.open ? `<button class="jr-create" data-wk="tnew">${svg(G.plus, 16)}Create</button>` : '';
   let top = '';
@@ -360,6 +360,13 @@ function trkHTML(){
      <div class="jr-mf"><button class="jr-cancel" data-wk="tcancel">Cancel</button><button class="jr-create" data-wk="tsave">Create</button></div></div>
      <div class="side"><h5>Банк слов</h5><p>Тап — перевод. Двойной тап — слово целиком, вставится в поле, где курсор. Подсмотренные слова чаще придут в повторение.</p>${bankHTML()}</div></div>`;
   }
+  const v = !tk.open && all.find(t => t.k === tk.view);
+  if (v) {
+    const ST = {'To do':'todo', 'In progress':'prog', 'Done':'done'};
+    top = `<div class="jr-issue"><div class="jr-ih"><span class="jr-ik">${svg(G.check, 16)}${v.k}</span><button class="jr-x" data-wk="tclose" aria-label="Закрыть тикет">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 20)}</button></div>
+     <h4>${words(v.t)}</h4><div class="jr-ig"><div><h6>Description</h6><p>${v.d ? words(v.d) : '<span class="jr-none">No description</span>'}</p>${v.ru ? `<button class="trb" data-wk="ttr">${tk.tr ? 'скрыть перевод' : 'перевод'}</button>${tk.tr ? `<p class="tr">${esc(v.ru)}</p>` : ''}` : ''}<p class="learn-hint">Тап по слову — перевод.</p></div>
+     <aside><span class="jr-st ${ST[v.s]}">${v.s.toUpperCase()}</span><dl><dt>Assignee</dt><dd>${av(v.a, 1)}${esc(P[v.a].n)}</dd><dt>Priority</dt><dd><span style="color:${PRI[v.p][1]};display:flex">${svg(G[PRI[v.p][0]], 16)}</span>${v.p}</dd><dt>Reporter</dt><dd>${v.mine ? av('me', 1) + esc(me()) : av('ivan', 1) + 'Ivan'}</dd></dl></aside></div></div>` + top;
+  }
   return `<div class="trk jr"><div class="jr-crumb">Projects / Atlas</div><div class="jr-row"><h3>PRJ board</h3>${create}</div><div class="jr-bar"><div class="jr-search">${svg(G.search, 15)}Search board</div><span class="jr-avs">${['ivan','anna','max','kate'].map(p => av(p, 1)).join('')}</span></div>${top}${board}</div>`;
 }
 function saveTicket(){
@@ -374,8 +381,8 @@ function saveTicket(){
     document.querySelectorAll('[data-line]').forEach((x, i) => { x.value = r.l[i].ok ? r.l[i].v : keep.lines[i]; });
     return;
   }
-  w.tix.push({k:'PRJ-' + (103 + w.tix.length), t, a, p, s:'To do', mine:true, d:lines.join(' ')});
-  tk = {open:false, res:null};
+  w.tix.push({k:'PRJ-' + (103 + w.tix.length), t, a, p, s:'To do', mine:true, d:lines.join(' '), ru:b.lines.map(l => l.ru).join(' ')});
+  tk = {open:false, res:null, view:'', tr:false};
   if (w.tix.length >= 2) finish('tix'); else toast('Тикет создан. Остался ещё один.');
   A.save(); refresh();
 }
@@ -629,8 +636,11 @@ document.addEventListener('click', e => {
     return;
   }
   /* tracker */
-  if (act === 'tnew') { tk = {open:true, res:null}; refresh(); return; }
-  if (act === 'tcancel') { tk = {open:false, res:null}; refresh(); return; }
+  if (act === 'tnew') { tk = {open:true, res:null, view:'', tr:false}; refresh(); return; }
+  if (act === 'topen') { if (e.target.closest('.w')) return; tk.view = tk.view === b.dataset.k ? '' : b.dataset.k; tk.tr = false; refresh(); const x = $('.jr-issue'); if (x) x.scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
+  if (act === 'tclose') { tk.view = ''; refresh(); return; }
+  if (act === 'ttr') { tk.tr = !tk.tr; refresh(); return; }
+  if (act === 'tcancel') { tk = {open:false, res:null, view:'', tr:false}; refresh(); return; }
   if (act === 'tsave') { saveTicket(); return; }
   /* call */
   if (act === 'cjoin') { w.call = {ph:'live', i:0, qi:0}; callUi.line = null; ui = {fb:null, chips:null, wrong:{}}; A.save(); runCall(); return; }
