@@ -2,7 +2,7 @@
    - The app shell (html, js, css) goes into the cache at install.
    - Pictures and voice recordings: from the cache, else from the network and then cached.
    - After install all pictures and recordings are fetched in the background, so the app works offline. */
-const SHELL_CACHE = 'shell-ff7e4b4bd7'
+const SHELL_CACHE = 'shell-99288083e4'
 const ART_CACHE = 'art-267015947e'
 const FONT_CACHE = 'fonts-1'
 const SHELL = ["./", "index.html", "manifest.webmanifest", "work.js", "work.css", "kb.js", "brand/icon-192.png", "brand/apple-touch-icon.png", "audio/index.js", "cloud.js"]

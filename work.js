@@ -297,8 +297,8 @@ function composer(id){
   if (!it || !it.me) return '';
   const nm = P[CH[id].chat].n;
   const task = `<div class="learn"><b>Твой ход.</b> ${esc(sub(it.q))}${it.ru && it.me !== 'build' ? ` <span data-ru="${esc(sub(it.ru))}">смысл</span>` : ''}</div>`;
-  const tools = `<div class="sl-tools">${['bold','italic','link','list'].map(k => svg(G[k], 16)).join('')}</div>`;
-  const foot = (extra, send) => `<div class="sl-foot"><span class="sl-deco">${svg(G.plus, 18)}${svg(G.at, 18)}</span><span class="sp"></span>${extra}${send}</div>`;
+  const tools = '';
+  const foot = (extra, send) => `<div class="sl-foot"><span class="sp"></span>${extra}${send}</div>`;
   if (it.me === 'choose') return `<div class="comp">${task}<div class="qr">${it.opts.map((o, i) => `<button data-wk="opt" data-i="${i}" class="${ui.wrong[i] ? 'wrong' : ''}">${esc(o)}</button>`).join('')}</div>${ui.fb ? `<div class="cfb" style="margin-top:10px">${esc(ui.fb)}</div>` : ''}</div>`;
   if (it.me === 'build') {
     if (!ui.chips) ui.chips = {pool: A.shuffle(it.chips.map((c, i) => i)), line: []};
@@ -325,9 +325,8 @@ function chatHTML(){
   const items = CHATS.filter(c => (w.log[c] && w.log[c].length) || ORDER.some(id => CH[id].chat === c && unlocked(id)));
   const dm = c => { const lg = w.log[c] || [], last = lg[lg.length-1], pend = segOf(c);
     return `<button class="sl-it dm ${open === c ? 'on' : ''} ${pend && open !== c ? 'unread' : ''}" data-wk="open" data-c="${c}">${av(c)}<span class="sl-nm"><b>${esc(P[c].n)}${c === 'client' ? '<em>external</em>' : ''}</b><small>${last ? esc((last.who === 'me' ? 'You: ' : '') + (last.kind === 'voice' ? 'Audio clip' : sub(last.t))) : esc(P[c].r)}</small></span>${pend && open !== c ? '<i class="cnt">1</i>' : ''}</button>`; };
-  const side = `<aside class="sl-side"><div class="sl-ws"><b>Atlas</b>${svg(G.chev, 16)}</div><div class="sl-search">${svg(G.search, 15)}Search Atlas</div>
-   <div class="sl-sec">${svg(G.chev, 12)}Channels</div><span class="sl-it ch">${svg(G.hash, 15)}general</span><span class="sl-it ch">${svg(G.hash, 15)}atlas-team</span>
-   <div class="sl-sec">${svg(G.chev, 12)}Direct messages</div>${items.map(dm).join('')}
+  const side = `<aside class="sl-side"><div class="sl-ws"><b>Atlas</b></div>
+   <div class="sl-sec">Direct messages</div>${items.map(dm).join('')}
    ${ORDER.some(id => CH[id].chat && !unlocked(id)) ? '<p class="sl-later">Остальные напишут позже, по ходу дня.</p>' : ''}</aside>`;
   if (!open) return `<div class="sl">${side}<section class="sl-main"><div class="empty">Выбери чат слева. Непрочитанные выделены жирным.</div></section></div>`;
   const id = startedSeg(open) || segOf(open), lg = w.log[open] || [];
@@ -367,7 +366,7 @@ function trkHTML(){
      <h4>${words(v.t)}</h4><div class="jr-ig"><div><h6>Description</h6><p>${v.d ? words(v.d) : '<span class="jr-none">No description</span>'}</p>${v.ru ? `<button class="trb" data-wk="ttr">${tk.tr ? 'скрыть перевод' : 'перевод'}</button>${tk.tr ? `<p class="tr">${esc(v.ru)}</p>` : ''}` : ''}<p class="learn-hint">Тап по слову — перевод.</p></div>
      <aside><span class="jr-st ${ST[v.s]}">${v.s.toUpperCase()}</span><dl><dt>Assignee</dt><dd>${av(v.a, 1)}${esc(P[v.a].n)}</dd><dt>Priority</dt><dd><span style="color:${PRI[v.p][1]};display:flex">${svg(G[PRI[v.p][0]], 16)}</span>${v.p}</dd><dt>Reporter</dt><dd>${v.mine ? av('me', 1) + esc(me()) : av('ivan', 1) + 'Ivan'}</dd></dl></aside></div></div>` + top;
   }
-  return `<div class="trk jr"><div class="jr-crumb">Projects / Atlas</div><div class="jr-row"><h3>PRJ board</h3>${create}</div><div class="jr-bar"><div class="jr-search">${svg(G.search, 15)}Search board</div><span class="jr-avs">${['ivan','anna','max','kate'].map(p => av(p, 1)).join('')}</span></div>${top}${board}</div>`;
+  return `<div class="trk jr"><div class="jr-crumb">Projects / Atlas</div><div class="jr-row"><h3>PRJ board</h3>${create}</div><div class="jr-bar"><span class="jr-avs">${['ivan','anna','max','kate'].map(p => av(p, 1)).join('')}</span></div>${top}${board}</div>`;
 }
 function saveTicket(){
   const w = W(), b = BRIEF[w.tix.length], vals = {};
@@ -398,7 +397,6 @@ function callHTML(){
     const cap = callUi.cc && l ? `<div class="mt-cc">${av(l.s, 1)}<div><b>${esc(P[l.s].n)}</b><div class="mt-cct">${words(l.t)}</div>${callUi.showTr ? `<div class="trc">${esc(l.ru)}</div>` : ''}</div></div>` : '';
     return `<div class="call"><div class="mt"><div class="mt-stage"><div class="mt-tiles">${['ivan','anna','max','me'].map(p => mtTile(p, callUi.talk === p)).join('')}</div><div class="mt-ccslot">${cap}</div></div>
      <div class="mt-bar"><div class="mt-info">10:00 | Standup</div><div class="mt-ctl">
-      <span class="mt-btn ${callUi.talk === 'me' ? '' : 'red'}">${svg(callUi.talk === 'me' ? G.mic : G.micoff)}</span><span class="mt-btn red">${svg(G.camoff)}</span>
       <button class="mt-btn ${callUi.cc ? 'on' : ''}" data-wk="cc" aria-label="Субтитры" title="Субтитры"><b>CC</b></button>
       <button class="mt-btn ${callUi.showTr ? 'on' : ''}" data-wk="cctr" aria-label="Перевод субтитров" title="Перевод субтитров"><b>RU</b></button>
       <button class="mt-btn" data-wk="crep" aria-label="Повторить фразу" title="Повторить фразу">${svg(G.replay)}</button>
@@ -408,7 +406,7 @@ function callHTML(){
      ${ln.me ? `<div class="myturn"><div class="learn"><b>Твоя очередь говорить.</b> ${esc(sub(ln.q))} <span data-ru="${esc(sub(ln.ru))}">смысл</span></div>${ui.fb ? fbBox(ui.fb) : ''}<div class="cin"><textarea id="cmp" placeholder="${A.DIC() ? 'Нажми микрофон и скажи' : 'Скажи вслух и напечатай'}"></textarea>${A.micBtn('cmp')}<button class="send" data-wk="csay" aria-label="Ответить">${IC.send}</button></div><div class="partial" id="partial"></div></div>` : ''}</div>`;
   }
   if (c.ph === 'quiz' && on) { const q = CALLQ[c.qi]; return `<div class="call"><div class="mt-left"><h3>You left the meeting</h3><p class="sub">Созвон закончился. Три вопроса: что ты услышал.</p></div><div class="quiz"><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o, i) => `<button class="opt ${ui.wrong[i] ? 'wrong' : ''}" data-wk="cq" data-i="${i}">${esc(o)}</button>`).join('')}</div></div></div>`; }
-  const ready = on ? `<div class="mt-lobby"><div class="mt-pre"><div class="mt-tile">${av('me')}<span class="mt-nm">${esc(me())}</span></div><div class="mt-prectl"><span class="mt-btn">${svg(G.mic)}</span><span class="mt-btn red">${svg(G.camoff)}</span></div></div>
+  const ready = on ? `<div class="mt-lobby"><div class="mt-pre"><div class="mt-tile">${av('me')}<span class="mt-nm">${esc(me())}</span></div></div>
      <div class="mt-ready"><h3>Ready to join?</h3><div class="mt-who">${['ivan','anna','max'].map(p => av(p, 1)).join('')}<span>Ivan, Anna and Max are in this call</span></div><button class="mt-join" data-wk="cjoin">Join now</button><p class="learn-hint">Стендап в 10:00. Тебе будут задавать вопросы, отвечаешь голосом.</p></div></div>`
     : `<div class="learn" style="margin-bottom:20px">${isDone('call1') ? 'Стендап пройден.' : 'Стендап в 10:00. Сначала ответь в чатах.'}</div>`;
   return `<div class="call lobby"><h3 class="mt-h">Standup · 10:00</h3>${ready}<h3 class="mt-h">Recordings</h3><p class="sub">Записи коротких разговоров коллег. Слушаешь и отвечаешь на 5 вопросов. Текст открывается после ответов.</p>
@@ -458,20 +456,20 @@ function todayMail(){
 function mailHTML(ids){
   const m = M(), list = MAIL.filter(x => !ids || ids.includes(x.id)), open = list.find(x => x.id === mUi.open);
   const unread = list.filter(x => !m.read[x.id]).length;
-  const top = `<div class="gm-top"><span class="gm-ib">${svg(G.menu, 22)}</span><div class="gm-search">${svg(G.search, 18)}<span>Search mail</span></div>${av('me')}</div>`;
-  const nav = `<nav class="gm-nav"><span class="gm-compose">${svg(G.pencil, 20)}Compose</span><span class="on">${svg(G.inbox, 18)}Inbox${unread ? `<b>${unread}</b>` : ''}</span><span>${svg(G.star, 18)}Starred</span><span>${svg(G.clock, 18)}Snoozed</span><span>${svg(G.sent, 18)}Sent</span><span>${svg(G.file, 18)}Drafts</span></nav>`;
-  const row = x => `<button class="gm-row ${m.read[x.id] ? '' : 'unread'}" data-wk="mopen" data-m="${x.id}">${av(x.from)}<span class="gm-star">${svg(G.star, 18)}</span><span class="gm-fr">${esc(P[x.from].n)}${m.ans[x.id] ? ', me <small>2</small>' : ''}</span><span class="gm-sj"><b>${esc(x.subj)}</b><span class="gm-dash"> — </span><span class="gm-sn">${esc(sub(x.body[1][0]))}</span></span><time>${esc(ampm(x.time))}</time></button>`;
+  const top = `<div class="gm-top">${svg(G.inbox, 22)}<b>Inbox</b>${unread ? `<span class="gm-cnt">${unread}</span>` : ''}<span class="sp"></span>${av('me')}</div>`;
+  const nav = '';
+  const row = x => `<button class="gm-row ${m.read[x.id] ? '' : 'unread'}" data-wk="mopen" data-m="${x.id}">${av(x.from)}<span class="gm-fr">${esc(P[x.from].n)}${m.ans[x.id] ? ', me <small>2</small>' : ''}</span><span class="gm-sj"><b>${esc(x.subj)}</b><span class="gm-dash"> — </span><span class="gm-sn">${esc(sub(x.body[1][0]))}</span></span><time>${esc(ampm(x.time))}</time></button>`;
   let main;
   if (!open) main = `<div class="gm-tabs"><span>${svg(G.inbox, 18)}Primary</span></div>${list.map(row).join('')}<p class="learn-hint">Открой письмо. Тап по слову — перевод, «перевод» после абзаца — весь абзац.</p>`;
   else {
     const myMail = me().toLowerCase().replace(/[^a-z]/g, '') + '@team.io';
-    const head = (who, email, time, to) => `<div class="gm-from">${av(who)}<div class="gm-fw"><b>${esc(who === 'me' ? me() : P[who].n)}</b> <small>&lt;${esc(email)}&gt;</small><div class="gm-to">to ${esc(to)}${svg(G.chev, 12)}</div></div><time>${esc(time)}</time></div>`;
+    const head = (who, email, time, to) => `<div class="gm-from">${av(who)}<div class="gm-fw"><b>${esc(who === 'me' ? me() : P[who].n)}</b> <small>&lt;${esc(email)}&gt;</small><div class="gm-to">to ${esc(to)}</div></div><time>${esc(time)}</time></div>`;
     const body = open.body.map((p, i) => `<p class="gm-p">${words(p[0])} <button class="trb" data-wk="mtr" data-i="${i}">${mUi.tr[i] ? 'скрыть' : 'перевод'}</button>${mUi.tr[i] ? `<span class="tr">${esc(p[1])}</span>` : ''}</p>`).join('');
     const task = `<b>Задача.</b> ${esc(sub(open.task.q))} <span data-ru="${esc(sub(open.task.ru))}">смысл</span>`;
     const reply = m.ans[open.id] ? `<div class="gm-msg mine">${head('me', myMail, '', P[open.from].n)}<div class="gm-text"><p class="gm-p">${esc(m.ans[open.id])}</p></div></div>`
-      : !mUi.reply ? `<div class="learn">${task}</div><div class="gm-acts"><button class="gm-pill" data-wk="mreply">${svg(G.reply, 18)}Reply</button><span class="gm-pill off">${svg(G.fwd, 18)}Forward</span></div>`
-      : `<div class="learn">${task} Можно своими словами: подойдёт любой правильный вариант.</div>${mUi.fb ? fbBox(mUi.fb) : ''}<div class="gm-comp">${av('me')}<div class="gm-cbox"><div class="gm-ch">${svg(G.reply, 16)}${esc(P[open.from].n)} &lt;${esc(EMAIL(open.from))}&gt;</div><div class="cin long"><textarea id="cmp" placeholder="Hi ${esc(P[open.from].n)}!…"></textarea></div><div class="gm-cf"><button class="gm-send" data-wk="msend">Send</button>${A.micBtn('cmp')}<span class="sp"></span><span class="gm-ib">${svg(G.trash, 18)}</span></div></div></div><div class="partial" id="partial"></div><button class="wbt" data-wk="bank">${W().bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${W().bank ? `<div class="fhint">Тап — перевод, двойной тап — слово целиком и вставить.</div>${bankHTML()}` : ''}`;
-    main = `<div class="gm-read"><div class="gm-tool"><button class="gm-ib" data-wk="mclose" aria-label="Назад к письмам">${svg(G.back)}</button><span class="gm-ib">${svg(G.archive)}</span><span class="gm-ib">${svg(G.trash)}</span><span class="gm-ib">${svg(G.mail)}</span></div>
+      : !mUi.reply ? `<div class="learn">${task}</div><div class="gm-acts"><button class="gm-pill" data-wk="mreply">${svg(G.reply, 18)}Reply</button></div>`
+      : `<div class="learn">${task} Можно своими словами: подойдёт любой правильный вариант.</div>${mUi.fb ? fbBox(mUi.fb) : ''}<div class="gm-comp">${av('me')}<div class="gm-cbox"><div class="gm-ch">${svg(G.reply, 16)}${esc(P[open.from].n)} &lt;${esc(EMAIL(open.from))}&gt;</div><div class="cin long"><textarea id="cmp" placeholder="Hi ${esc(P[open.from].n)}!…"></textarea></div><div class="gm-cf"><button class="gm-send" data-wk="msend">Send</button>${A.micBtn('cmp')}</div></div></div><div class="partial" id="partial"></div><button class="wbt" data-wk="bank">${W().bank ? 'Скрыть банк слов' : 'Банк слов'}</button>${W().bank ? `<div class="fhint">Тап — перевод, двойной тап — слово целиком и вставить.</div>${bankHTML()}` : ''}`;
+    main = `<div class="gm-read"><div class="gm-tool"><button class="gm-ib" data-wk="mclose" aria-label="Назад к письмам">${svg(G.back)}</button></div>
      <h2 class="gm-subj">${esc(open.subj)} <span class="gm-chip">Inbox</span></h2><div class="gm-msg">${head(open.from, EMAIL(open.from), ampm(open.time), 'me')}<div class="gm-text">${body}</div></div>
      <div class="nw gm-nw">Новые слова в письме: ${open.nw.concat(open.task.new || []).map(n => `<b>${esc(n[0])}</b> — ${esc(n[1])}`).join(' · ')}</div>${reply}</div>`;
   }
