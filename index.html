@@ -25,7 +25,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_828x1792.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="brand/splash/splash_750x1334.png">
 <script src="audio/index.js?v=8e202f83"></script>
-<script src="cloud.js?v=6da59123"></script>
+<script src="cloud.js?v=226bd72e"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1022,7 +1022,7 @@ function bindCoach(){
     st.asks[i].a = val; const q = st.asks[i].q.replace(/^Как сказать\s*/i,'').replace(/[«»?]/g,'').trim();
     st.custom.push({id:'c'+Date.now(), t:'tr', ru:q, a:[val]}); save(); render();
   });
-  $('#reset').onclick = () => { if (window.MOBILE_APP && !confirm(window.CLOUD && CLOUD.on ? 'Стереть весь прогресс? Он сотрётся и в облаке.' : 'Стереть весь прогресс на этом телефоне?')) return; st = seed(); st.role = 'coach'; run = null; save(); render(); };
+  $('#reset').onclick = () => { if (window.MOBILE_APP && !confirm(window.CLOUD && CLOUD.on ? 'Стереть весь прогресс? Он сотрётся и в облаке.' : 'Стереть весь прогресс на этом телефоне?')) return; st = seed(); st.role = window.MOBILE_APP ? 'he' : 'coach'; run = null; save(); render(); };
 }
 
 /* ---------- word popup ---------- */
@@ -1071,6 +1071,8 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key==='Escape') hidePop(); if (e.key==='Enter' && run && run.ans && !e.target.closest('input,textarea,button')) next(); });
 
 window.APP = {get st(){ return st; }, store(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }, replace(d){ st = d; run = null; APP.store(); render(); }, playRec, save, render, esc, check, toks, shuffle, DICT, addMin, sayBtn, micBtn, speak, TTS:() => TTS, DIC:() => DIC, SAMPLE:() => SAMPLE};
+// on the phone app there is no coach mode: the coach panel lives only in the coach's own copy
+if (window.MOBILE_APP) { st.role = 'he'; $('#roles').remove(); }
 render();
 if (window.CLOUD) CLOUD.start();
 

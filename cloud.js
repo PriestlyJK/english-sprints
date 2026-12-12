@@ -10,16 +10,19 @@
      the newer of the two wins. A change is uploaded 2 s after it happens, and at once when the app is hidden.
    The URL and key below are public (any client app sees them); the rules in the database protect the data. */
 (() => {
-  const URL_ = 'https://ilivzufmwmbcefwrjlpj.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsaXZ6dWZtd21iY2Vmd3JqbHBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2OTA4MzAsImV4cCI6MjExMDI2NjgzMH0.YT01WVzKsOKxwhsNPjbhi074lOsVbNWHocR3kEagSgI', SK = 'en.cloud', LATER = 'en.cloud.later';
+  const URL_ = 'https://ilivzufmwmbcefwrjlpj.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsaXZ6dWZtd21iY2Vmd3JqbHBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2OTA4MzAsImV4cCI6MjExMDI2NjgzMH0.YT01WVzKsOKxwhsNPjbhi074lOsVbNWHocR3kEagSgI', SK = 'en.cloud';
   const LOCAL = ['role', 'tab', 'coachRef', 'refNote', 'ui', 'showTr', 'at'];
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
-  let ses = get(SK);                 // {access, refresh, exp, email, id}
+  // the session: in localStorage with «Запомнить меня», otherwise in sessionStorage, which is gone once the app is closed
+  let ses = get(SK) || (() => { try { return JSON.parse(sessionStorage.getItem(SK)); } catch (e) { return null; } })();   // {access, refresh, exp, email, id, rem}
+  function saveSes() {
+    try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); if (ses) (ses.rem ? localStorage : sessionStorage).setItem(SK, JSON.stringify(ses)); } catch (e) {}
+  }
   let snap = null, dirty = false, timer = 0, busy = false;
   let state = 'idle', syncedAt = 0;  // idle | ok | offline | error
-  let form = null;                   // null | {mode: 'in' | 'up', msg, err}
 
   // ---------- network ----------
   async function auth(path, body) {
@@ -28,15 +31,15 @@
     if (!r.ok) throw Object.assign(new Error(j.msg || j.error_description || 'auth'), {code: j.error_code || j.error || r.status});
     return j;
   }
-  function keep(j) {
-    ses = {access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000, email: j.user.email, id: j.user.id};
-    put(SK, ses);
+  function keep(j, rem) {
+    ses = {access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000, email: j.user.email, id: j.user.id, rem: rem === undefined ? !ses || ses.rem !== false : rem};
+    saveSes();
   }
   async function token() {
     if (!ses) return null;
     if (Date.now() < ses.exp) return ses.access;
     try { keep(await auth('token?grant_type=refresh_token', {refresh_token: ses.refresh})); return ses.access; }
-    catch (e) { if (!(e instanceof TypeError)) { ses = null; put(SK, null); redraw(); } throw e; }   // TypeError: no network, keep the account
+    catch (e) { if (!(e instanceof TypeError)) { ses = null; saveSes(); redraw(); } throw e; }   // TypeError: no network, keep the account
   }
   async function rest(method, q, body, keepalive) {
     const t = await token();
@@ -85,52 +88,65 @@
   function fail(e) { state = e instanceof TypeError || !navigator.onLine ? 'offline' : ses ? 'error' : 'idle'; redraw(); }
 
   // ---------- account ----------
-  const ERR = [[/invalid_credentials|invalid login/i, 'Неверная почта или пароль'], [/user_already_exists|already registered/i, 'Такой аккаунт уже есть, нажми «Войти»'],
-    [/email_not_confirmed/i, 'Сначала подтверди почту по ссылке из письма'], [/weak_password|at least 6/i, 'Пароль слишком короткий: нужно от 6 символов'],
+  const ERR = [[/invalid_credentials|invalid login/i, 'Неверная почта или пароль'],
+    [/email_not_confirmed/i, 'Почта ещё не подтверждена: открой ссылку из письма, которое пришло при регистрации в «Мы»'],
     [/validation_failed|email.*invalid|invalid.*email/i, 'Проверь адрес почты'], [/rate|too many/i, 'Слишком много попыток, подожди минуту']];
   const errText = e => e instanceof TypeError ? 'Нет интернета' : (ERR.find(([r]) => r.test(e.code + ' ' + e.message)) || [0, 'Не получилось: ' + e.message])[1];
 
-  async function submit(mode) {
-    const email = (document.getElementById('cl-email') || {}).value || '', pw = (document.getElementById('cl-pw') || {}).value || '';
-    if (!email.trim() || (mode !== 'reset' && !pw)) { form.err = mode === 'reset' ? 'Впиши почту' : 'Впиши почту и пароль'; form.msg = ''; return redraw(); }
-    form.email = email.trim(); form.err = ''; form.msg = ''; form.wait = 1; redraw();
-    try {
-      if (mode === 'reset') {
-        await auth('recover', {email: email.trim()});
-        form.msg = 'Письмо отправлено. Ссылка из него откроет приложение «Мы»: там задай новый пароль, потом войди здесь.';
-      } else {
-        const j = await auth(mode === 'up' ? 'signup' : 'token?grant_type=password', {email: email.trim(), password: pw});
-        if (j.access_token) { keep(j); form = null; await pull(); }
-        else form.msg = 'Мы отправили письмо на ' + email.trim() + '. Открой ссылку из него, потом вернись сюда и нажми «Войти».';
-      }
-    } catch (e) { form.err = errText(e); }
-    if (form) form.wait = 0;
-    redraw();
+  // the login screen: shown over the app when it opens and nobody is signed in
+  let gate = null;
+  function openGate() {
+    if (gate) return;
+    gate = document.createElement('div');
+    gate.className = 'clgate';
+    gate.innerHTML = `<form class="clbox" id="cl-form" role="dialog" aria-modal="true" aria-labelledby="cl-h" novalidate>
+      <h1 id="cl-h">Вход</h1>
+      <p class="sub">Аккаунт тот же, что в приложении «Мы»: та же почта и тот же пароль.</p>
+      <div class="clform"><input id="cl-email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" placeholder="Почта">
+      <input id="cl-pw" name="password" type="password" autocomplete="current-password" placeholder="Пароль"></div>
+      <label class="clrem"><input id="cl-rem" type="checkbox" checked><span>Запомнить меня<small>Вход сохранится на этом устройстве, пароль больше вводить не придётся.</small></span></label>
+      <p class="clerr" hidden></p><p class="clmsg" hidden></p>
+      <button class="btn" type="submit">Войти</button>
+      <p class="clalt"><button type="button" data-cl="reset">Забыл пароль</button><button type="button" data-cl="skip">Пока без входа</button></p></form>`;
+    document.body.appendChild(gate);
+    document.documentElement.classList.add('clopen');
+    gate.querySelector('form').addEventListener('submit', e => { e.preventDefault(); submit('in'); });
+  }
+  function closeGate() { if (!gate) return; gate.remove(); gate = null; document.documentElement.classList.remove('clopen'); }
+  function say(err, msg, wait) {
+    if (!gate) return;
+    const e = gate.querySelector('.clerr'), m = gate.querySelector('.clmsg'), b = gate.querySelector('[type=submit]');
+    e.textContent = err || ''; e.hidden = !err; m.textContent = msg || ''; m.hidden = !msg;
+    b.disabled = !!wait; b.textContent = wait ? 'Секунду…' : 'Войти';
   }
 
-  // ---------- screen ----------
+  async function submit(mode) {
+    const email = gate.querySelector('#cl-email').value.trim(), pw = gate.querySelector('#cl-pw').value, rem = gate.querySelector('#cl-rem').checked;
+    if (!email || (mode === 'in' && !pw)) return say(mode === 'reset' ? 'Впиши почту, и пришлю ссылку' : 'Впиши почту и пароль');
+    say('', '', mode === 'in');
+    try {
+      if (mode === 'reset') {
+        await auth('recover', {email});
+        return say('', 'Письмо отправлено. Ссылка из него откроет приложение «Мы»: там задай новый пароль, потом войди здесь.');
+      }
+      keep(await auth('token?grant_type=password', {email, password: pw}), rem);
+      closeGate(); APP.render(); await pull();
+    } catch (e) { say(errText(e)); }
+  }
+
+  // ---------- cards inside the app ----------
   const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : 'сегодня'; };
   function card(where) {
-    if (ses) {
-      if (where === 'home') return '';
-      const s = state === 'offline' ? 'Нет интернета: сохранится, когда сеть появится.' : state === 'error' ? 'Не получилось сохранить, попробую ещё раз.' : syncedAt ? 'Сохранено ' + ago(syncedAt) + '.' : 'Проверяю облако…';
-      return `<div class="card cloud" style="margin-top:16px"><h2>Прогресс в облаке</h2><p class="sub">Аккаунт ${esc(ses.email)}. ${s} Прогресс не пропадёт, даже если удалить приложение, и откроется на любом телефоне с этим аккаунтом.</p><div class="row"><button class="btn ghost" data-cl="out">Выйти</button></div></div>`;
-    }
-    if (where === 'home' && !form && get(LATER)) return '';
-    if (!form) return `<div class="card cloud" style="${where === 'home' ? 'margin-bottom:16px' : 'margin-top:16px'}"><h2>Сохранить прогресс</h2><p class="sub">Сейчас прогресс хранится только в этом браузере и может пропасть. Войди, и он будет сохраняться в облаке.</p><div class="row"><button class="btn" data-cl="open">Войти</button>${where === 'home' ? '<button class="btn ghost" data-cl="later">Позже</button>' : ''}</div></div>`;
-    const up = form.mode === 'up';
-    return `<div class="card cloud" style="${where === 'home' ? 'margin-bottom:16px' : 'margin-top:16px'}"><h2>${up ? 'Новый аккаунт' : 'Вход'}</h2>
-      <p class="sub">${up ? 'Почта и пароль от 6 символов.' : 'Подойдёт тот же аккаунт, что в приложении «Мы».'}</p>
-      <div class="clform"><input id="cl-email" type="email" autocomplete="email" inputmode="email" placeholder="Почта" value="${esc(form.email || '')}">
-      <input id="cl-pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'Придумай пароль' : 'Пароль'}"></div>
-      ${form.err ? `<p class="clerr">${esc(form.err)}</p>` : ''}${form.msg ? `<p class="clmsg">${esc(form.msg)}</p>` : ''}
-      <div class="row"><button class="btn" data-cl="${up ? 'up' : 'in'}"${form.wait ? ' disabled' : ''}>${form.wait ? 'Секунду…' : up ? 'Создать' : 'Войти'}</button><button class="btn ghost" data-cl="close">Отмена</button></div>
-      <p class="sub clalt">${up ? '<button data-cl="mode-in">Уже есть аккаунт</button>' : '<button data-cl="mode-up">Создать аккаунт</button> · <button data-cl="reset">Забыл пароль</button>'}</p></div>`;
+    const gap = where === 'home' ? 'margin-bottom:16px' : 'margin-top:16px';
+    if (!ses) return `<div class="card cloud" style="${gap}"><h2>Прогресс не сохраняется</h2><p class="sub">Сейчас он только в этом браузере и может пропасть. Войди тем же аккаунтом, что в «Мы», и он будет в облаке.</p><div class="row"><button class="btn" data-cl="open">Войти</button></div></div>`;
+    if (where === 'home') return '';
+    const s = state === 'offline' ? 'Нет интернета: сохранится, когда сеть появится.' : state === 'error' ? 'Не получилось сохранить, попробую ещё раз.' : syncedAt ? 'Сохранено ' + ago(syncedAt) + '.' : 'Проверяю облако…';
+    return `<div class="card cloud" style="${gap}"><h2>Прогресс в облаке</h2><p class="sub">Аккаунт ${esc(ses.email)}. ${s} Прогресс не пропадёт, даже если удалить приложение, и откроется на любом телефоне с этим аккаунтом.</p><div class="row"><button class="btn ghost" data-cl="out">Выйти</button></div></div>`;
   }
   function redraw() {
     // redraw only the cards: never the exercise the learner is in the middle of
     for (const el of document.querySelectorAll('.card.cloud')) {
-      const where = document.querySelector('.hhead') ? 'home' : 'other', html = card(where);
+      const html = card(document.querySelector('.hhead') ? 'home' : 'other');
       if (!html) { el.remove(); continue; }
       const t = document.createElement('div'); t.innerHTML = html; el.replaceWith(t.firstElementChild);
     }
@@ -139,14 +155,11 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-cl]'); if (!b) return;
     const a = b.dataset.cl;
-    if (a === 'open') { form = {mode: 'in'}; redraw(); const i = document.getElementById('cl-email'); if (i) i.focus(); }
-    else if (a === 'later') { put(LATER, 1); redraw(); }
-    else if (a === 'close') { form = null; redraw(); }
-    else if (a === 'mode-in' || a === 'mode-up') { form = {mode: a.slice(5), email: (document.getElementById('cl-email') || {}).value}; redraw(); }
-    else if (a === 'in' || a === 'up' || a === 'reset') submit(a);
-    else if (a === 'out') { if (!confirm('Выйти из аккаунта? Прогресс останется и на этом телефоне, и в облаке.')) return; ses = null; put(SK, null); state = 'idle'; APP.render(); }
+    if (a === 'open') { openGate(); gate.querySelector('#cl-email').focus(); }
+    else if (a === 'skip') closeGate();
+    else if (a === 'reset') submit('reset');
+    else if (a === 'out') { if (!confirm('Выйти из аккаунта? Прогресс останется и на этом телефоне, и в облаке.')) return; ses = null; saveSes(); state = 'idle'; APP.render(); openGate(); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('.clform')) submit(form && form.mode === 'up' ? 'up' : 'in'); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); push(true); } else pull(); });
   addEventListener('online', () => { if (dirty) push(); else pull(); });
 
@@ -160,7 +173,7 @@
       if (c !== snap) { snap = c; s.at = Date.now(); dirty = true; }
     },
     changed() { if (dirty && ses) { clearTimeout(timer); timer = setTimeout(() => push(), 2000); } },
-    start() { snap = content(APP.st); pull(); },
+    start() { snap = content(APP.st); if (ses) pull(); else openGate(); },
   };
 })();
 
@@ -169,6 +182,13 @@
   s.textContent = `.clform{display:grid;gap:8px;margin:12px 0}
 .clform input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;width:100%}
 .clerr{color:var(--bad);margin:0 0 10px}.clmsg{background:var(--okbg);color:var(--ok);border-radius:10px;padding:10px 12px;margin:0 0 10px}
-.clalt{margin:12px 0 0}.clalt button{border:0;background:none;padding:0;color:var(--blue);font:inherit;cursor:pointer}`;
+.clalt{margin:14px 0 0;display:flex;justify-content:space-between;gap:12px}.clalt button{border:0;background:none;padding:6px 0;color:var(--blue);font:inherit;cursor:pointer}
+.clalt button[data-cl=skip]{color:var(--mute)}
+html.clopen,html.clopen body{overflow:hidden}
+.clgate{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.clbox{width:100%;max-width:400px}.clbox h1{margin:0 0 6px}.clbox .btn{width:100%}
+.clrem{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;cursor:pointer}
+.clrem input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.clrem small{display:block;color:var(--mute);font-size:13px;margin-top:2px}`;
   document.head.appendChild(s);
 })();
